@@ -84,11 +84,11 @@
     .splash-text { color: #ffffff; margin-top: 25px; font-size: 1.4rem; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
 
     header { background-color: var(--primary); color: white; padding: 12px 15px; text-align: center; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-    .support-bar { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 8px; align-items: center; }
-    .sup-btn { background: #25d366; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
+    .support-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; margin-bottom: 8px; align-items: center; }
+    .sup-btn { background: #25d366; color: white; border: none; padding: 5px 7px; border-radius: 5px; font-size: 0.68rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; line-height: 1.2; }
     .sup-btn.call { background: #ff9800; }
 
-    .mini-share-btn { background: #25d366; color: white; border: none; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; animation: glowing-pulse 1.5s infinite; }
+    .mini-share-btn { background: #25d366; color: white; border: none; padding: 5px 7px; border-radius: 5px; font-size: 0.68rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; line-height: 1.2; animation: glowing-pulse 1.5s infinite; }
     @keyframes glowing-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
     .install-app-banner { background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; padding: 12px 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
@@ -204,6 +204,15 @@
       background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; margin: 4px 0;
     }
 
+    .bill-qr-pay-box {
+      background: #e3f2fd; border: 1.5px solid #1e88e5; border-radius: 8px; padding: 10px; margin-top: 10px;
+      text-align: center;
+    }
+    .bill-qr-pay-box img {
+      width: 150px; height: 150px; object-fit: contain; border-radius: 8px;
+      border: 2px solid #0d47a1; background: #fff; padding: 4px; margin: 6px auto 4px auto; display: block;
+    }
+
     .shop-return-address-box {
       background: #fff8e1; border: 1px dashed #fb8c00; border-radius: 8px; padding: 10px; margin-top: 10px;
       font-size: 0.82rem; line-height: 1.45; color: #4e342e;
@@ -243,9 +252,9 @@
 
   <div class="support-bar">
     <button onclick="logoutShop()" class="sup-btn" style="background:#e53935;">🔄 ಮರು ಲಾಗಿನ್</button>
-    <a href="tel:8105010768" class="sup-btn call">📞 ಕಾಲ್ ಮಾಡಿ</a>
-    <a href="https://wa.me/918105010768?text=ನಮಸ್ಕಾರ,%20ನನಗೆ%20ಅಂಗಡಿ%20ಪ್ಯಾನಲ್‌ನಲ್ಲಿ%20ಸಹಾಯ%20ಬೇಕಿದೆ." target="_blank" class="sup-btn">💬 WhatsApp</a>
-    <button onclick="shareAppViaWhatsApp()" class="mini-share-btn">🟢 ಶೇರ್</button>
+    <a href="tel:8105010768" class="sup-btn call">📞 ತುರ್ತು ಕಾಲ್ ಸೇವೆ</a>
+    <a href="https://chat.whatsapp.com/FVqMudphf523fv65gFRtP1?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="sup-btn">💬 ವಾಟ್ಸಾಪ್ ಜಾಯಿನಿಂಗ್</a>
+    <button onclick="shareAppViaWhatsApp()" class="mini-share-btn">🟢 ಲಿಂಕನ್ನು ಶೇರ್ ಮಾಡಿ</button>
   </div>
 
   <div class="container">
@@ -1008,6 +1017,23 @@
         syncElecTypeChips();
         syncElecSizeChips();
       }
+    }
+
+    function updateFootwearSizeSelect() {
+      const grp = document.getElementById('footwearAgeGroup')?.value;
+      const sel = document.getElementById('footwearSize');
+      if (!sel) return;
+      let opts = '';
+      if (grp === 'CHILD') {
+        for (let n = 2; n <= 8; n++) {
+          opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
+        }
+      } else {
+        for (let n = 8; n <= 12; n++) {
+          opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
+        }
+      }
+      sel.innerHTML = opts;
     }
 
     function syncMobBrandChips() {
@@ -1788,6 +1814,8 @@
       const custPinVal = custPincode || '';
       const custLandVal = custLandmark ? ` (${custLandmark})` : '';
 
+      const qrToPrint = (shopOwner && shopOwner.qrPhoto) ? shopOwner.qrPhoto : 'qr-payment.png';
+
       currentShareText =
         `📍 *ನಮ್ಮ ಊರು ಶಹಾಪುರ*\n` +
         `🧾 ಆರ್ಡರ್ ಐಡಿ: ${orderId}\n` +
@@ -1822,6 +1850,12 @@
         <p><b>ಪ್ರಾಡಕ್ಟ್:</b> ${productName}</p>
         <p><b>ಬೆಲೆ:</b> ₹${basePrice}</p>
         <div class="bill-payment-badge">💳 ಪಾವತಿ: ${paymentText}</div>
+
+        <div class="bill-qr-pay-box">
+          <p style="font-weight:bold; font-size:0.85rem; color:#0d47a1;">📲 ಆನ್ಲೈನ್ ಪೇಮೆಂಟ್ / ಸ್ಕ್ಯಾನ್ QR ಕೋಡ್ (₹${basePrice}):</p>
+          <img src="${qrToPrint}" alt="Online Payment QR Code" onerror="this.src='https://via.placeholder.com/150/ffffff/0d47a1?text=SCAN+QR'">
+          <p style="font-size:0.72rem; color:#333;">ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ ಈ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು.</p>
+        </div>
 
         <div class="shop-return-address-box">
           <p style="font-weight:bold; font-size:0.88rem; color:#bf360c; margin-bottom:4px;">↩️ ರಿಟರ್ನ್ / ಅಂಗಡಿ ಮಾಲೀಕರ ವಿಳಾಸ:</p>
