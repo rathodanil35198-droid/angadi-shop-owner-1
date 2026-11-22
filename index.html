@@ -6,13 +6,13 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  
+
   <meta name="google-site-verification" content="ZgEiG1KeQR2v__zpU2O3CpOBqjORyCDkBn5yInF902c" />
 
   <title id="pageTitle">ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್ | ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್ - Namma Ooru Shopping & Shop Owner Panel</title>
   <meta name="description" content="ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ನಮ್ಮ ಊರು ಮಾಲೀಕರ ಆಪ್, ನಮ್ಮ ಊರು ವೆಂಡರ್ ಆಪ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Namma Ooru Shopping, Shop Owner Panel, Vendor App for Karnataka Taluks and Districts.">
   <meta name="keywords" content="ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ನಮ್ಮ ಊರು ಪಾರ್ಟ್ನರ್ ಆ್ಯಪ್, ನಮ್ಮ ಊರು ಮಾಲೀಕರ ಆಪ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Namma Ooru Shopping, Shop Owner Panel">
-  
+
   <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="manifest" href="manifest.json">
@@ -36,7 +36,7 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    
+
     window.db = db;
     window.collection = collection;
     window.addDoc = addDoc;
@@ -100,7 +100,6 @@
     label { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 700; margin-bottom: 3px; color: #2d3748; }
     input, select { width: 100%; padding: 7px 9px; border: 1.5px solid #cbd5e0; border-radius: 7px; font-size: 0.85rem; background: #fff; }
 
-    /* ಎಲ್ಲಾ ಆಪ್ಷನ್ಸ್ ಮೇಲೆ ಲೋಗೋ ಬ್ಯಾಡ್ಜ್ ಮತ್ತು ಸುಲಭ ಆಯ್ಕೆ ಚಿಪ್ಸ್ */
     .opt-logo-badge {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 20px; height: 20px; padding: 0 4px; border-radius: 5px;
@@ -160,7 +159,6 @@
     .stat-box h4 { font-size: 0.62rem; color: #1565c0; margin-bottom: 2px; }
     .stat-box p { font-size: 0.78rem; font-weight: bold; color: #0d47a1; }
 
-    /* ಫೋಟೋ ಕಾರ್ಡ್ + ಸೈಡಿಗೆ ಚಿಕ್ಕ ಕಮೆಂಟ್ + ಡಿಲೀಟ್ & ರೇಟ್ ಕಂಟ್ರೋಲ್ */
     .grid-small { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .card-small { border: 1px solid #e0e0e0; border-radius: 7px; padding: 6px; background: #fff; text-align: left; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
     .photo-stage-box { position: relative; width: 100%; height: 95px; border-radius: 6px; overflow: hidden; background: #f8f9fa; border: 1px solid #eee; }
@@ -181,8 +179,15 @@
     .btn-del-prod { width: 100%; margin-top: 5px; padding: 4px; background: #e53935; color: #fff; border: none; border-radius: 4px; font-size: 0.7rem; font-weight: bold; cursor: pointer; }
 
     .order-item { border-left: 4px solid var(--primary); background: #f9f9f9; padding: 9px; margin-bottom: 9px; border-radius: 6px; font-size: 0.8rem; border: 1px solid #e0e0e0; border-left-width: 4px; }
-    .order-item.archived { border-left-color: #9e9e9e; background: #f1f1f1; opacity: 0.85; }
+    .order-item.archived { border-left-color: #9e9e9e; background: #f1f1f1; opacity: 0.9; }
     .order-item.return-alert { border-left-color: var(--danger); background: #ffebee; }
+
+    .status-banner-box {
+      padding: 7px 8px; border-radius: 6px; margin-top: 6px; font-size: 0.76rem; font-weight: 700; line-height: 1.3;
+    }
+    .status-picked { background: #e8f5e9; border: 1px solid #4caf50; color: #1b5e20; }
+    .status-delivered { background: #e0f2f1; border: 1px solid #00897b; color: #004d40; }
+    .status-cancelled-return { background: #ffebee; border: 1px solid #e53935; color: #b71c1c; }
 
     .cust-address-box {
       background: #e8f5e9; border: 1px dashed #2e7d32; border-radius: 6px; padding: 7px 8px; margin: 6px 0; font-size: 0.78rem; line-height: 1.3; color: #1b5e20;
@@ -205,7 +210,6 @@
       background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; margin: 3px 0;
     }
 
-    /* ಫ್ಲಿಪ್ಕಾರ್ಟ್ ಶೈಲಿಯ ಚಿಕ್ಕದಾದ QR ಕೋಡ್ ಬಾಕ್ಸ್ + UPI ID */
     .bill-qr-pay-box {
       background: #f0f7ff; border: 1.2px solid #1e88e5; border-radius: 6px; padding: 6px 8px; margin-top: 6px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
@@ -233,25 +237,74 @@
 
     #serverDownOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; text-align: center; color: white; }
 
-    /* ಫ್ಲಿಪ್ಕಾರ್ಟ್ ತರಹ ಚಿಕ್ಕದಾದ ಒಂದೇ ಪುಟದ ಪ್ರಿಂಟ್ ಲೇಬಲ್ */
+    /* ಮೊಬೈಲ್ ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್ ಪ್ರಿಂಟ್ Preview ಖಾಲಿ ಬಾರದಂತೆ ಸರಿಪಡಿಸಿದ @media print */
     @media print {
-      @page { size: 4in 6in; margin: 4mm; }
-      html, body { width: auto; height: auto; overflow: visible !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
-      .support-bar, .container, #serverDownOverlay, #splashScreen, #successModal, #qrModal { display: none !important; }
+      @page { size: auto; margin: 6mm; }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #printModal, #printModal * {
+        visibility: visible !important;
+      }
       #printModal {
-        position: static !important; display: block !important; width: 100% !important; height: auto !important;
-        background: none !important; padding: 0 !important; margin: 0 !important; overflow: visible !important;
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
       }
       .modal-content-box {
-        box-shadow: none !important; border: 1.5px solid #000 !important; border-radius: 6px !important;
-        max-width: 100% !important; width: 100% !important; padding: 8px !important; margin: 0 !important;
-        page-break-inside: avoid; break-inside: avoid;
+        position: static !important;
+        display: block !important;
+        visibility: visible !important;
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+        border-radius: 6px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 8px !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
-      #printModal h3 { font-size: 0.82rem !important; margin-bottom: 5px !important; }
-      #printModalBody { padding: 6px !important; margin-bottom: 0 !important; font-size: 0.72rem !important; line-height: 1.25 !important; border: 1px solid #333 !important; }
-      .cust-address-box, .shop-return-address-box, .bill-qr-pay-box { padding: 5px 6px !important; margin: 4px 0 !important; }
-      .bill-qr-pay-box img { width: 64px !important; height: 64px !important; }
-      .btn-print, .btn-share, #printModal .btn-danger { display: none !important; }
+      #printModal h3 { font-size: 0.85rem !important; margin-bottom: 5px !important; color: #000 !important; }
+      #printModalBody {
+        display: block !important;
+        visibility: visible !important;
+        padding: 6px !important;
+        margin-bottom: 0 !important;
+        font-size: 0.75rem !important;
+        line-height: 1.32 !important;
+        border: 1px solid #333 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .cust-address-box, .shop-return-address-box, .bill-qr-pay-box {
+        display: block !important;
+        visibility: visible !important;
+        padding: 5px 6px !important;
+        margin: 4px 0 !important;
+      }
+      .bill-qr-pay-box {
+        display: flex !important;
+      }
+      .bill-qr-pay-box img { width: 68px !important; height: 68px !important; }
+      .btn-print, .btn-share, #printModal .btn-danger { display: none !important; visibility: hidden !important; }
     }
   </style>
 </head>
@@ -306,8 +359,8 @@
       <div class="modal-content-box" onclick="event.stopPropagation()">
         <h3 style="color: var(--primary); margin-bottom: 6px; font-size:0.92rem;">📷 ಯುಪಿಐ ಕ್ಯೂಆರ್ ಕೋಡ್ (Scanner)</h3>
         <img id="modalQrImage" src="" style="width: 150px; height: 150px; object-fit: contain; border: 1.5px solid #ddd; border-radius: 7px; margin: 6px auto; display:block;">
-        <div style="background:#e3f2fd; color:#0d47a1; font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:5px; margin-bottom:8px;">UPI ID: 8105010768anil@slc</div>
-        
+        <div style="background:#e3f2fd; color:#0d47a1; font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:5px; margin-bottom:8px;">UPI ID: <span id="modalUpiIdText">8105010768anil@slc</span></div>
+
         <div style="background:#f1f8e9; padding:8px; border-radius:7px; border:1px solid #c8e6c9; margin-bottom:8px; text-align:left;">
           <label style="font-size:0.7rem; color:#2e7d32; font-weight:bold;"><span class="opt-logo-badge green">QR</span> ಕ್ಯೂರ್ ಕೋಡ್ ಬದಲಾಯಿಸಿ:</label>
           <input type="file" id="changeQrFileInput" accept="image/*" style="font-size:0.75rem; margin-top:3px; width:100%;">
@@ -318,7 +371,7 @@
       </div>
     </div>
 
-    <!-- ಫ್ಲಿಪ್ಕಾರ್ಟ್ ಶೈಲಿಯ ಚಿಕ್ಕದಾದ ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal -->
+    <!-- ಫ್ಲಿಪ್ಕಾರ್ಟ್ ಶೈಲಿಯ ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal -->
     <div id="printModal" class="modal">
       <div class="modal-content-box" style="text-align: left; max-width: 340px; padding: 10px;">
         <div class="bill-brand-header">
@@ -336,7 +389,7 @@
     <!-- 1. ಲಾಗಿನ್ / ನೋಂದಣಿ ಫಾರ್ಮ್ -->
     <div id="loginSection" style="background:#f1f8e9; padding:11px; border-radius:8px; border:1px solid #c8e6c9;">
       <h2>🔑 ಹಳೆಯ ಐಡಿ ಪಡೆಯಿರಿ / ಲಾಗಿನ್ ಮಾಡಿ</h2>
-      
+
       <div style="margin-bottom: 10px; background: #e3f2fd; padding: 9px; border-radius: 7px; border: 1px solid #90caf9;">
         <label style="font-size:0.8rem; color:#1565c0; font-weight:bold; margin-bottom:4px;"><span class="opt-logo-badge">ID</span> ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ನಂಬರ್ ಐಡಿ ಹಾಕಿ:</label>
         <div style="display:flex; gap:7px; align-items:center;">
@@ -354,18 +407,19 @@
           <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge green">📞</span> ಮೊಬೈಲ್ ನಂಬರ್:</label><input type="tel" id="ownerPhone" required placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"></div>
         </div>
         <div class="form-group"><label><span class="opt-logo-badge orange">🏪</span> ಅಂಗಡಿಯ ಹೆಸರು:</label><input type="text" id="shopName" required placeholder="ಉದಾ: ಶ್ರೀ ಸೇವಾಲಾಲ್ ಸ್ಟೋರ್ಸ್"></div>
-        
+
+        <!-- ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಮಾತ್ರ ಕಮಿಷನ್ ನಿಗದಿಯಾಗುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಪರ್ಸೆಂಟೇಜ್ ಇಲ್ಲ -->
         <div class="form-group">
           <label><span class="opt-logo-badge purple">🏷️</span> ಅಂಗಡಿಯ ಪ್ರಕಾರ (ವಿಭಾಗ):</label>
           <select id="shopType" required onchange="renderDynamicUploadForm(); syncShopTypeChips();">
             <option value="">-- ಆಯ್ಕೆಮಾಡಿ --</option>
-            <option value="ಮೊಬೈಲ್ ಶಾಪ್">📱 ಮೊಬೈಲ್ ಶಾಪ್ (Mobile Shop - 5%)</option>
-            <option value="ಬಟ್ಟೆ ಅಂಗಡಿ">👔 ಬಟ್ಟೆ ಅಂಗಡಿ (Clothes - 12%)</option>
-            <option value="ಚಪ್ಪಲಿ ಅಂಗಡಿ">👟 ಚಪ್ಪಲಿ ಅಂಗಡಿ (Footwear - 10%)</option>
-            <option value="ಕಿರಾಣಿ ಅಂಗಡಿ">🛒 ಕಿರಾಣಿ ಅಂಗಡಿ (Grocery - 5%)</option>
-            <option value="ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್">⚡ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ (Electronics - 8%)</option>
-            <option value="ಗಿಫ್ಟ್ ಸೆಂಟರ್">🎁 ಗಿಫ್ಟ್ ಸೆಂಟರ್ (Gift Shop - 10%)</option>
-            <option value="ಇತರ ಅಂಗಡಿ">🏬 ಇತರ ಅಂಗಡಿ (Other - 12%)</option>
+            <option value="ಮೊಬೈಲ್ ಶಾಪ್">📱 ಮೊಬೈಲ್ ಶಾಪ್ (Mobile Shop)</option>
+            <option value="ಬಟ್ಟೆ ಅಂಗಡಿ">👔 ಬಟ್ಟೆ ಅಂಗಡಿ (Clothes)</option>
+            <option value="ಚಪ್ಪಲಿ ಅಂಗಡಿ">👟 ಚಪ್ಪಲಿ ಅಂಗಡಿ (Footwear)</option>
+            <option value="ಕಿರಾಣಿ ಅಂಗಡಿ">🛒 ಕಿರಾಣಿ ಅಂಗಡಿ (Grocery)</option>
+            <option value="ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್">⚡ ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ (Electronics)</option>
+            <option value="ಗಿಫ್ಟ್ ಸೆಂಟರ್">🎁 ಗಿಫ್ಟ್ ಸೆಂಟರ್ (Gift Shop)</option>
+            <option value="ಇತರ ಅಂಗಡಿ">🏬 ಇತರ ಅಂಗಡಿ (Other)</option>
           </select>
           <div id="shopTypeLogoChips" class="logo-chips-strip"></div>
         </div>
@@ -434,15 +488,15 @@
 
       <div class="stats-container" style="margin-top:8px;">
         <div class="stat-box" onclick="showTab('orders')">
-          <h4>ಒಟ್ಟು ಆರ್ಡರ್‌ಗಳು</h4>
+          <h4>ಹೊಸ ಆರ್ಡರ್‌ಗಳು</h4>
           <p id="statTotalOrders">0</p>
         </div>
         <div class="stat-box" onclick="showTab('returns')" style="background:#ffebee; border-color:#ef9a9a;">
           <h4 style="color:#c62828;">ರಿಟರ್ನ್‌ಗಳು</h4>
           <p id="statReturns" style="color:#b71c1c;">0</p>
         </div>
-        <div class="stat-box">
-          <h4 id="statEarningsTitle">ನಿಮ್ಮ ಶುದ್ಧ ಮೊತ್ತ (ಕಮಿಷನ್ ಕಟ್)</h4>
+        <div class="stat-box" onclick="showTab('payments')">
+          <h4 id="statEarningsTitle">ನಿಮ್ಮ ಶುದ್ಧ ಮೊತ್ತ (0% ಕಡಿತ)</h4>
           <p id="statEarnings">₹0</p>
         </div>
       </div>
@@ -465,7 +519,7 @@
             <label style="color:#1b5e20;"><span class="opt-logo-badge green">💬</span> ಫೋಟೋ ಮೇಲೆ ಕಾಣುವ ಕಿರು ಕಮೆಂಟ್ / ನೋಟ್:</label>
             <input type="text" id="prodSideComment" maxlength="45" placeholder="ಉದಾ: ಸೂಪರ್ ಕ್ವಾಲಿಟಿ / ಹೊಸ ಸ್ಟಾಕ್ / ಫಾಸ್ಟ್">
           </div>
-          
+
           <div class="form-group" style="background:#fff3e0; padding:7px; border-radius:7px; border:1px solid #ffe0b2; margin-top:7px;">
             <label style="color:#d32f2f;"><span class="opt-logo-badge red">🔄</span> ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಸೌಲಭ್ಯವಿದೆಯೇ?</label>
             <select id="prodReturnPolicy" required style="font-weight:bold;" onchange="syncReturnPolicyChips()">
@@ -500,25 +554,22 @@
         <div id="shopProductsGrid" class="grid-small"></div>
       </div>
 
-      <!-- ಆರ್ಡರ್‌ಗಳು -->
+      <!-- ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಮಾತ್ರ ಇಲ್ಲಿರುತ್ತವೆ -->
       <div id="tabOrders" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
         <h2>📦 ಪ್ರಸ್ತುತ ಹೊಸ ಆರ್ಡರ್‌ಗಳು</h2>
         <div id="shopOrdersList" style="margin-top:8px;"></div>
-
-        <h2 style="margin-top:14px; color:#555;">🔒 ಹಳೆಯ ಪೂರ್ಣಗೊಂಡ ಆರ್ಡರ್‌ಗಳು (History)</h2>
-        <div id="shopArchivedOrdersList" style="margin-top:8px;"></div>
       </div>
 
       <!-- ರಿಟರ್ನ್‌ಗಳು / ಎಕ್ಸ್ಚೇಂಜ್ -->
       <div id="tabReturns" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
         <h2>🔄 ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಅಥವಾ ಎಕ್ಸ್ಚೇಂಜ್ ಮಾಡಲು ಕೋರಿರುವ ವಸ್ತುಗಳು</h2>
-        <p style="font-size:0.75rem; color:#666; margin-bottom:8px;">ಇಲ್ಲಿ ಗ್ರಾಹಕರು ಕಳುಹಿಸಿರುವ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಮತ್ತು ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಒಟಿಪಿ ಕಾಣಿಸುತ್ತದೆ.</p>
+        <p style="font-size:0.75rem; color:#666; margin-bottom:8px;">ಇಲ್ಲಿ ಗ್ರಾಹಕರು ಕಳುಹಿಸಿರುವ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಮತ್ತು ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ / ರಿಟರ್ನ್ ಸ್ಥಿತಿ ಕಾಣಿಸುತ್ತದೆ.</p>
         <div id="shopReturnsList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- ಪೇಮೆಂಟ್ಸ್ -->
+      <!-- ಪೇಮೆಂಟ್ಸ್ ಮತ್ತು ಡೆಲಿವರಿ/ಕ್ಯಾನ್ಸಲ್/ರಿಟರ್ನ್ ಸ್ಟೇಟಸ್ ಲೆಕ್ಕಾಚಾರ -->
       <div id="tabPayments" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
-        <h2>💳 ಪೇಮೆಂಟ್ಸ್ ಮತ್ತು ಲೆಕ್ಕಾಚಾರ</h2>
+        <h2>💳 ಪೇಮೆಂಟ್ಸ್, ಡೆಲಿವರಿ ಸ್ಟೇಟಸ್ & ಕಮಿಷನ್ ಲೆಕ್ಕಾಚಾರ</h2>
         <div id="paymentLedgerSummary" style="background:#e3f2fd; padding:9px; border-radius:7px; margin-bottom:10px; font-size:0.8rem;"></div>
         <div id="shopPaymentsList" style="margin-top:8px;"></div>
       </div>
@@ -534,7 +585,16 @@
     let currentTab = 'upload';
     let isUserPaidMembership = false;
     let tempGpsCoordinates = "";
-    const SHOP_UPI_ID = "8105010768anil@slc";
+    let masterCommissionConfig = { globalRate: 0, byShopType: {} };
+    const DEFAULT_UPI_ID = "8105010768anil@slc";
+
+    function getActiveUpiId() {
+      return (shopOwner && shopOwner.upiId) ? shopOwner.upiId : DEFAULT_UPI_ID;
+    }
+
+    function getActiveQrPhoto() {
+      return (shopOwner && shopOwner.qrPhoto) ? shopOwner.qrPhoto : 'qr-payment.png';
+    }
 
     /* ಲೋಗೋ ಸಹಿತ ಚಿಪ್ಸ್ ರೆಂಡರ್ & ಸಿಂಕ್ ಹೆಲ್ಪರ್ */
     function renderLogoChips(containerId, selectId, items, onAfterSelect) {
@@ -599,6 +659,7 @@
 
     window.initFirebaseShopApp = function() {
       checkAppLiveStatus();
+      listenMasterCommissionRates();
       syncShopTypeChips();
       syncReturnPolicyChips();
       syncQtyChips();
@@ -616,6 +677,42 @@
         verifyShopExistsInFirebase();
       }
     };
+
+    /* ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಸೇವ್ ಮಾಡಿದ ಕಮಿಷನ್ ರೇಟ್ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲು */
+    function listenMasterCommissionRates() {
+      try {
+        window.onSnapshot(window.doc(window.db, "settings", "commission_rates"), (docSnap) => {
+          if (docSnap.exists()) {
+            const d = docSnap.data();
+            masterCommissionConfig = {
+              globalRate: Number(d.globalRate ?? d.commissionPercent ?? 0) || 0,
+              byShopType: d.byShopType || {}
+            };
+          } else {
+            masterCommissionConfig = { globalRate: 0, byShopType: {} };
+          }
+          if (shopOwner && typeof window.rerenderCurrentOrders === 'function') {
+            window.rerenderCurrentOrders();
+          }
+        });
+      } catch (e) {
+        console.log("Commission sync error:", e);
+      }
+    }
+
+    /* ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಲ್ಲಿ ಸೇವ್ ಮಾಡಿರುವ ಶೇಕಡಾವಾರು (0% ಡೀಫಾಲ್ಟ್) */
+    function getShopCommissionRate(shopType) {
+      if (shopOwner && typeof shopOwner.commissionPercent === 'number' && !isNaN(shopOwner.commissionPercent)) {
+        return Math.max(0, Math.min(100, Number(shopOwner.commissionPercent))) / 100;
+      }
+      if (masterCommissionConfig && masterCommissionConfig.byShopType && shopType && masterCommissionConfig.byShopType[shopType] !== undefined) {
+        return Math.max(0, Math.min(100, Number(masterCommissionConfig.byShopType[shopType]) || 0)) / 100;
+      }
+      if (masterCommissionConfig && typeof masterCommissionConfig.globalRate === 'number') {
+        return Math.max(0, Math.min(100, Number(masterCommissionConfig.globalRate) || 0)) / 100;
+      }
+      return 0;
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       syncShopTypeChips();
@@ -699,7 +796,7 @@
 
         const docRef = window.doc(window.db, "shop_owners", String(shopOwner.id));
         const docSnap = await window.getDoc(docRef);
-        
+
         if (!docSnap.exists()) {
           localStorage.removeItem('my_shop_owner_session');
           document.getElementById('serverDownMsg').innerText = "ನಿಮ್ಮ ಅಂಗಡಿ ಖಾತೆಯನ್ನು ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.";
@@ -707,7 +804,7 @@
         } else {
           shopOwner = docSnap.data();
           localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
-          
+
           isUserPaidMembership = shopOwner.isPaid === true;
           updateMembershipBadgeUI();
 
@@ -724,7 +821,7 @@
       const badgeDiv = document.getElementById('membershipBadgeDiv');
       const statusText = document.getElementById('membershipStatusText');
       const btnUpload = document.getElementById('btnUploadProd');
-      
+
       if (isUserPaidMembership) {
         badgeDiv.style.background = '#e8f5e9';
         badgeDiv.style.color = '#1b5e20';
@@ -803,6 +900,7 @@
     function openBigQrModal() {
       if (shopOwner && shopOwner.qrPhoto) {
         document.getElementById('modalQrImage').src = shopOwner.qrPhoto;
+        document.getElementById('modalUpiIdText').innerText = getActiveUpiId();
         document.getElementById('qrModal').style.display = 'flex';
         history.pushState({ page: 'modal' }, '', '');
       } else {
@@ -823,7 +921,8 @@
       const newQrBase64 = await convertFileToBase64(fileInput);
       try {
         await window.updateDoc(window.doc(window.db, "shop_owners", String(shopOwner.id)), {
-          qrPhoto: newQrBase64
+          qrPhoto: newQrBase64,
+          upiId: getActiveUpiId()
         });
         shopOwner.qrPhoto = newQrBase64;
         localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
@@ -835,14 +934,6 @@
       }
     }
 
-    function getShopCommissionRate(shopType) {
-      if (shopType === 'ಮೊಬೈಲ್ ಶಾಪ್' || shopType === 'ಕಿರಾಣಿ ಅಂಗಡಿ') return 0.05;
-      if (shopType === 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್') return 0.08;
-      if (shopType === 'ಚಪ್ಪಲಿ ಅಂಗಡಿ' || shopType === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') return 0.10;
-      return 0.12;
-    }
-
-    /* ಎಲ್ಲಾ ಆಪ್ಷನ್ಸ್ ಮೇಲೆ ಲೋಗೋ ಸಹಿತ ಆಟೋಮೆಟಿಕ್ ಫಾರ್ಮ್ */
     function renderDynamicUploadForm() {
       const container = document.getElementById('dynamicUploadFormFields');
       const shopTypeSelect = document.getElementById('shopType');
@@ -1407,7 +1498,7 @@
       e.preventDefault();
       const photoFile = document.getElementById('shopPhotoFile').files[0];
       const qrFile = document.getElementById('shopQrFile').files[0];
-      
+
       if (!qrFile) {
         alert("❌ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಯುಪಿಐ ಕ್ಯೂಆರ್ ಕೋಡ್ ಫೋಟೋ ಕಡ್ಡಾಯವಾಗಿ ಹಾಕಿ!");
         return;
@@ -1430,6 +1521,7 @@
         gpsCoordinates: tempGpsCoordinates || '',
         photo: photoBase64 || 'https://via.placeholder.com/100',
         qrPhoto: qrBase64,
+        upiId: DEFAULT_UPI_ID,
         isPaid: false
       };
 
@@ -1460,7 +1552,7 @@
         if (docSnap.exists()) {
           shopOwner = docSnap.data();
           localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
-          
+
           isUserPaidMembership = shopOwner.isPaid === true;
           updateMembershipBadgeUI();
 
@@ -1495,7 +1587,7 @@
       document.getElementById('displayPincode').innerText = shopOwner.pincode || '585287';
       document.getElementById('displayId').innerText = shopOwner.id;
       if (shopOwner.photo) document.getElementById('displayShopPhoto').src = shopOwner.photo;
-      
+
       const smallQrImg = document.getElementById('displaySmallQr');
       const smallQrContainer = document.getElementById('smallQrContainer');
       if (shopOwner.qrPhoto) {
@@ -1518,6 +1610,9 @@
     }
 
     function startRealtimeSync() {
+      let latestOrdersCache = [];
+      window.rerenderCurrentOrders = () => renderDashboard(latestOrdersCache);
+
       window.onSnapshot(window.doc(window.db, "shop_owners", String(shopOwner.id)), (docSnap) => {
         if (docSnap.exists()) {
           shopOwner = docSnap.data();
@@ -1525,6 +1620,7 @@
           isUserPaidMembership = shopOwner.isPaid === true;
           updateMembershipBadgeUI();
           renderIDCard();
+          renderDashboard(latestOrdersCache);
         }
       });
 
@@ -1553,39 +1649,92 @@
         previousOrdersCount = orders.length;
 
         orders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        latestOrdersCache = orders;
         renderDashboard(orders);
       });
     }
 
+    /* ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಸ್ಟೇಟಸ್ ಗುರುತಿಸುವ ಹೆಲ್ಪರ್ */
+    function isOrderPickedUpByDelivery(o) {
+      return Boolean(
+        o.isPickedUp === true ||
+        o.pickedUp === true ||
+        o.pickupVerified === true ||
+        o.status === 'PICKED_UP' ||
+        o.status === 'OUT_FOR_DELIVERY' ||
+        o.status === 'IN_TRANSIT'
+      );
+    }
+
+    function isOrderDeliveredSuccess(o) {
+      return Boolean(
+        o.isDelivered === true ||
+        o.delivered === true ||
+        o.status === 'DELIVERED' ||
+        o.status === 'STEP_4'
+      );
+    }
+
+    function isOrderCancelledByDelivery(o) {
+      return Boolean(
+        o.isCancelled === true ||
+        o.cancelledByDelivery === true ||
+        o.status === 'CANCELLED_BY_DELIVERY' ||
+        o.status === 'DELIVERY_CANCELLED' ||
+        o.status === 'CANCELLED' ||
+        o.status === 'RETURN_TO_SHOP'
+      );
+    }
+
     function renderDashboard(orders) {
-      const myOrders = orders;
+      const myOrders = orders || [];
       const commRate = getShopCommissionRate(shopOwner.shopType);
       const commPercentageStr = Math.round(commRate * 100) + '%';
-      
+
       document.getElementById('statEarningsTitle').innerText = `ನಿಮ್ಮ ಶುದ್ಧ ಮೊತ್ತ (${commPercentageStr} ಕಡಿತ)`;
 
-      const deliveredOrders = myOrders.filter(o => o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'RETURN_COMPLETED');
+      const deliveredOrders = myOrders.filter(o => isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED');
       const totalDeliveredAmount = deliveredOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
-      
-      const returnedOrders = myOrders.filter(o => o.status === 'RETURNED' || o.isReturned || o.status === 'RETURN_COMPLETED' || o.isReturnRequested);
+
+      const returnedOrders = myOrders.filter(o =>
+        o.status === 'RETURNED' ||
+        o.isReturned ||
+        o.status === 'RETURN_COMPLETED' ||
+        o.isReturnRequested ||
+        isOrderCancelledByDelivery(o)
+      );
       const totalReturnedAmount = returnedOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
 
       const effectiveSales = Math.max(0, totalDeliveredAmount - totalReturnedAmount);
       let netEarnings = Math.round(effectiveSales * (1 - commRate));
 
-      document.getElementById('statTotalOrders').innerText = myOrders.length;
+      /* ಹೊಸ ಆರ್ಡರ್‌ಗಳಲ್ಲಿ: ಇನ್ನೂ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗದ ಮತ್ತು ಕ್ಯಾನ್ಸಲ್ ಆಗದ ಆರ್ಡರ್‌ಗಳು ಮಾತ್ರ */
+      const activeNewOrders = myOrders.filter(o =>
+        !isOrderDeliveredSuccess(o) &&
+        !isOrderCancelledByDelivery(o) &&
+        o.status !== 'RETURN_COMPLETED' &&
+        o.status !== 'RETURNED'
+      );
+
+      /* ಪೇಮೆಂಟ್ಸ್ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ಕಾಣಿಸುವ ಆರ್ಡರ್‌ಗಳು: ಪಿಕಪ್ ಆಗಿರುವ, ಡೆಲಿವರಿ ಆಗಿರುವ, ಕ್ಯಾನ್ಸಲ್/ರಿಟರ್ನ್ ಆಗಿರುವ ಆರ್ಡರ್‌ಗಳು */
+      const paymentStatusOrders = myOrders.filter(o =>
+        isOrderPickedUpByDelivery(o) ||
+        isOrderDeliveredSuccess(o) ||
+        isOrderCancelledByDelivery(o) ||
+        o.status === 'RETURN_COMPLETED' ||
+        o.status === 'RETURNED' ||
+        o.isReturnRequested
+      );
+
+      document.getElementById('statTotalOrders').innerText = activeNewOrders.length;
       document.getElementById('statReturns').innerText = returnedOrders.length;
       document.getElementById('returnCountBadge').innerText = returnedOrders.length;
       document.getElementById('statEarnings').innerText = `₹${netEarnings}`;
-      document.getElementById('orderCount').innerText = myOrders.length;
+      document.getElementById('orderCount').innerText = activeNewOrders.length;
 
-      const activeOrders = myOrders.filter(o => o.status !== 'DELIVERED' && o.status !== 'STEP_4' && o.status !== 'RETURN_COMPLETED');
-      const archivedOrders = myOrders.filter(o => o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'RETURN_COMPLETED');
-
-      renderOrders(activeOrders);
-      renderArchivedOrders(archivedOrders);
+      renderOrders(activeNewOrders);
       renderReturnsList(myOrders);
-      renderPaymentsLedger(myOrders, commRate, commPercentageStr);
+      renderPaymentsLedger(paymentStatusOrders, commRate, commPercentageStr, totalDeliveredAmount, totalReturnedAmount, netEarnings);
     }
 
     function escapeHtmlAttr(str) {
@@ -1599,10 +1748,19 @@
       return 'ಆನ್ಲೈನ್ ಪಾವತಿ / UPI (' + paymentMode + ')';
     }
 
+    function getOrderStatusKannadaLabel(o) {
+      if (isOrderDeliveredSuccess(o)) return '✔ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered)';
+      if (isOrderCancelledByDelivery(o)) return '❌ ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದಾರೆ — ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ & ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ';
+      if (isOrderPickedUpByDelivery(o)) return '🚚 ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ — ಡೆಲಿವರಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ';
+      if (o.status === 'STEP_3') return '📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ';
+      if (o.status === 'CONFIRMED' || o.status === 'STEP_2') return '✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ';
+      return '⏳ ಹೊಸ ಆರ್ಡರ್ (ಕನ್ಫರ್ಮ್ ಬಾಕಿ ಇದೆ)';
+    }
+
     function renderOrders(orders) {
       const listDiv = document.getElementById('shopOrdersList');
-      if (orders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>';
+      if (!orders || orders.length === 0) {
+        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಪಿಕಪ್ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳು "ಪೇಮೆಂಟ್" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</p>';
         return;
       }
 
@@ -1610,7 +1768,7 @@
         let orderStatus = o.status || 'STEP_1';
         let actionButtonHTML = '';
         let returnAlertBanner = '';
-        let otpDisplayBox = '';
+        let otpOrStatusBox = '';
 
         if (o.isReturnRequested) {
           returnAlertBanner = `
@@ -1632,25 +1790,42 @@
         const safeCustLandmark = escapeHtmlAttr(o.customer?.landmark || '');
         const safePayMode = escapeHtmlAttr(o.paymentMode || 'COD');
 
+        const pickedUp = isOrderPickedUpByDelivery(o);
+
         if (orderStatus === 'STEP_1' || orderStatus === 'PENDING') {
           actionButtonHTML = `<button onclick="updateOrderStatus('${o.docId}', 'CONFIRMED')" class="btn-confirm">✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>`;
-        } else if (orderStatus === 'CONFIRMED' || orderStatus === 'STEP_2') {
-          let generatedOtp = o.pickupOtp || Math.floor(1000 + Math.random() * 9000).toString();
+        } else if ((orderStatus === 'CONFIRMED' || orderStatus === 'STEP_2') && !pickedUp) {
+          /* ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ ಪ್ರತ್ಯೇಕ Pickup OTP (ಗ್ರಾಹಕರ Delivery OTP ಗಿಂತ ಭಿನ್ನವಾಗಿರುತ್ತದೆ) */
+          let shopPickupOtp = o.pickupOtp || String(Math.floor(1000 + Math.random() * 9000));
+          let custDeliveryOtp = o.deliveryOtp || String(Math.floor(1000 + Math.random() * 9000));
+          if (custDeliveryOtp === shopPickupOtp) {
+            shopPickupOtp = String((Number(shopPickupOtp) + 137) % 9000 + 1000);
+          }
+
           actionButtonHTML = `
             <button onclick="openPrintModalForOrder('${o.docId}', '${safeOrderId}', '${safeProdName}', '${safeBasePrice}', '${safeCustName}', '${safeCustPhone}', '${safeCustVillage}', '${safeCustTaluk}', '${safeCustDistrict}', '${safeCustPincode}', '${safeCustLandmark}', '${safePayMode}')" class="btn-print">🖨️ ಪ್ರಿಂಟ್ & ಶೇರ್ ಮಾಡಿ</button>
-            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${generatedOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳಿಸಿ)</button>
+            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${shopPickupOtp}', '${custDeliveryOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳಿಸಿ)</button>
           `;
-        } else if (orderStatus === 'STEP_3' || orderStatus === 'DELIVERED' || orderStatus === 'STEP_4') {
-          let generatedOtp = o.pickupOtp || '2275';
+        } else if (orderStatus === 'STEP_3' && !pickedUp) {
+          /* ಡೆಲಿವರಿ ಬಾಯ್ ಅಂಗಡಿಗೆ ಬಂದು ಪಿಕಪ್ ಮಾಡುವವರೆಗೆ ಮಾತ್ರ ಪಿಕಪ್ OTP ಕಾಣುತ್ತದೆ; ಪಿಕಪ್ ಆದ ತಕ್ಷಣ ಮಾಯವಾಗುತ್ತದೆ */
+          let shopPickupOtp = o.pickupOtp || '2275';
           let commRate = getShopCommissionRate(shopOwner.shopType);
           let itemPriceVal = Number(o.basePrice || o.itemPrice || o.totalPrice || 800);
           let netAmtAfterComm = Math.round(itemPriceVal * (1 - commRate));
 
-          otpDisplayBox = `
+          otpOrStatusBox = `
             <div style="background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:7px; padding:7px; margin-top:6px; text-align:center;">
-              <p style="font-size:0.75rem; color:#1565c0; font-weight:bold;">🔑 ಡೆಲಿವರಿ ಪಿಕಪ್ ಒಟಿಪಿ (Pickup OTP):</p>
-              <div style="font-size:1.3rem; font-weight:bold; color:#0d47a1; letter-spacing:2px; margin:2px 0;">${generatedOtp}</div>
-              <p style="font-size:0.72rem; color:#333; font-weight:bold;">ಕಮಿಷನ್ ಕಟ್ ಆಗಿ ಉಳಿಯುವ ಶುದ್ಧ ಮೊತ್ತ: ₹${netAmtAfterComm}</p>
+              <p style="font-size:0.75rem; color:#1565c0; font-weight:bold;">🔑 ಅಂಗಡಿ ಪಿಕಪ್ ಒಟಿಪಿ (Shop Pickup OTP):</p>
+              <div style="font-size:1.3rem; font-weight:bold; color:#0d47a1; letter-spacing:2px; margin:2px 0;">${shopPickupOtp}</div>
+              <p style="font-size:0.68rem; color:#555;">(ಗ್ರಾಹಕರ ಡೆಲಿವರಿ OTP ಇದಕ್ಕಿಂತ ಬೇರೆಯಾಗಿರುತ್ತದೆ)</p>
+              <p style="font-size:0.72rem; color:#333; font-weight:bold; margin-top:2px;">ಕಮಿಷನ್ ಕಟ್ ಆಗಿ ಉಳಿಯುವ ಶುದ್ಧ ಮೊತ್ತ: ₹${netAmtAfterComm}</p>
+            </div>
+          `;
+        } else if (pickedUp) {
+          /* ಪಿಕಪ್ ಆದ ತಕ್ಷಣ OTP ಮಾಯವಾಗಿ ಅದರ ಜಾಗದಲ್ಲಿ ಡೆಲಿವರಿ ಸ್ಟೇಟಸ್ ಕಾಣುತ್ತದೆ */
+          otpOrStatusBox = `
+            <div class="status-banner-box status-picked">
+              🚚 ಡೆಲಿವರಿ ಬಾಯ್ ವಸ್ತುವನ್ನು ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ. ಡೆಲಿವರಿ ಸ್ಥಿತಿ: ಡೆಲಿವರಿಗೆ ತೆರಳಿದ್ದಾರೆ (ವಿವರ ಪೇಮೆಂಟ್ಸ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿಯೂ ಇದೆ).
             </div>
           `;
         }
@@ -1696,7 +1871,7 @@
                 <p style="font-size:0.72rem; color:#0288d1; font-weight:bold;">ಗ್ರಾಹಕರಿಗೆ ಒಟ್ಟು ಮೊತ್ತ: ₹${totalCustomerPrice}</p>
               </div>
             </div>
-            
+
             <div class="cust-address-box">
               <p style="font-weight:bold; font-size:0.8rem; color:#1b5e20;">📍 ಗ್ರಾಹಕರ ವಿವರಗಳು & ಜಿಪಿಎಸ್:</p>
               <p><b>ಹೆಸರು:</b> ${custName} | <b>ಫೋನ್:</b> ${custPhone}</p>
@@ -1710,9 +1885,9 @@
               <a href="${mapsUrl}" target="_blank" class="btn-map-loc">🗺️ ಗೂಗಲ್ ಜಿಪಿಎಸ್ ಲೊಕೇಶನ್</a>
             </div>
 
-            <p style="margin-top:5px; font-size:0.72rem; color:#666;"><b>ಸ್ಥಿತಿ:</b> ${orderStatus}</p>
+            <p style="margin-top:5px; font-size:0.74rem; color:#333;"><b>ಸ್ಥಿತಿ:</b> ${getOrderStatusKannadaLabel(o)}</p>
             ${actionButtonHTML}
-            ${otpDisplayBox}
+            ${otpOrStatusBox}
           </div>
         `;
       }).join('');
@@ -1720,7 +1895,13 @@
 
     function renderReturnsList(orders) {
       const listDiv = document.getElementById('shopReturnsList');
-      const returns = orders.filter(o => o.isReturnRequested || o.status === 'RETURNED' || o.isReturned);
+      const returns = orders.filter(o =>
+        o.isReturnRequested ||
+        o.status === 'RETURNED' ||
+        o.isReturned ||
+        o.status === 'RETURN_COMPLETED' ||
+        isOrderCancelledByDelivery(o)
+      );
 
       if (returns.length === 0) {
         listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777; text-align:center; padding:14px;">ಯಾವುದೇ ರಿಟರ್ನ್ ಅಥವಾ ಎಕ್ಸ್ಚೇಂಜ್ ವಿನಂತಿಗಳು ಬಂದಿಲ್ಲ.</p>';
@@ -1730,8 +1911,8 @@
       listDiv.innerHTML = returns.map(o => {
         let photosHtml = '';
         if (o.returnPhotos && o.returnPhotos.length > 0) {
-          photosHtml = `<div style="display:flex; gap:5px; margin-top:6px;">` + 
-            o.returnPhotos.map(img => `<img src="${img}" style="width:60px; height:60px; object-fit:cover; border-radius:5px; border:1px solid #ccc;">`).join('') + 
+          photosHtml = `<div style="display:flex; gap:5px; margin-top:6px;">` +
+            o.returnPhotos.map(img => `<img src="${img}" style="width:60px; height:60px; object-fit:cover; border-radius:5px; border:1px solid #ccc;">`).join('') +
             `</div>`;
         }
 
@@ -1742,17 +1923,20 @@
         let returnMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(custVillage + ' ' + custTaluk + ' ' + custDistrict)}`;
 
         let returnOtpCode = o.returnOtp || '8842';
+        let cancelledInfo = isOrderCancelledByDelivery(o)
+          ? `<p style="margin-top:4px; color:#b71c1c; font-weight:bold;">❌ ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದಾರೆ — ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿ ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ.</p>`
+          : `<p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್'}</p>`;
 
         return `
           <div class="order-item return-alert" style="border-left-width:6px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:0.75rem; font-weight:bold; color:#c62828;">ಆರ್ಡರ್ ಐಡಿ: ${o.orderId}</span>
-              <span style="font-size:0.7rem; background:#ffebee; padding:2px 5px; border-radius:4px; color:#d32f2f; font-weight:bold;">${o.status === 'RETURN_COMPLETED' ? '✔ ಮುಕ್ತಾಯ' : 'ರಿಟರ್ನ್ ಪಿಕಪ್ ಬಾಕಿ'}</span>
+              <span style="font-size:0.7rem; background:#ffebee; padding:2px 5px; border-radius:4px; color:#d32f2f; font-weight:bold;">${o.status === 'RETURN_COMPLETED' ? '✔ ಮುಕ್ತಾಯ' : 'ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ ಸ್ಟೇಟಸ್'}</span>
             </div>
             <p style="margin-top:4px;"><b>ಪ್ರಾಡಕ್ಟ್:</b> ${o.productName} (₹${o.basePrice || o.itemPrice || o.totalPrice})</p>
             <p style="margin-top:2px;"><b>ಗ್ರಾಹಕರು:</b> ${o.customer?.name} (${custPhone})</p>
-            <p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್'}</p>
-            
+            ${cancelledInfo}
+
             <div style="background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:6px; padding:6px; margin:6px 0; text-align:center;">
               <p style="font-size:0.7rem; color:#1565c0; font-weight:bold;">🔄 ಡೆಲಿವರಿ ರಿಟರ್ನ್ ಒಟಿಪಿ (Return OTP):</p>
               <div style="font-size:1.15rem; font-weight:bold; color:#0d47a1; letter-spacing:2px;">${returnOtpCode}</div>
@@ -1784,43 +1968,54 @@
       }
     }
 
-    function renderPaymentsLedger(orders, commRate, commPercentageStr) {
+    function renderPaymentsLedger(statusOrders, commRate, commPercentageStr, totalSales, totalReturned, netPayable) {
       const summaryDiv = document.getElementById('paymentLedgerSummary');
       const listDiv = document.getElementById('shopPaymentsList');
-      const delivered = orders.filter(o => o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'RETURN_COMPLETED');
-      const returned = orders.filter(o => o.status === 'RETURNED' || o.isReturned || o.status === 'RETURN_COMPLETED' || o.isReturnRequested);
-      
-      let totalSales = 0;
-      delivered.forEach(o => {
-        totalSales += Number(o.basePrice || o.itemPrice || o.totalPrice || 0);
-      });
-
-      let totalReturned = 0;
-      returned.forEach(o => {
-        totalReturned += Number(o.basePrice || o.itemPrice || o.totalPrice || 0);
-      });
-
-      let effectiveSales = Math.max(0, totalSales - totalReturned);
-      let netPayable = Math.round(effectiveSales * (1 - commRate));
+      const activeUpi = getActiveUpiId();
+      const activeQr = getActiveQrPhoto();
 
       summaryDiv.innerHTML = `
-        <p><b>UPI ID:</b> <span style="color:#0d47a1; font-weight:bold;">${SHOP_UPI_ID}</span></p>
-        <p><b>ಅಂಗಡಿ ವಿಭಾಗ:</b> <span style="color:#e65100; font-weight:bold;">${shopOwner.shopType} (${commPercentageStr} ಕಮಿಷನ್)</span></p>
-        <p><b>ಒಟ್ಟು ಡೆಲಿವರಿ ಆದ ಮಾರಾಟ:</b> ₹${totalSales}</p>
-        <p><b>ರಿಟರ್ನ್ ಮೈನಸ್ ಆಗಿರುವ ಮೊತ್ತ:</b> <span style="color:#d32f2f;">- ₹${totalReturned}</span></p>
+        <p><b>UPI ID:</b> <span style="color:#0d47a1; font-weight:bold;">${activeUpi}</span></p>
+        <p><b>ಮಾಸ್ಟರ್ ಕಮಿಷನ್ ದರ:</b> <span style="color:#e65100; font-weight:bold;">${commPercentageStr}</span></p>
+        <p><b>ಒಟ್ಟು ಡೆಲಿವರಿ ಸಕ್ಸಸ್ ಮಾರಾಟ:</b> ₹${totalSales}</p>
+        <p><b>ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಮೈನಸ್ ಮೊತ್ತ:</b> <span style="color:#d32f2f;">- ₹${totalReturned}</span></p>
         <p><b>ಕಮಿಷನ್ ಕಟ್ (${commPercentageStr}) ಹೋಗಿ ಉಳಿದ ಶುದ್ಧ ಮೊತ್ತ:</b> <span style="color:#2e7d32; font-weight:bold; font-size:1rem;">₹${netPayable}</span></p>
       `;
 
-      listDiv.innerHTML = delivered.map(o => {
+      if (!statusOrders || statusOrders.length === 0) {
+        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಪಿಕಪ್ ಆದ, ಡೆಲಿವರಿ ಆದ ಅಥವಾ ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳ ಪೇಮೆಂಟ್ ಸ್ಟೇಟಸ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>';
+        return;
+      }
+
+      listDiv.innerHTML = statusOrders.map(o => {
         let price = Number(o.basePrice || o.itemPrice || o.totalPrice || 0);
         let discountedPrice = Math.round(price * (1 - commRate));
+        let statusClass = 'status-picked';
+        let statusText = '🚚 ಪಿಕಪ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ';
+
+        if (isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED') {
+          statusClass = 'status-delivered';
+          statusText = '✔ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered) — ಪೇಮೆಂಟ್ ಲೆಕ್ಕಾಚಾರ ಸಿದ್ಧ';
+        } else if (isOrderCancelledByDelivery(o) || o.status === 'RETURNED' || o.isReturnRequested) {
+          statusClass = 'status-cancelled-return';
+          statusText = '❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ — ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ';
+        }
+
         return `
           <div class="order-item" style="border-left-color: var(--warning); background:#fffde7;">
-            <p><b>${o.productName}</b> - ಅಸಲಿ ಬೆಲೆ: ₹${price} (${commPercentageStr} ಕಮಿಷನ್ ಕಟ್ ಆಗಿ: <b>₹${discountedPrice}</b>)</p>
-            <p style="font-size:0.72rem; color:#e65100; font-weight:bold; margin-top:2px;">✔ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್ ಆಗಿದೆ</p>
+            <p><b>ID: ${o.orderId || 'OD000000'} | ${o.productName}</b></p>
+            <p style="margin-top:2px;">ಅಸಲಿ ಬೆಲೆ: <b>₹${price}</b> | ಕಮಿಷನ್ ಕಡಿತ (${commPercentageStr}) ನಂತರ ಶುದ್ಧ ಮೊತ್ತ: <b style="color:#2e7d32;">₹${discountedPrice}</b></p>
+            <div class="status-banner-box ${statusClass}">${statusText}</div>
+            <div class="bill-qr-pay-box" style="margin-top:6px;">
+              <img src="${activeQr}" alt="QR Code" onerror="this.src='https://via.placeholder.com/78/ffffff/0d47a1?text=QR'">
+              <div class="bill-qr-meta">
+                <p style="font-weight:bold; color:#0d47a1;">📲 ಪೇಮೆಂಟ್ QR & UPI</p>
+                <span class="bill-upi-text">UPI: ${activeUpi}</span>
+              </div>
+            </div>
           </div>
         `;
-      }).join('') || '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಪೇಮೆಂಟ್ ಹಿಸ್ಟರಿ ಇಲ್ಲ.</p>';
+      }).join('');
     }
 
     function openPrintModalForOrder(docId, orderId, productName, basePrice, custName, custPhone, custVillage, custTaluk, custDistrict, custPincode, custLandmark, paymentMode) {
@@ -1839,7 +2034,8 @@
       const custPinVal = custPincode || '';
       const custLandVal = custLandmark ? ` (${custLandmark})` : '';
 
-      const qrToPrint = (shopOwner && shopOwner.qrPhoto) ? shopOwner.qrPhoto : 'qr-payment.png';
+      const qrToPrint = getActiveQrPhoto();
+      const upiToPrint = getActiveUpiId();
 
       currentShareText =
         `📍 *ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್*\n` +
@@ -1847,7 +2043,7 @@
         `💳 ಪಾವತಿ ವಿಧಾನ: *${paymentText}*\n` +
         `📦 ವಸ್ತು: ${productName}\n` +
         `💰 ಬೆಲೆ: ₹${basePrice}\n` +
-        `📲 UPI ID: ${SHOP_UPI_ID}\n\n` +
+        `📲 UPI ID: ${upiToPrint}\n\n` +
         `👤 *ಗ್ರಾಹಕರ ವಿಳಾಸ:*\n` +
         `ಹೆಸರು: ${custName}\n` +
         `ಫೋನ್: ${custPhone}\n` +
@@ -1877,8 +2073,8 @@
           <img src="${qrToPrint}" alt="QR Code" onerror="this.src='https://via.placeholder.com/80/ffffff/0d47a1?text=QR'">
           <div class="bill-qr-meta">
             <p style="font-weight:bold; color:#0d47a1;">📲 ಸ್ಕ್ಯಾನ್ & ಆನ್ಲೈನ್ ಪೇಮೆಂಟ್ (₹${basePrice})</p>
-            <span class="bill-upi-text">UPI: ${SHOP_UPI_ID}</span>
-            <p style="font-size:0.66rem; color:#475569; margin-top:2px;">ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು.</p>
+            <span class="bill-upi-text">UPI: ${upiToPrint}</span>
+            <p style="font-size:0.66rem; color:#475569; margin-top:2px;">ಡೆಲಿವರಿ ಬಾಯ್ / ಗ್ರಾಹಕರು ಇಲ್ಲಿಂದಲೇ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು.</p>
           </div>
         </div>
 
@@ -1902,23 +2098,16 @@
       }
     }
 
-    function renderArchivedOrders(orders) {
-      const listDiv = document.getElementById('shopArchivedOrdersList');
-      const archived = orders.filter(o => o.status === 'DELIVERED' || o.status === 'STEP_4' || o.status === 'RETURN_COMPLETED');
-      
-      listDiv.innerHTML = archived.map(o => `
-        <div class="order-item archived" style="border-left-color: #ff9800;">
-          <p><b>${o.productName}</b> - ₹${o.basePrice || o.itemPrice || o.totalPrice}</p>
-          <p style="font-size:0.72rem; color:#e65100; font-weight:bold; margin-top:2px;">✔ ಆರ್ಡರ್ ಪೂರ್ಣಗೊಂಡಿದೆ</p>
-        </div>
-      `).join('') || '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹಳೆಯ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>';
-    }
-
-    async function updateOrderStatus(orderId, newStatus, existingOtp) {
+    async function updateOrderStatus(orderId, newStatus, shopPickupOtp, custDeliveryOtp) {
       try {
         let updateData = { status: newStatus };
-        if (newStatus === 'STEP_3' && existingOtp) {
-          updateData.pickupOtp = existingOtp;
+        if (newStatus === 'STEP_3' && shopPickupOtp) {
+          /* ಅಂಗಡಿ ಪಿಕಪ್ OTP ಮತ್ತು ಗ್ರಾಹಕ ಡೆಲಿವರಿ OTP ಬೇರೆ ಬೇರೆಯಾಗಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ */
+          updateData.pickupOtp = String(shopPickupOtp);
+          updateData.deliveryOtp = String(custDeliveryOtp || Math.floor(1000 + Math.random() * 9000));
+          updateData.isPickedUp = false;
+          updateData.qrPhoto = getActiveQrPhoto();
+          updateData.upiId = getActiveUpiId();
         }
         await window.updateDoc(window.doc(window.db, "orders", orderId), updateData);
         alert("✅ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
