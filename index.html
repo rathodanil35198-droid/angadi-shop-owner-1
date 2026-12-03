@@ -9,11 +9,12 @@
 
   <meta name="google-site-verification" content="ZgEiG1KeQR2v__zpU2O3CpOBqjORyCDkBn5yInF902c" />
 
-  <title id="pageTitle">ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್ | ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್ - Namma Ooru Shopping & Shop Owner Panel</title>
-  <meta name="description" content="ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ನಮ್ಮ ಊರು ಮಾಲೀಕರ ಆಪ್, ನಮ್ಮ ಊರು ವೆಂಡರ್ ಆಪ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Namma Ooru Shopping, Shop Owner Panel, Vendor App for Karnataka Taluks and Districts.">
-  <meta name="keywords" content="ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ನಮ್ಮ ಊರು ಪಾರ್ಟ್ನರ್ ಆ್ಯಪ್, ನಮ್ಮ ಊರು ಮಾಲೀಕರ ಆಪ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Namma Ooru Shopping, Shop Owner Panel">
+  <title id="pageTitle">ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ | Poonam Partner App - ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್</title>
+  <meta name="description" content="ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್, Poonam Partner App, ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Shop Owner Panel, Vendor App for Karnataka Taluks and Districts.">
+  <meta name="keywords" content="ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್, Poonam Partner App, ಪೂನಂ ಪಾರ್ಟ್ನರ್, ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್, ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್, Shop Owner Panel">
 
   <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="manifest" href="manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,13 +85,30 @@
     .splash-text { color: #ffffff; margin-top: 18px; font-size: 1.25rem; font-weight: 800; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
 
     header { background-color: var(--primary); color: white; padding: 9px 12px; text-align: center; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.18); }
+    .header-brand-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; }
+    .header-app-logo { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 2px solid #fff; background: #fff; }
     header h1 { font-size: 1.15rem; }
+
     .support-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-bottom: 6px; align-items: center; }
     .sup-btn { background: #25d366; color: white; border: none; padding: 4px 6px; border-radius: 5px; font-size: 0.65rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 2px; line-height: 1.15; }
     .sup-btn.call { background: #ff9800; }
 
-    .mini-share-btn { background: #25d366; color: white; border: none; padding: 4px 6px; border-radius: 5px; font-size: 0.65rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; line-height: 1.15; animation: glowing-pulse 1.5s infinite; }
-    @keyframes glowing-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 5px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+    /* ಕೆಳಗೆ ಮಧ್ಯದಲ್ಲಿ ಬರುವ ದೊಡ್ಡ ವಾಟ್ಸಾಪ್ ಲಿಂಕ್ ಶೇರ್ ಬಟನ್ */
+    .bottom-center-share-wrap {
+      display: flex; justify-content: center; align-items: center;
+      margin: 14px 0 8px 0; padding: 0 6px;
+    }
+    .big-center-share-btn {
+      width: 100%; max-width: 360px;
+      background: linear-gradient(135deg, #1ebe5d, #25d366);
+      color: #ffffff; border: 2px solid #128c7e;
+      padding: 12px 16px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+      animation: glowing-pulse 1.5s infinite;
+    }
+    @keyframes glowing-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
     .install-app-banner { background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; padding: 8px 11px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.8rem; }
     .install-action-btn { background: #fff; color: #2e7d32; border: none; padding: 5px 10px; border-radius: 5px; font-size: 0.75rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
@@ -237,72 +255,37 @@
 
     #serverDownOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 99999; display: none; justify-content: center; align-items: center; padding: 20px; text-align: center; color: white; }
 
-    /* ಮೊಬೈಲ್ ಮತ್ತು ಡೆಸ್ಕ್‌ಟಾಪ್ ಪ್ರಿಂಟ್ Preview ಖಾಲಿ ಬಾರದಂತೆ ಸರಿಪಡಿಸಿದ @media print */
     @media print {
       @page { size: auto; margin: 6mm; }
       html, body {
-        width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
-        overflow: visible !important;
-        position: static !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
+        width: 100% !important; height: auto !important; min-height: 0 !important;
+        overflow: visible !important; position: static !important;
+        background: #ffffff !important; padding: 0 !important; margin: 0 !important;
       }
-      body * {
-        visibility: hidden !important;
-      }
-      #printModal, #printModal * {
-        visibility: visible !important;
-      }
+      body * { visibility: hidden !important; }
+      #printModal, #printModal * { visibility: visible !important; }
       #printModal {
-        position: static !important;
-        display: block !important;
-        width: 100% !important;
-        height: auto !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        overflow: visible !important;
+        position: static !important; display: block !important; width: 100% !important;
+        height: auto !important; background: #ffffff !important; padding: 0 !important;
+        margin: 0 !important; overflow: visible !important;
       }
       .modal-content-box {
-        position: static !important;
-        display: block !important;
-        visibility: visible !important;
-        box-shadow: none !important;
-        border: 1.5px solid #000000 !important;
-        border-radius: 6px !important;
-        max-width: 100% !important;
-        width: 100% !important;
-        padding: 8px !important;
-        margin: 0 !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        page-break-inside: avoid;
-        break-inside: avoid;
+        position: static !important; display: block !important; visibility: visible !important;
+        box-shadow: none !important; border: 1.5px solid #000000 !important;
+        border-radius: 6px !important; max-width: 100% !important; width: 100% !important;
+        padding: 8px !important; margin: 0 !important; background: #ffffff !important;
+        color: #000000 !important; page-break-inside: avoid; break-inside: avoid;
       }
       #printModal h3 { font-size: 0.85rem !important; margin-bottom: 5px !important; color: #000 !important; }
       #printModalBody {
-        display: block !important;
-        visibility: visible !important;
-        padding: 6px !important;
-        margin-bottom: 0 !important;
-        font-size: 0.75rem !important;
-        line-height: 1.32 !important;
-        border: 1px solid #333 !important;
-        background: #ffffff !important;
-        color: #000000 !important;
+        display: block !important; visibility: visible !important; padding: 6px !important;
+        margin-bottom: 0 !important; font-size: 0.75rem !important; line-height: 1.32 !important;
+        border: 1px solid #333 !important; background: #ffffff !important; color: #000000 !important;
       }
       .cust-address-box, .shop-return-address-box, .bill-qr-pay-box {
-        display: block !important;
-        visibility: visible !important;
-        padding: 5px 6px !important;
-        margin: 4px 0 !important;
+        display: block !important; visibility: visible !important; padding: 5px 6px !important; margin: 4px 0 !important;
       }
-      .bill-qr-pay-box {
-        display: flex !important;
-      }
+      .bill-qr-pay-box { display: flex !important; }
       .bill-qr-pay-box img { width: 68px !important; height: 68px !important; }
       .btn-print, .btn-share, #printModal .btn-danger { display: none !important; visibility: hidden !important; }
     }
@@ -321,26 +304,28 @@
 
   <div id="splashScreen">
     <div class="splash-logo-box">
-      <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150/1e88e5/ffffff?text=NO+SHOPPING'">
+      <img src="logo.png" alt="ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ Logo" onerror="this.src='https://via.placeholder.com/150/1e88e5/ffffff?text=POONAM+PARTNER'">
     </div>
-    <div class="splash-text">🏪 ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್</div>
+    <div class="splash-text">🏪 ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್</div>
   </div>
 
   <div class="support-bar">
     <button onclick="logoutShop()" class="sup-btn" style="background:#e53935;">🔄 ಮರು ಲಾಗಿನ್</button>
     <a href="tel:8105010768" class="sup-btn call">📞 ತುರ್ತು ಕಾಲ್ ಸೇವೆ</a>
     <a href="https://chat.whatsapp.com/FVqMudphf523fv65gFRtP1?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="sup-btn">💬 ವಾಟ್ಸಾಪ್ ಜಾಯಿನಿಂಗ್</a>
-    <button onclick="shareAppViaWhatsApp()" class="mini-share-btn">🟢 ಲಿಂಕನ್ನು ಶೇರ್ ಮಾಡಿ</button>
   </div>
 
   <div class="container">
     <header>
-      <h1>🏪 ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್</h1>
-      <p style="font-size: 0.74rem; opacity: 0.92;">ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್ | Shop Owner & Vendor Panel</p>
+      <div class="header-brand-row">
+        <img src="logo.png" alt="ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್" class="header-app-logo" onerror="this.src='https://via.placeholder.com/32/ffffff/1e88e5?text=PP'">
+        <h1>ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್</h1>
+      </div>
+      <p style="font-size: 0.74rem; opacity: 0.92;">Poonam Partner App | ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್ & Vendor Panel</p>
     </header>
 
     <div class="install-app-banner" id="installBanner">
-      <span>📱 "ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್" ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!</span>
+      <span>📱 "ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್" ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!</span>
       <button class="install-action-btn" onclick="triggerAppInstall()">📲 ಇನ್‌ಸ್ಟಾಲ್</button>
     </div>
 
@@ -371,12 +356,12 @@
       </div>
     </div>
 
-    <!-- ಫ್ಲಿಪ್ಕಾರ್ಟ್ ಶೈಲಿಯ ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal -->
+    <!-- ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal -->
     <div id="printModal" class="modal">
       <div class="modal-content-box" style="text-align: left; max-width: 340px; padding: 10px;">
         <div class="bill-brand-header">
-          <img src="logo.png" alt="ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್" onerror="this.src='https://via.placeholder.com/24/1e88e5/ffffff?text=NO'">
-          <span class="bill-brand-title">ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್</span>
+          <img src="logo.png" alt="ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್" onerror="this.src='https://via.placeholder.com/24/1e88e5/ffffff?text=PP'">
+          <span class="bill-brand-title">ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್</span>
         </div>
         <h3 style="color: var(--primary); text-align: center; margin-bottom: 6px; font-size: 0.84rem;">🧾 ಆರ್ಡರ್ ಪ್ರಿಂಟ್ & ವಿಳಾಸ ಲೇಬಲ್</h3>
         <div id="printModalBody" style="font-size: 0.76rem; line-height: 1.32; background: #f8f9fa; padding: 8px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px;"></div>
@@ -408,7 +393,6 @@
         </div>
         <div class="form-group"><label><span class="opt-logo-badge orange">🏪</span> ಅಂಗಡಿಯ ಹೆಸರು:</label><input type="text" id="shopName" required placeholder="ಉದಾ: ಶ್ರೀ ಸೇವಾಲಾಲ್ ಸ್ಟೋರ್ಸ್"></div>
 
-        <!-- ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಮಾತ್ರ ಕಮಿಷನ್ ನಿಗದಿಯಾಗುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಪರ್ಸೆಂಟೇಜ್ ಇಲ್ಲ -->
         <div class="form-group">
           <label><span class="opt-logo-badge purple">🏷️</span> ಅಂಗಡಿಯ ಪ್ರಕಾರ (ವಿಭಾಗ):</label>
           <select id="shopType" required onchange="renderDynamicUploadForm(); syncShopTypeChips();">
@@ -504,7 +488,7 @@
       <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:4px; margin-bottom:10px;">
         <button class="btn btn-warning" style="font-size:0.72rem; padding:8px 3px;" onclick="showTab('upload')">➕ ಅಪ್ಲೋಡ್</button>
         <button class="btn btn-success" style="font-size:0.72rem; padding:8px 3px;" onclick="showTab('orders')">📦 ಆರ್ಡರ್ (<span id="orderCount">0</span>)</button>
-        <button class="btn btn-danger" style="font-size:0.72rem; padding:8px 3px;" onclick="showTab('returns')">🔄 ಎಕ್ಸ್ಚೇಂಜ್ (<span id="returnCountBadge">0</span>)</button>
+        <button class="btn btn-danger" style="font-size:0.72rem; padding:8px 3px;" onclick="showTab('returns')">🔄 ರಿಟರ್ನ್ (<span id="returnCountBadge">0</span>)</button>
         <button class="btn" style="font-size:0.72rem; padding:8px 3px; background:#8e24aa;" onclick="showTab('payments')">💳 ಪೇಮೆಂಟ್</button>
       </div>
 
@@ -520,12 +504,12 @@
             <input type="text" id="prodSideComment" maxlength="45" placeholder="ಉದಾ: ಸೂಪರ್ ಕ್ವಾಲಿಟಿ / ಹೊಸ ಸ್ಟಾಕ್ / ಫಾಸ್ಟ್">
           </div>
 
+          <!-- ರಿಟರ್ನ್ ಇದೆ / ರಿಟರ್ನ್ ಇಲ್ಲ (ಎರಡು ಆಪ್ಷನ್‌ಗಳು ಮಾತ್ರ) -->
           <div class="form-group" style="background:#fff3e0; padding:7px; border-radius:7px; border:1px solid #ffe0b2; margin-top:7px;">
-            <label style="color:#d32f2f;"><span class="opt-logo-badge red">🔄</span> ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಸೌಲಭ್ಯವಿದೆಯೇ?</label>
+            <label style="color:#d32f2f;"><span class="opt-logo-badge red">🔄</span> ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ ಸೌಲಭ್ಯವಿದೆಯೇ?</label>
             <select id="prodReturnPolicy" required style="font-weight:bold;" onchange="syncReturnPolicyChips()">
-              <option value="EXCHANGE_ONLY">🔁 ಹೌದು, ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ ಇದೆ (Exchange Available)</option>
-              <option value="RETURN_AVAILABLE">↩️ ಹೌದು, ರಿಟರ್ನ್ & ಎಕ್ಸ್ಚೇಂಜ್ ಇದೆ (Return & Exchange)</option>
-              <option value="NO">🚫 ಇಲ್ಲ, ರಿಟರ್ನ್ ಇಲ್ಲ (No Return / Final Sale)</option>
+              <option value="RETURN_AVAILABLE">↩️ ರಿಟರ್ನ್ ಇದೆ (Return Available)</option>
+              <option value="NO">🚫 ರಿಟರ್ನ್ ಇಲ್ಲ (No Return)</option>
             </select>
             <div id="returnPolicyLogoChips" class="logo-chips-strip"></div>
           </div>
@@ -554,16 +538,16 @@
         <div id="shopProductsGrid" class="grid-small"></div>
       </div>
 
-      <!-- ಹೊಸ ಆರ್ಡರ್‌ಗಳು ಮಾತ್ರ ಇಲ್ಲಿರುತ್ತವೆ -->
+      <!-- ಹೊಸ ಆರ್ಡರ್‌ಗಳು -->
       <div id="tabOrders" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
         <h2>📦 ಪ್ರಸ್ತುತ ಹೊಸ ಆರ್ಡರ್‌ಗಳು</h2>
         <div id="shopOrdersList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- ರಿಟರ್ನ್‌ಗಳು / ಎಕ್ಸ್ಚೇಂಜ್ -->
+      <!-- ರಿಟರ್ನ್‌ಗಳು (ಕ್ಯಾನ್ಸಲ್ ಆದರೆ ಆಟೋ ಡಿಲೀಟ್ ಆಗುತ್ತದೆ) -->
       <div id="tabReturns" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
-        <h2>🔄 ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಅಥವಾ ಎಕ್ಸ್ಚೇಂಜ್ ಮಾಡಲು ಕೋರಿರುವ ವಸ್ತುಗಳು</h2>
-        <p style="font-size:0.75rem; color:#666; margin-bottom:8px;">ಇಲ್ಲಿ ಗ್ರಾಹಕರು ಕಳುಹಿಸಿರುವ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಮತ್ತು ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ / ರಿಟರ್ನ್ ಸ್ಥಿತಿ ಕಾಣಿಸುತ್ತದೆ.</p>
+        <h2>🔄 ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಮಾಡಲು ಕೋರಿರುವ ವಸ್ತುಗಳು</h2>
+        <p style="font-size:0.75rem; color:#666; margin-bottom:8px;">ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದರೆ ಅದು ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಆಗಿ ಇಲ್ಲಿಂದ ಮಾಯವಾಗುತ್ತದೆ.</p>
         <div id="shopReturnsList" style="margin-top:8px;"></div>
       </div>
 
@@ -572,6 +556,14 @@
         <h2>💳 ಪೇಮೆಂಟ್ಸ್, ಡೆಲಿವರಿ ಸ್ಟೇಟಸ್ & ಕಮಿಷನ್ ಲೆಕ್ಕಾಚಾರ</h2>
         <div id="paymentLedgerSummary" style="background:#e3f2fd; padding:9px; border-radius:7px; margin-bottom:10px; font-size:0.8rem;"></div>
         <div id="shopPaymentsList" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- ಕೆಳಗೆ ಮಧ್ಯದಲ್ಲಿ ದೊಡ್ಡ ವಾಟ್ಸಾಪ್ ಶೇರ್ ಬಟನ್ -->
+      <div class="bottom-center-share-wrap">
+        <button type="button" onclick="shareAppViaWhatsApp()" class="big-center-share-btn">
+          <span>🟢</span>
+          <span>ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಲಿಂಕ್ ಶೇರ್ ಮಾಡಿ (Share Link)</span>
+        </button>
       </div>
 
     </div>
@@ -587,6 +579,7 @@
     let tempGpsCoordinates = "";
     let masterCommissionConfig = { globalRate: 0, byShopType: {} };
     const DEFAULT_UPI_ID = "8105010768anil@slc";
+    const autoDeletedReturnIds = new Set();
 
     function getActiveUpiId() {
       return (shopOwner && shopOwner.upiId) ? shopOwner.upiId : DEFAULT_UPI_ID;
@@ -643,8 +636,7 @@
 
     function syncReturnPolicyChips() {
       renderLogoChips('returnPolicyLogoChips', 'prodReturnPolicy', [
-        { logo: '🔁', label: 'ಎಕ್ಸ್ಚೇಂಜ್ ಮಾತ್ರ', value: 'EXCHANGE_ONLY' },
-        { logo: '↩️', label: 'ರಿಟರ್ನ್ & ಎಕ್ಸ್ಚೇಂಜ್', value: 'RETURN_AVAILABLE' },
+        { logo: '↩️', label: 'ರಿಟರ್ನ್ ಇದೆ', value: 'RETURN_AVAILABLE' },
         { logo: '🚫', label: 'ರಿಟರ್ನ್ ಇಲ್ಲ', value: 'NO' }
       ]);
     }
@@ -678,7 +670,6 @@
       }
     };
 
-    /* ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಸೇವ್ ಮಾಡಿದ ಕಮಿಷನ್ ರೇಟ್ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಲು */
     function listenMasterCommissionRates() {
       try {
         window.onSnapshot(window.doc(window.db, "settings", "commission_rates"), (docSnap) => {
@@ -700,7 +691,6 @@
       }
     }
 
-    /* ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಲ್ಲಿ ಸೇವ್ ಮಾಡಿರುವ ಶೇಕಡಾವಾರು (0% ಡೀಫಾಲ್ಟ್) */
     function getShopCommissionRate(shopType) {
       if (shopOwner && typeof shopOwner.commissionPercent === 'number' && !isNaN(shopOwner.commissionPercent)) {
         return Math.max(0, Math.min(100, Number(shopOwner.commissionPercent))) / 100;
@@ -855,7 +845,7 @@
           deferredPrompt = null;
         });
       } else {
-        alert("📱 ಬ್ರೌಸರ್ ಮೆನು (ಮೂರು ಚುಕ್ಕೆಗಳು ⋮) ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ 'Install app' ಅಥವಾ 'Add to Home screen' ಆಯ್ಕೆಮಾಡಿ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ!");
+        alert("📱 ಬ್ರೌಸರ್ ಮೆನು (ಮೂರು ಚುಕ್ಕೆಗಳು ⋮) ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ 'Install app' ಅಥವಾ 'Add to Home screen' ಆಯ್ಕೆಮಾಡಿ ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ!");
       }
     }
 
@@ -889,7 +879,7 @@
 
     function shareAppViaWhatsApp() {
       const appUrl = window.location.href;
-      const shareText = `🏪 *ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್* \n\n` +
+      const shareText = `🏪 *ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ (Poonam Partner App)* \n\n` +
         `ನಿಮ್ಮ ಸ್ವಂತ ಅಂಗಡಿ ಅಥವಾ ಬ್ಯುನೆಸ್ ಅನ್ನು ಆನ್‌ಲೈನ್ ಮಾಡಲು ಮತ್ತು ಸ್ಥಳೀಯ ಗ್ರಾಹಕರ ಆರ್ಡರ್‌ಗಳನ್ನು ಪಡೆಯಲು ಈ ಆಪ್ ಬಳಸಿ!\n\n` +
         `👉 ಆಪ್ ಓಪನ್ ಮಾಡಲು ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ:\n${appUrl}`;
 
@@ -1032,14 +1022,16 @@
           </div>
         `;
       } else if (currentShopType === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
+        /* ಚಿಕ್ಕ ಮಕ್ಕಳು vs ದೊಡ್ಡವರು (ಗಂಡು ಮಕ್ಕಳು / ಲೇಡೀಸ್) & ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ ಸಿಸ್ಟಮ್ */
         specificFields = `
           <div class="form-group">
-            <label><span class="opt-logo-badge">👔</span> ಗಂಡು ಮಕ್ಕಳಾ ಅಥವಾ ಲೇಡೀಸ್ (ಹೆಣ್ಣು ಮಕ್ಕಳ) ಬಟ್ಟೆಯೇ?</label>
-            <select id="clothGender" required onchange="renderClothSubOptions(); syncClothGenderChips();">
-              <option value="BOYS_MEN">ಗಂಡು ಮಕ್ಕಳು / ಪುರುಷರು</option>
-              <option value="LADIES">ಲೇಡೀಸ್ (ಹೆಣ್ಣು ಮಕ್ಕಳು)</option>
+            <label><span class="opt-logo-badge">👶</span> ಚಿಕ್ಕ ಮಕ್ಕಳ ಬಟ್ಟೆಯಾ ಅಥವಾ ದೊಡ್ಡವರ ಬಟ್ಟೆಯಾ?</label>
+            <select id="clothMainStage" required onchange="renderClothStageOptions(); syncClothStageChips();">
+              <option value="SMALL_KIDS">ಚಿಕ್ಕ ಮಕ್ಕಳು (ಪ್ಯಾಂಟ್, ಅಂಗಿ, ಬನಿಯನ್, ಟಿ-ಶರ್ಟ್, ಅಂಡರ್‌ವೇರ್)</option>
+              <option value="ADULT_BOYS">ದೊಡ್ಡವರು — ಗಂಡು ಮಕ್ಕಳು (ಅಂಡರ್‌ವೇರ್, ಅಂಗಿ, ಪ್ಯಾಂಟ್, ಬನಿಯನ್, ಟಿ-ಶರ್ಟ್)</option>
+              <option value="ADULT_LADIES">ದೊಡ್ಡವರು — ಲೇಡೀಸ್ / ಹೆಣ್ಣು ಮಕ್ಕಳು (ಸೀರೆ, ಡ್ರೆಸ್, ಕುರ್ತಾ, ಪಂಜಾಬಿ, ಲೆಹೆಂಗಾ...)</option>
             </select>
-            <div id="clothGenderChips" class="logo-chips-strip"></div>
+            <div id="clothStageChips" class="logo-chips-strip"></div>
           </div>
           <div id="clothSubOptionsContainer"></div>
         `;
@@ -1068,7 +1060,7 @@
         specificFields = `
           <div class="form-group">
             <label><span class="opt-logo-badge orange">⚡</span> ಎಲೆಕ್ಟ್ರಿಕಲ್ / ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ವಸ್ತು ಆಯ್ಕೆಮಾಡಿ:</label>
-            <select id="elecItemType" required onchange="updateElecSizeOptions(); syncElecTypeChips();">
+            <select id="elecItemType" required onchange="updateElecSizeOptions(); syncElecTypeChips(); syncElecSizeChips();">
               <option value="ಫ್ರಿಡ್ಜ್ (Fridge)">ಫ್ರಿಡ್ಜ್ (Fridge)</option>
               <option value="ಟೇಬಲ್ & ಚೇರ್ / ಟೇಬಲ್ ಲ್ಯಾಂಪ್ (Table)">ಟೇಬಲ್ (Table)</option>
               <option value="ಟಿವಿ (TV)">ಟಿವಿ (TV)</option>
@@ -1126,8 +1118,8 @@
         syncFootwearNumChips();
       }
       if (currentShopType === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
-        renderClothSubOptions();
-        syncClothGenderChips();
+        renderClothStageOptions();
+        syncClothStageChips();
       }
       if (currentShopType === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') {
         syncGiftTypeChips();
@@ -1225,138 +1217,197 @@
       renderLogoChips('footwearNumChips', 'footwearSize', items);
     }
 
-    function syncClothGenderChips() {
-      renderLogoChips('clothGenderChips', 'clothGender', [
-        { logo: '👦', label: 'ಗಂಡು ಮಕ್ಕಳು / ಪುರುಷರು', value: 'BOYS_MEN' },
-        { logo: '👩', label: 'ಲೇಡೀಸ್ (ಹೆಣ್ಣು ಮಕ್ಕಳು)', value: 'LADIES' }
+    /* ಬಟ್ಟೆ ವಿಭಾಗ: ಚಿಕ್ಕ ಮಕ್ಕಳು / ದೊಡ್ಡವರು (ಗಂಡು ಮಕ್ಕಳು / ಲೇಡೀಸ್) & ಆಟೋ ಸೈಜ್ */
+    function syncClothStageChips() {
+      renderLogoChips('clothStageChips', 'clothMainStage', [
+        { logo: '👶', label: 'ಚಿಕ್ಕ ಮಕ್ಕಳು', value: 'SMALL_KIDS' },
+        { logo: '👦', label: 'ದೊಡ್ಡವರು - ಗಂಡು', value: 'ADULT_BOYS' },
+        { logo: '👩', label: 'ದೊಡ್ಡವರು - ಲೇಡೀಸ್', value: 'ADULT_LADIES' }
       ]);
     }
 
-    function renderClothSubOptions() {
-      const gender = document.getElementById('clothGender')?.value;
+    function renderClothStageOptions() {
+      const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS';
       const subBox = document.getElementById('clothSubOptionsContainer');
       if (!subBox) return;
 
-      if (gender === 'BOYS_MEN') {
+      if (stage === 'SMALL_KIDS') {
         let kidAges = '';
-        for (let a = 5; a <= 18; a++) {
-          kidAges += `<option value="${a} ವರ್ಷ (Kids Age ${a})">${a} ವರ್ಷ (Age ${a})</option>`;
-        }
-        let pantSizes = '';
-        for (let p = 28; p <= 46; p += 2) {
-          pantSizes += `<option value="Pant ${p}">ಪ್ಯಾಂಟ್ ಸೈಜ್ ${p}</option>`;
+        for (let a = 1; a <= 14; a++) {
+          kidAges += `<option value="${a} ವರ್ಷ (Age ${a})">${a} ವರ್ಷ (Age ${a})</option>`;
         }
         subBox.innerHTML = `
           <div class="form-group">
-            <label><span class="opt-logo-badge">👥</span> ಗಂಡು ಮಕ್ಕಳಲ್ಲಿ ಚಿಕ್ಕ ಮಕ್ಕಳಾ ಅಥವಾ ದೊಡ್ಡವರಾ?</label>
-            <select id="boyAgeCategory" required onchange="toggleBoySizeFields(); syncBoyCatChips();">
-              <option value="KIDS">ಚಿಕ್ಕ ಮಕ್ಕಳು (5 ರಿಂದ 18 ವರ್ಷ)</option>
-              <option value="ADULT">ದೊಡ್ಡವರು (ಪ್ಯಾಂಟ್ 28-46 & ಶರ್ಟ್)</option>
+            <label><span class="opt-logo-badge green">🧸</span> ಚಿಕ್ಕ ಮಕ್ಕಳಲ್ಲಿ ಯಾವ ವಸ್ತು ಇದೆ? (ಪ್ಯಾಂಟ್ / ಅಂಗಿ / ಇತ್ಯಾದಿ):</label>
+            <select id="smallKidItemType" required onchange="updateAutoClothSizeByItem('smallKidItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncSmallKidItemChips();">
+              <option value="ಪ್ಯಾಂಟ್ (Kids Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option>
+              <option value="ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)">👔 ಅಂಗಿ / ಶರ್ಟ್ (Shirt)</option>
+              <option value="ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option>
+              <option value="ಬನಿಯನ್ (Kids Vest)">🦺 ಬನಿಯನ್ (Vest)</option>
+              <option value="ಅಂಡರ್‌ವೇರ್ (Kids Underwear)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option>
+              <option value="ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)">👗 ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Dress)</option>
             </select>
-            <div id="boyCatChips" class="logo-chips-strip"></div>
+            <div id="smallKidItemChips" class="logo-chips-strip"></div>
           </div>
           <div class="form-group">
-            <label><span class="opt-logo-badge orange">👕</span> ವಸ್ತುವಿನ ಹೆಸರು:</label>
-            <input type="text" id="clothType" required placeholder="ಉದಾ: ಪ್ಯಾಂಟ್ / ಶರ್ಟ್ / ಟಿ-ಶರ್ಟ್">
+            <label><span class="opt-logo-badge orange">🎂</span> ಮಗುವಿನ ವಯಸ್ಸು:</label>
+            <select id="smallKidAgeSelect" onchange="syncSmallKidAgeChips()">${kidAges}</select>
+            <div id="smallKidAgeChips" class="logo-chips-strip"></div>
           </div>
-          <div id="boyKidsAgeField" class="form-group">
-            <label><span class="opt-logo-badge green">🎂</span> ವಯಸ್ಸು ಆಯ್ಕೆ (5 ರಿಂದ 18 ವರ್ಷ):</label>
-            <select id="boyKidAgeSelect" onchange="syncBoyKidAgeChips()">${kidAges}</select>
-            <div id="boyKidAgeChips" class="logo-chips-strip"></div>
+          <div class="form-group">
+            <label><span class="opt-logo-badge purple">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ವಸ್ತುವಿಗೆ ತಕ್ಕಂತೆ):</label>
+            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
+            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
           </div>
-          <div id="boyAdultSizeFields" style="display:none;">
-            <div class="form-group">
-              <label><span class="opt-logo-badge">👖</span> ಪ್ಯಾಂಟ್ ಸೈಜ್ (28 ರಿಂದ 46):</label>
-              <select id="boyPantSizeSelect" onchange="syncBoyPantChips()">${pantSizes}</select>
-              <div id="boyPantChips" class="logo-chips-strip"></div>
-            </div>
-            <div class="form-group">
-              <label><span class="opt-logo-badge purple">👔</span> ಶರ್ಟ್ / ಅಂಗಿ ಸೈಜ್:</label>
-              <select id="boyShirtSizeSelect" onchange="syncBoyShirtChips()">
-                <option value="Shirt S">S Size</option>
-                <option value="Shirt M">M Size</option>
-                <option value="Shirt L">L Size</option>
-                <option value="Shirt XL">XL Size</option>
-                <option value="Shirt XXL">XXL Size</option>
-              </select>
-              <div id="boyShirtChips" class="logo-chips-strip"></div>
-            </div>
+          <div class="form-group">
+            <label><span class="opt-logo-badge">✨</span> ಬಣ್ಣ / ಹೆಚ್ಚುವರಿ ಹೆಸರು:</label>
+            <input type="text" id="clothType" required placeholder="ಉದಾ: ಕಾಟನ್ ಪ್ಯಾಂಟ್ / ಅಂಗಿ ಸೆಟ್">
           </div>
         `;
-        syncBoyCatChips();
-        syncBoyKidAgeChips();
-        syncBoyPantChips();
-        syncBoyShirtChips();
-      } else {
+        syncSmallKidItemChips();
+        syncSmallKidAgeChips();
+        updateAutoClothSizeByItem('smallKidItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
+      } else if (stage === 'ADULT_BOYS') {
         subBox.innerHTML = `
           <div class="form-group">
-            <label><span class="opt-logo-badge purple">👗</span> ಲೇಡೀಸ್ ಐಟಂ ಆಯ್ಕೆಮಾಡಿ (10 ಲೋಗೋಗಳು):</label>
-            <select id="ladiesItemType" required onchange="updateLadiesSizeOptions(); syncLadiesItemChips(); syncLadiesSizeChips();">
-              <option value="ಸೀರೆ (Saree)">ಸೀರೆ (Saree)</option>
-              <option value="ಡ್ರೆಸ್ (Dress)">ಡ್ರೆಸ್ (Dress)</option>
-              <option value="ಕುರ್ತಾ (Kurta)">ಕುರ್ತಾ (Kurta)</option>
-              <option value="ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)">ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)</option>
-              <option value="ಲೆಹೆಂಗಾ (Lehenga)">ಲೆಹೆಂಗಾ (Lehenga)</option>
-              <option value="ಟಾಪ್ (Top)">ಟಾಪ್ (Top)</option>
-              <option value="ಸ್ಕರ್ಟ್ (Skirt)">ಸ್ಕರ್ಟ್ (Skirt)</option>
-              <option value="ನೈಟಿ (Nighty)">ನೈಟಿ (Nighty)</option>
-              <option value="ದುಪಟ್ಟಾ (Dupatta)">ದುಪಟ್ಟಾ (Dupatta)</option>
-              <option value="ಬ್ಲೌಸ್ (Blouse)">ಬ್ಲೌಸ್ (Blouse)</option>
+            <label><span class="opt-logo-badge">👔</span> ಗಂಡು ಮಕ್ಕಳ ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ (ಅಂಡರ್‌ವೇರ್, ಅಂಗಿ, ಪ್ಯಾಂಟ್, ಬನಿಯನ್, ಟಿ-ಶರ್ಟ್):</label>
+            <select id="adultBoyItemType" required onchange="updateAutoClothSizeByItem('adultBoyItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncAdultBoyItemChips();">
+              <option value="ಅಂಗಿ (Shirt)">👔 ಅಂಗಿ (Shirt)</option>
+              <option value="ಪ್ಯಾಂಟ್ (Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option>
+              <option value="ಬನಿಯನ್ (Banian / Vest)">🦺 ಬನಿಯನ್ (Banian / Vest)</option>
+              <option value="ಟಿ-ಶರ್ಟ್ (T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option>
+              <option value="ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option>
+              <option value="ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)">🩳 ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)</option>
+              <option value="ಕುರ್ತಾ (Kurta)">👘 ಕುರ್ತಾ (Kurta)</option>
+            </select>
+            <div id="adultBoyItemChips" class="logo-chips-strip"></div>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ಆಯ್ಕೆ ಮಾಡಿದ ಬಟ್ಟೆಗೆ ತಕ್ಕಂತೆ):</label>
+            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
+            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
+          </div>
+          <div class="form-group">
+            <label><span class="opt-logo-badge orange">✨</span> ಬಟ್ಟೆ ಹೆಸರು / ಬ್ರಾಂಡ್ ವಿವರ:</label>
+            <input type="text" id="clothType" required placeholder="ಉದಾ: Formal Shirt / Cotton Pant / T-Shirt">
+          </div>
+        `;
+        syncAdultBoyItemChips();
+        updateAutoClothSizeByItem('adultBoyItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
+      } else {
+        /* ಲೇಡೀಸ್ / ಹೆಣ್ಣು ಮಕ್ಕಳು */
+        subBox.innerHTML = `
+          <div class="form-group">
+            <label><span class="opt-logo-badge purple">👗</span> ಲೇಡೀಸ್ (ಹೆಣ್ಣು ಮಕ್ಕಳು) ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ:</label>
+            <select id="ladiesItemType" required onchange="updateAutoClothSizeByItem('ladiesItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncLadiesItemChips();">
+              <option value="ಸೀರೆ (Saree)">🥻 ಸೀರೆ (Saree)</option>
+              <option value="ಡ್ರೆಸ್ (Dress)">👗 ಡ್ರೆಸ್ (Dress)</option>
+              <option value="ಕುರ್ತಾ (Kurta)">👘 ಕುರ್ತಾ (Kurta)</option>
+              <option value="ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)">👚 ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)</option>
+              <option value="ಲೆಹೆಂಗಾ (Lehenga)">💃 ಲೆಹೆಂಗಾ (Lehenga)</option>
+              <option value="ಟಾಪ್ (Top)">👕 ಟಾಪ್ (Top)</option>
+              <option value="ಸ್ಕರ್ಟ್ (Skirt)">🩱 ಸ್ಕರ್ಟ್ (Skirt)</option>
+              <option value="ನೈಟಿ (Nighty)">🛌 ನೈಟಿ (Nighty)</option>
+              <option value="ದುಪಟ್ಟಾ (Dupatta)">🧣 ದುಪಟ್ಟಾ (Dupatta)</option>
+              <option value="ಬ್ಲೌಸ್ (Blouse)">🦺 ಬ್ಲೌಸ್ (Blouse)</option>
             </select>
             <div id="ladiesItemChips" class="logo-chips-strip"></div>
           </div>
           <div class="form-group">
-            <label><span class="opt-logo-badge green">📏</span> ಲೇಡೀಸ್ ಬಟ್ಟೆ ಸೈಜ್ / ವಿವರ:</label>
-            <select id="ladiesSizeOpt" required onchange="syncLadiesSizeChips()"></select>
-            <div id="ladiesSizeChips" class="logo-chips-strip"></div>
+            <label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ಲೇಡೀಸ್ ಬಟ್ಟೆಗೆ ತಕ್ಕಂತೆ):</label>
+            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
+            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
           </div>
           <div class="form-group">
             <label><span class="opt-logo-badge orange">✨</span> ಹೆಚ್ಚುವರಿ ಹೆಸರು / ವಿವರ:</label>
             <input type="text" id="clothType" required placeholder="ಉದಾ: Silk Saree / Cotton Kurti">
           </div>
         `;
-        updateLadiesSizeOptions();
         syncLadiesItemChips();
-        syncLadiesSizeChips();
+        updateAutoClothSizeByItem('ladiesItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
       }
     }
 
-    function syncBoyCatChips() {
-      renderLogoChips('boyCatChips', 'boyAgeCategory', [
-        { logo: '🧒', label: 'ಚಿಕ್ಕ ಮಕ್ಕಳು (5-18)', value: 'KIDS' },
-        { logo: '🧔', label: 'ದೊಡ್ಡವರು (28-46)', value: 'ADULT' }
+    /* ಆಯ್ಕೆ ಮಾಡಿದ ಬಟ್ಟೆಗೆ ತಕ್ಕ ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್‌ಗಳನ್ನು ತುಂಬುವ ಫಂಕ್ಷನ್ */
+    function updateAutoClothSizeByItem(itemSelectId, sizeSelectId, chipsContainerId) {
+      const itemVal = document.getElementById(itemSelectId)?.value || '';
+      const sizeSel = document.getElementById(sizeSelectId);
+      if (!sizeSel) return;
+
+      let optionsList = [];
+
+      if (itemVal.includes('ಪ್ಯಾಂಟ್') || itemVal.includes('ಜೀನ್ಸ್')) {
+        for (let p = 26; p <= 44; p += 2) {
+          optionsList.push({ logo: String(p), label: `Size ${p}`, value: `${p} Size` });
+        }
+      } else if (itemVal.includes('ಅಂಡರ್‌ವೇರ್')) {
+        ['75 cm (S)', '80 cm (M)', '85 cm (L)', '90 cm (XL)', '95 cm (XXL)'].forEach(s => {
+          optionsList.push({ logo: s.split(' ')[0], label: s, value: s });
+        });
+      } else if (itemVal.includes('ಸೀರೆ') || itemVal.includes('ದುಪಟ್ಟಾ')) {
+        optionsList = [
+          { logo: '5.5m', label: 'Free Size (5.5m)', value: 'Free Size (5.5m)' },
+          { logo: '6.3m', label: '6.3m with Blouse', value: '6.3m with Blouse' }
+        ];
+      } else if (itemVal.includes('ಫ್ರಾಕ್') || itemVal.includes('Kids')) {
+        ['20 Size', '22 Size', '24 Size', '26 Size', '28 Size', '30 Size', '32 Size'].forEach(s => {
+          optionsList.push({ logo: s.split(' ')[0], label: s, value: s });
+        });
+      } else {
+        /* ಅಂಗಿ / ಶರ್ಟ್ / ಟಿ-ಶರ್ಟ್ / ಬನಿಯನ್ / ಕುರ್ತಾ / ಟಾಪ್ / ಡ್ರೆಸ್ / ನೈಟಿ */
+        ['S', 'M', 'L', 'XL', 'XXL'].forEach(s => {
+          optionsList.push({ logo: s, label: `${s} Size`, value: `${s} Size` });
+        });
+      }
+
+      sizeSel.innerHTML = optionsList.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+      if (chipsContainerId) {
+        renderLogoChips(chipsContainerId, sizeSelectId, optionsList);
+      }
+    }
+
+    function syncAutoClothSizeChips() {
+      const sel = document.getElementById('autoClothSizeSelect');
+      if (!sel) return;
+      const items = Array.from(sel.options).map(o => ({
+        logo: o.value.split(' ')[0],
+        label: o.label,
+        value: o.value
+      }));
+      renderLogoChips('autoClothSizeChips', 'autoClothSizeSelect', items);
+    }
+
+    function syncSmallKidItemChips() {
+      renderLogoChips('smallKidItemChips', 'smallKidItemType', [
+        { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Kids Pant)' },
+        { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)' },
+        { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)' },
+        { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Kids Vest)' },
+        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Kids Underwear)' },
+        { logo: '👗', label: 'ಫ್ರಾಕ್', value: 'ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)' }
       ]);
     }
 
-    function syncBoyKidAgeChips() {
-      const sel = document.getElementById('boyKidAgeSelect');
+    function syncSmallKidAgeChips() {
+      const sel = document.getElementById('smallKidAgeSelect');
       if (!sel) return;
       const items = Array.from(sel.options).map(o => ({
         logo: o.value.split(' ')[0] + 'y',
         label: o.value.split(' (')[0],
         value: o.value
       }));
-      renderLogoChips('boyKidAgeChips', 'boyKidAgeSelect', items);
+      renderLogoChips('smallKidAgeChips', 'smallKidAgeSelect', items);
     }
 
-    function syncBoyPantChips() {
-      const sel = document.getElementById('boyPantSizeSelect');
-      if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: o.value.replace('Pant ', ''),
-        label: o.value.replace('Pant ', 'Size '),
-        value: o.value
-      }));
-      renderLogoChips('boyPantChips', 'boyPantSizeSelect', items);
-    }
-
-    function syncBoyShirtChips() {
-      renderLogoChips('boyShirtChips', 'boyShirtSizeSelect', [
-        { logo: 'S', label: 'S', value: 'Shirt S' },
-        { logo: 'M', label: 'M', value: 'Shirt M' },
-        { logo: 'L', label: 'L', value: 'Shirt L' },
-        { logo: 'XL', label: 'XL', value: 'Shirt XL' },
-        { logo: 'XXL', label: 'XXL', value: 'Shirt XXL' }
+    function syncAdultBoyItemChips() {
+      renderLogoChips('adultBoyItemChips', 'adultBoyItemType', [
+        { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ (Shirt)' },
+        { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Pant)' },
+        { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Banian / Vest)' },
+        { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (T-Shirt)' },
+        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)' },
+        { logo: '🩳', label: 'ಜೀನ್ಸ್', value: 'ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)' },
+        { logo: '👘', label: 'ಕುರ್ತಾ', value: 'ಕುರ್ತಾ (Kurta)' }
       ]);
     }
 
@@ -1373,17 +1424,6 @@
         { logo: '🧣', label: 'ದುಪಟ್ಟಾ', value: 'ದುಪಟ್ಟಾ (Dupatta)' },
         { logo: '🦺', label: 'ಬ್ಲೌಸ್', value: 'ಬ್ಲೌಸ್ (Blouse)' }
       ]);
-    }
-
-    function syncLadiesSizeChips() {
-      const sel = document.getElementById('ladiesSizeOpt');
-      if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: o.value.slice(0, 3),
-        label: o.value,
-        value: o.value
-      }));
-      renderLogoChips('ladiesSizeChips', 'ladiesSizeOpt', items);
     }
 
     function syncGiftTypeChips() {
@@ -1421,40 +1461,6 @@
         value: o.value
       }));
       renderLogoChips('elecSizeChips', 'elecSizeOpt', items);
-    }
-
-    function toggleBoySizeFields() {
-      const cat = document.getElementById('boyAgeCategory')?.value;
-      const kidsDiv = document.getElementById('boyKidsAgeField');
-      const adultDiv = document.getElementById('boyAdultSizeFields');
-      if (cat === 'KIDS') {
-        if (kidsDiv) kidsDiv.style.display = 'block';
-        if (adultDiv) adultDiv.style.display = 'none';
-      } else {
-        if (kidsDiv) kidsDiv.style.display = 'none';
-        if (adultDiv) adultDiv.style.display = 'block';
-      }
-    }
-
-    function updateLadiesSizeOptions() {
-      const item = document.getElementById('ladiesItemType')?.value || '';
-      const sel = document.getElementById('ladiesSizeOpt');
-      if (!sel) return;
-      if (item.includes('ಸೀರೆ') || item.includes('ದುಪಟ್ಟಾ')) {
-        sel.innerHTML = `
-          <option value="Free Size (5.5m)">Free Size (5.5m)</option>
-          <option value="6.3m with Blouse">6.3m with Blouse</option>
-        `;
-      } else {
-        sel.innerHTML = `
-          <option value="S">S Size</option>
-          <option value="M">M Size</option>
-          <option value="L">L Size</option>
-          <option value="XL">XL Size</option>
-          <option value="XXL">XXL Size</option>
-          <option value="Free Size">Free Size</option>
-        `;
-      }
     }
 
     function updateElecSizeOptions() {
@@ -1609,6 +1615,30 @@
       history.pushState({ page: 'tab_' + tab }, '', '');
     }
 
+    /* ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದರೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಮಾಡುವ ಫಂಕ್ಷನ್ */
+    function isReturnCancelledByCustomer(o) {
+      return Boolean(
+        o.returnCancelled === true ||
+        o.isReturnCancelled === true ||
+        o.returnStatus === 'CANCELLED' ||
+        o.returnStatus === 'RETURN_CANCELLED' ||
+        o.status === 'RETURN_CANCELLED'
+      );
+    }
+
+    async function autoDeleteCancelledReturns(orders) {
+      for (const o of orders) {
+        if (o.docId && isReturnCancelledByCustomer(o) && !autoDeletedReturnIds.has(o.docId)) {
+          autoDeletedReturnIds.add(o.docId);
+          try {
+            await window.deleteDoc(window.doc(window.db, "orders", o.docId));
+          } catch (err) {
+            console.log("Auto-delete cancelled return error:", err);
+          }
+        }
+      }
+    }
+
     function startRealtimeSync() {
       let latestOrdersCache = [];
       window.rerenderCurrentOrders = () => renderDashboard(latestOrdersCache);
@@ -1643,18 +1673,21 @@
           }
         });
 
-        if (orders.length > previousOrdersCount && previousOrdersCount > 0) {
+        /* ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿರುವವುಗಳನ್ನು ಆಟೋಮ್ಯಾಟಿಕ್ ಡಿಲೀಟ್ ಮಾಡಿ ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕುವುದು */
+        autoDeleteCancelledReturns(orders);
+        const validOrders = orders.filter(o => !isReturnCancelledByCustomer(o));
+
+        if (validOrders.length > previousOrdersCount && previousOrdersCount > 0) {
           playAlarmSound6Times();
         }
-        previousOrdersCount = orders.length;
+        previousOrdersCount = validOrders.length;
 
-        orders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        latestOrdersCache = orders;
-        renderDashboard(orders);
+        validOrders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        latestOrdersCache = validOrders;
+        renderDashboard(validOrders);
       });
     }
 
-    /* ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಸ್ಟೇಟಸ್ ಗುರುತಿಸುವ ಹೆಲ್ಪರ್ */
     function isOrderPickedUpByDelivery(o) {
       return Boolean(
         o.isPickedUp === true ||
@@ -1687,7 +1720,7 @@
     }
 
     function renderDashboard(orders) {
-      const myOrders = orders || [];
+      const myOrders = (orders || []).filter(o => !isReturnCancelledByCustomer(o));
       const commRate = getShopCommissionRate(shopOwner.shopType);
       const commPercentageStr = Math.round(commRate * 100) + '%';
 
@@ -1697,18 +1730,19 @@
       const totalDeliveredAmount = deliveredOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
 
       const returnedOrders = myOrders.filter(o =>
-        o.status === 'RETURNED' ||
-        o.isReturned ||
-        o.status === 'RETURN_COMPLETED' ||
-        o.isReturnRequested ||
-        isOrderCancelledByDelivery(o)
+        !isReturnCancelledByCustomer(o) && (
+          o.status === 'RETURNED' ||
+          o.isReturned ||
+          o.status === 'RETURN_COMPLETED' ||
+          o.isReturnRequested ||
+          isOrderCancelledByDelivery(o)
+        )
       );
       const totalReturnedAmount = returnedOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
 
       const effectiveSales = Math.max(0, totalDeliveredAmount - totalReturnedAmount);
       let netEarnings = Math.round(effectiveSales * (1 - commRate));
 
-      /* ಹೊಸ ಆರ್ಡರ್‌ಗಳಲ್ಲಿ: ಇನ್ನೂ ಡೆಲಿವರಿ ಕಂಪ್ಲೀಟ್ ಆಗದ ಮತ್ತು ಕ್ಯಾನ್ಸಲ್ ಆಗದ ಆರ್ಡರ್‌ಗಳು ಮಾತ್ರ */
       const activeNewOrders = myOrders.filter(o =>
         !isOrderDeliveredSuccess(o) &&
         !isOrderCancelledByDelivery(o) &&
@@ -1716,7 +1750,6 @@
         o.status !== 'RETURNED'
       );
 
-      /* ಪೇಮೆಂಟ್ಸ್ ಸ್ಟೇಟಸ್‌ನಲ್ಲಿ ಕಾಣಿಸುವ ಆರ್ಡರ್‌ಗಳು: ಪಿಕಪ್ ಆಗಿರುವ, ಡೆಲಿವರಿ ಆಗಿರುವ, ಕ್ಯಾನ್ಸಲ್/ರಿಟರ್ನ್ ಆಗಿರುವ ಆರ್ಡರ್‌ಗಳು */
       const paymentStatusOrders = myOrders.filter(o =>
         isOrderPickedUpByDelivery(o) ||
         isOrderDeliveredSuccess(o) ||
@@ -1770,10 +1803,10 @@
         let returnAlertBanner = '';
         let otpOrStatusBox = '';
 
-        if (o.isReturnRequested) {
+        if (o.isReturnRequested && !isReturnCancelledByCustomer(o)) {
           returnAlertBanner = `
             <div style="background:#ffebee; border:1.5px solid #d32f2f; border-radius:6px; padding:6px; margin-bottom:6px;">
-              <span style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">⚠️ ಗ್ರಾಹಕರಿಂದ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ವಿನಂತಿ ಬಂದಿದೆ!</span>
+              <span style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">⚠️ ಗ್ರಾಹಕರಿಂದ ರಿಟರ್ನ್ ವಿನಂತಿ ಬಂದಿದೆ!</span>
             </div>
           `;
         }
@@ -1795,7 +1828,6 @@
         if (orderStatus === 'STEP_1' || orderStatus === 'PENDING') {
           actionButtonHTML = `<button onclick="updateOrderStatus('${o.docId}', 'CONFIRMED')" class="btn-confirm">✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>`;
         } else if ((orderStatus === 'CONFIRMED' || orderStatus === 'STEP_2') && !pickedUp) {
-          /* ಅಂಗಡಿ ಮಾಲೀಕರಿಗೆ ಪ್ರತ್ಯೇಕ Pickup OTP (ಗ್ರಾಹಕರ Delivery OTP ಗಿಂತ ಭಿನ್ನವಾಗಿರುತ್ತದೆ) */
           let shopPickupOtp = o.pickupOtp || String(Math.floor(1000 + Math.random() * 9000));
           let custDeliveryOtp = o.deliveryOtp || String(Math.floor(1000 + Math.random() * 9000));
           if (custDeliveryOtp === shopPickupOtp) {
@@ -1807,7 +1839,6 @@
             <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${shopPickupOtp}', '${custDeliveryOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳಿಸಿ)</button>
           `;
         } else if (orderStatus === 'STEP_3' && !pickedUp) {
-          /* ಡೆಲಿವರಿ ಬಾಯ್ ಅಂಗಡಿಗೆ ಬಂದು ಪಿಕಪ್ ಮಾಡುವವರೆಗೆ ಮಾತ್ರ ಪಿಕಪ್ OTP ಕಾಣುತ್ತದೆ; ಪಿಕಪ್ ಆದ ತಕ್ಷಣ ಮಾಯವಾಗುತ್ತದೆ */
           let shopPickupOtp = o.pickupOtp || '2275';
           let commRate = getShopCommissionRate(shopOwner.shopType);
           let itemPriceVal = Number(o.basePrice || o.itemPrice || o.totalPrice || 800);
@@ -1822,7 +1853,6 @@
             </div>
           `;
         } else if (pickedUp) {
-          /* ಪಿಕಪ್ ಆದ ತಕ್ಷಣ OTP ಮಾಯವಾಗಿ ಅದರ ಜಾಗದಲ್ಲಿ ಡೆಲಿವರಿ ಸ್ಟೇಟಸ್ ಕಾಣುತ್ತದೆ */
           otpOrStatusBox = `
             <div class="status-banner-box status-picked">
               🚚 ಡೆಲಿವರಿ ಬಾಯ್ ವಸ್ತುವನ್ನು ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ. ಡೆಲಿವರಿ ಸ್ಥಿತಿ: ಡೆಲಿವರಿಗೆ ತೆರಳಿದ್ದಾರೆ (ವಿವರ ಪೇಮೆಂಟ್ಸ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿಯೂ ಇದೆ).
@@ -1896,15 +1926,17 @@
     function renderReturnsList(orders) {
       const listDiv = document.getElementById('shopReturnsList');
       const returns = orders.filter(o =>
-        o.isReturnRequested ||
-        o.status === 'RETURNED' ||
-        o.isReturned ||
-        o.status === 'RETURN_COMPLETED' ||
-        isOrderCancelledByDelivery(o)
+        !isReturnCancelledByCustomer(o) && (
+          o.isReturnRequested ||
+          o.status === 'RETURNED' ||
+          o.isReturned ||
+          o.status === 'RETURN_COMPLETED' ||
+          isOrderCancelledByDelivery(o)
+        )
       );
 
       if (returns.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777; text-align:center; padding:14px;">ಯಾವುದೇ ರಿಟರ್ನ್ ಅಥವಾ ಎಕ್ಸ್ಚೇಂಜ್ ವಿನಂತಿಗಳು ಬಂದಿಲ್ಲ.</p>';
+        listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777; text-align:center; padding:14px;">ಯಾವುದೇ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಬಂದಿಲ್ಲ (ಕ್ಯಾನ್ಸಲ್ ಆದ ರಿಟರ್ನ್‌ಗಳು ಆಟೋಮ್ಯಾಟಿಕ್ ಡಿಲೀಟ್ ಆಗುತ್ತವೆ).</p>';
         return;
       }
 
@@ -1925,7 +1957,7 @@
         let returnOtpCode = o.returnOtp || '8842';
         let cancelledInfo = isOrderCancelledByDelivery(o)
           ? `<p style="margin-top:4px; color:#b71c1c; font-weight:bold;">❌ ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದಾರೆ — ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿ ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ.</p>`
-          : `<p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್'}</p>`;
+          : `<p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ ವಿನಂತಿ'}</p>`;
 
         return `
           <div class="order-item return-alert" style="border-left-width:6px;">
@@ -1955,7 +1987,7 @@
     }
 
     async function markReturnComplete(docId) {
-      if (confirm("ಈ ರಿಟರ್ನ್ / ಎಕ್ಸ್ಚೇಂಜ್ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸುವುದೇ?")) {
+      if (confirm("ಈ ರಿಟರ್ನ್ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸುವುದೇ?")) {
         try {
           await window.updateDoc(window.doc(window.db, "orders", docId), {
             status: 'RETURN_COMPLETED',
@@ -2038,7 +2070,7 @@
       const upiToPrint = getActiveUpiId();
 
       currentShareText =
-        `📍 *ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್*\n` +
+        `📍 *ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್*\n` +
         `🧾 ಆರ್ಡರ್ ಐಡಿ: ${orderId}\n` +
         `💳 ಪಾವತಿ ವಿಧಾನ: *${paymentText}*\n` +
         `📦 ವಸ್ತು: ${productName}\n` +
@@ -2091,7 +2123,7 @@
     function closePrintModal() { document.getElementById('printModal').style.display = 'none'; }
     function shareOrderDetails() {
       if (navigator.share) {
-        navigator.share({ title: 'ನಮ್ಮ ಊರು ಶಾಪಿಂಗ್ - ಆರ್ಡರ್ ವಿವರ', text: currentShareText }).catch(() => {});
+        navigator.share({ title: 'ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ - ಆರ್ಡರ್ ವಿವರ', text: currentShareText }).catch(() => {});
       } else {
         navigator.clipboard.writeText(currentShareText);
         alert("📋 ವಿವರಗಳು ಕಾಪಿ ಆಗಿವೆ!");
@@ -2102,7 +2134,6 @@
       try {
         let updateData = { status: newStatus };
         if (newStatus === 'STEP_3' && shopPickupOtp) {
-          /* ಅಂಗಡಿ ಪಿಕಪ್ OTP ಮತ್ತು ಗ್ರಾಹಕ ಡೆಲಿವರಿ OTP ಬೇರೆ ಬೇರೆಯಾಗಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ */
           updateData.pickupOtp = String(shopPickupOtp);
           updateData.deliveryOtp = String(custDeliveryOtp || Math.floor(1000 + Math.random() * 9000));
           updateData.isPickedUp = false;
@@ -2155,25 +2186,23 @@
         collectedVariants = [fSize].filter(Boolean);
       } else if (shopTypeVal === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
         autoCategory = 'ಬಟ್ಟೆ';
+        const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS';
         const cName = document.getElementById('clothType')?.value || '';
-        const gender = document.getElementById('clothGender')?.value;
-        if (gender === 'BOYS_MEN') {
-          const bCat = document.getElementById('boyAgeCategory')?.value;
-          if (bCat === 'KIDS') {
-            const ageS = document.getElementById('boyKidAgeSelect')?.value || '';
-            finalName = `${cName} (${ageS})`;
-            collectedVariants = [ageS];
-          } else {
-            const pS = document.getElementById('boyPantSizeSelect')?.value || '';
-            const sS = document.getElementById('boyShirtSizeSelect')?.value || '';
-            finalName = `${cName}`;
-            collectedVariants = [pS, sS].filter(Boolean);
-          }
+        const autoSizeVal = document.getElementById('autoClothSizeSelect')?.value || '';
+
+        if (stage === 'SMALL_KIDS') {
+          const kItem = document.getElementById('smallKidItemType')?.value || '';
+          const kAge = document.getElementById('smallKidAgeSelect')?.value || '';
+          finalName = `[ಚಿಕ್ಕ ಮಕ್ಕಳು] ${kItem} - ${cName}`.trim();
+          collectedVariants = [autoSizeVal, kAge].filter(Boolean);
+        } else if (stage === 'ADULT_BOYS') {
+          const bItem = document.getElementById('adultBoyItemType')?.value || '';
+          finalName = `[ಗಂಡು ಮಕ್ಕಳು] ${bItem} - ${cName}`.trim();
+          collectedVariants = [autoSizeVal].filter(Boolean);
         } else {
           const lType = document.getElementById('ladiesItemType')?.value || '';
-          const lSize = document.getElementById('ladiesSizeOpt')?.value || '';
-          finalName = `${lType} - ${cName}`.trim();
-          collectedVariants = [lSize].filter(Boolean);
+          finalName = `[ಲೇಡೀಸ್] ${lType} - ${cName}`.trim();
+          collectedVariants = [autoSizeVal].filter(Boolean);
         }
       } else if (shopTypeVal === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') {
         autoCategory = 'ಗಿಫ್ಟ್';
