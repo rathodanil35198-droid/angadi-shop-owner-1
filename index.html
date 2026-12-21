@@ -93,7 +93,6 @@
     .sup-btn { background: #25d366; color: white; border: none; padding: 4px 6px; border-radius: 5px; font-size: 0.65rem; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 2px; line-height: 1.15; }
     .sup-btn.call { background: #ff9800; }
 
-    /* ಕೆಳಗೆ ಮಧ್ಯದಲ್ಲಿ ಬರುವ ದೊಡ್ಡ ವಾಟ್ಸಾಪ್ ಲಿಂಕ್ ಶೇರ್ ಬಟನ್ */
     .bottom-center-share-wrap {
       display: flex; justify-content: center; align-items: center;
       margin: 14px 0 8px 0; padding: 0 6px;
@@ -172,6 +171,13 @@
 
     .membership-badge { font-size: 0.78rem; font-weight: bold; padding: 7px 9px; border-radius: 7px; margin-top: 7px; display: block; text-align: center; line-height: 1.3; }
 
+    .payment-settled-banner {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff; border-radius: 8px; padding: 9px 11px; margin-bottom: 9px;
+      font-size: 0.82rem; font-weight: 800; text-align: center;
+      box-shadow: 0 2px 6px rgba(27,94,32,0.28);
+    }
+
     .stats-container { display: flex; gap: 5px; margin-bottom: 9px; }
     .stat-box { flex: 1; background: #e3f2fd; padding: 6px; border-radius: 7px; text-align: center; border: 1px solid #90caf9; cursor: pointer; }
     .stat-box h4 { font-size: 0.62rem; color: #1565c0; margin-bottom: 2px; }
@@ -204,6 +210,7 @@
       padding: 7px 8px; border-radius: 6px; margin-top: 6px; font-size: 0.76rem; font-weight: 700; line-height: 1.3;
     }
     .status-picked { background: #e8f5e9; border: 1px solid #4caf50; color: #1b5e20; }
+    .status-courier { background: #e3f2fd; border: 1.5px solid #1565c0; color: #0d47a1; }
     .status-delivered { background: #e0f2f1; border: 1px solid #00897b; color: #004d40; }
     .status-cancelled-return { background: #ffebee; border: 1px solid #e53935; color: #b71c1c; }
 
@@ -470,6 +477,10 @@
         <span id="membershipStatusText">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span>
       </div>
 
+      <div id="paymentSettledBanner" class="payment-settled-banner" style="display:none;">
+        ✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ಬಾಕಿ ಪಾವತಿ: ₹0
+      </div>
+
       <div class="stats-container" style="margin-top:8px;">
         <div class="stat-box" onclick="showTab('orders')">
           <h4>ಹೊಸ ಆರ್ಡರ್‌ಗಳು</h4>
@@ -504,7 +515,6 @@
             <input type="text" id="prodSideComment" maxlength="45" placeholder="ಉದಾ: ಸೂಪರ್ ಕ್ವಾಲಿಟಿ / ಹೊಸ ಸ್ಟಾಕ್ / ಫಾಸ್ಟ್">
           </div>
 
-          <!-- ರಿಟರ್ನ್ ಇದೆ / ರಿಟರ್ನ್ ಇಲ್ಲ (ಎರಡು ಆಪ್ಷನ್‌ಗಳು ಮಾತ್ರ) -->
           <div class="form-group" style="background:#fff3e0; padding:7px; border-radius:7px; border:1px solid #ffe0b2; margin-top:7px;">
             <label style="color:#d32f2f;"><span class="opt-logo-badge red">🔄</span> ಈ ವಸ್ತುವಿಗೆ ರಿಟರ್ನ್ ಸೌಲಭ್ಯವಿದೆಯೇ?</label>
             <select id="prodReturnPolicy" required style="font-weight:bold;" onchange="syncReturnPolicyChips()">
@@ -544,7 +554,7 @@
         <div id="shopOrdersList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- ರಿಟರ್ನ್‌ಗಳು (ಕ್ಯಾನ್ಸಲ್ ಆದರೆ ಆಟೋ ಡಿಲೀಟ್ ಆಗುತ್ತದೆ) -->
+      <!-- ರಿಟರ್ನ್‌ಗಳು -->
       <div id="tabReturns" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
         <h2>🔄 ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಮಾಡಲು ಕೋರಿರುವ ವಸ್ತುಗಳು</h2>
         <p style="font-size:0.75rem; color:#666; margin-bottom:8px;">ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದರೆ ಅದು ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಆಗಿ ಇಲ್ಲಿಂದ ಮಾಯವಾಗುತ್ತದೆ.</p>
@@ -577,8 +587,9 @@
     let currentTab = 'upload';
     let isUserPaidMembership = false;
     let tempGpsCoordinates = "";
-    let masterCommissionConfig = { globalRate: 0, byShopType: {} };
+    let masterCommissionConfig = { globalRate: 0, byShopType: {}, byShopId: {} };
     const DEFAULT_UPI_ID = "8105010768anil@slc";
+    const DELIVERY_CHARGE_FIXED = 100;
     const autoDeletedReturnIds = new Set();
 
     function getActiveUpiId() {
@@ -589,7 +600,64 @@
       return (shopOwner && shopOwner.qrPhoto) ? shopOwner.qrPhoto : 'qr-payment.png';
     }
 
-    /* ಲೋಗೋ ಸಹಿತ ಚಿಪ್ಸ್ ರೆಂಡರ್ & ಸಿಂಕ್ ಹೆಲ್ಪರ್ */
+    /* ವಸ್ತುವಿನ ಮೂಲ ರೇಟು (₹100 ಡೆಲಿವರಿ ಚಾರ್ಜ್ ಕಟ್ ಮಾಡಿ) */
+    function getShopItemBasePrice(o) {
+      if (o.shopItemPrice !== undefined && o.shopItemPrice !== null && o.shopItemPrice !== '') {
+        return Math.max(0, Number(o.shopItemPrice) || 0);
+      }
+      if (o.basePrice !== undefined && o.basePrice !== null && o.basePrice !== '') {
+        return Math.max(0, Number(o.basePrice) || 0);
+      }
+      if (o.itemPrice !== undefined && o.itemPrice !== null && o.itemPrice !== '') {
+        return Math.max(0, Number(o.itemPrice) || 0);
+      }
+      const total = Number(o.totalPrice || 0);
+      const delCharge = (o.deliveryCharge !== undefined && o.deliveryCharge !== null) ? Number(o.deliveryCharge) : DELIVERY_CHARGE_FIXED;
+      if (total > delCharge && (o.includesDeliveryCharge === true || total >= 100)) {
+        return Math.max(0, total - delCharge);
+      }
+      return Math.max(0, total);
+    }
+
+    /* ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ನಿಂದ ರವಾನೆ ವಿಧಾನ (ಲೋಕಲ್ ಡೆಲಿವರಿ / ಕೊರಿಯರ್ DTDC) */
+    function getDispatchInfo(o) {
+      const mode = String(o.dispatchMode || o.shippingMode || o.deliveryType || '').toUpperCase();
+      const trackingNo = o.courierTrackingNumber || o.trackingNumber || o.dtdcTrackingNumber || o.awbNumber || '';
+      const courierName = o.courierPartner || o.courierName || (mode.includes('DTDC') ? 'DTDC' : 'ಕೊರಿಯರ್');
+
+      if (mode.includes('COURIER') || mode.includes('DTDC') || Boolean(trackingNo)) {
+        return {
+          type: 'COURIER',
+          label: `📦 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ${courierName} ಕಳಿಸಲಾಗಿದೆ`,
+          trackingNo: trackingNo
+        };
+      }
+      if (mode.includes('LOCAL') || o.masterDispatchedToLocal === true || o.sentToLocalDeliveryBoy === true) {
+        return {
+          type: 'LOCAL',
+          label: '🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ',
+          trackingNo: ''
+        };
+      }
+      return {
+        type: 'MASTER_PENDING',
+        label: '⏳ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ',
+        trackingNo: ''
+      };
+    }
+
+    /* ಪೇಮೆಂಟ್ ಸೆಟ್ಲ್‌ಮೆಂಟ್ (ಮಾಸ್ಟರ್ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ ಬಟನ್) */
+    function isOrderPaymentSettled(o) {
+      return Boolean(
+        o.paymentSettled === true ||
+        o.isPaymentSettled === true ||
+        o.paymentSuccess === true ||
+        o.settledInPayout === true ||
+        o.payoutStatus === 'SUCCESS' ||
+        o.payoutStatus === 'SETTLED'
+      );
+    }
+
     function renderLogoChips(containerId, selectId, items, onAfterSelect) {
       const box = document.getElementById(containerId);
       const sel = document.getElementById(selectId);
@@ -677,10 +745,11 @@
             const d = docSnap.data();
             masterCommissionConfig = {
               globalRate: Number(d.globalRate ?? d.commissionPercent ?? 0) || 0,
-              byShopType: d.byShopType || {}
+              byShopType: d.byShopType || {},
+              byShopId: d.byShopId || {}
             };
           } else {
-            masterCommissionConfig = { globalRate: 0, byShopType: {} };
+            masterCommissionConfig = { globalRate: 0, byShopType: {}, byShopId: {} };
           }
           if (shopOwner && typeof window.rerenderCurrentOrders === 'function') {
             window.rerenderCurrentOrders();
@@ -692,6 +761,9 @@
     }
 
     function getShopCommissionRate(shopType) {
+      if (shopOwner && shopOwner.id && masterCommissionConfig?.byShopId && masterCommissionConfig.byShopId[String(shopOwner.id)] !== undefined) {
+        return Math.max(0, Math.min(100, Number(masterCommissionConfig.byShopId[String(shopOwner.id)]) || 0)) / 100;
+      }
       if (shopOwner && typeof shopOwner.commissionPercent === 'number' && !isNaN(shopOwner.commissionPercent)) {
         return Math.max(0, Math.min(100, Number(shopOwner.commissionPercent))) / 100;
       }
@@ -1022,7 +1094,6 @@
           </div>
         `;
       } else if (currentShopType === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
-        /* ಚಿಕ್ಕ ಮಕ್ಕಳು vs ದೊಡ್ಡವರು (ಗಂಡು ಮಕ್ಕಳು / ಲೇಡೀಸ್) & ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ ಸಿಸ್ಟಮ್ */
         specificFields = `
           <div class="form-group">
             <label><span class="opt-logo-badge">👶</span> ಚಿಕ್ಕ ಮಕ್ಕಳ ಬಟ್ಟೆಯಾ ಅಥವಾ ದೊಡ್ಡವರ ಬಟ್ಟೆಯಾ?</label>
@@ -1090,7 +1161,7 @@
         ${specificFields}
         <div style="display:flex; gap:8px;">
           <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge red">₹</span> ಹಳೆಯ ರೇಟು (₹):</label><input type="number" id="prodOldPrice" placeholder="999"></div>
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge green">₹</span> ಈಗಿನ ರೇಟು (₹):</label><input type="number" id="prodPrice" required placeholder="800"></div>
+          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge green">₹</span> ಈಗಿನ ರೇಟು (₹):</label><input type="number" id="prodPrice" required placeholder="420"></div>
         </div>
 
         <div style="background:#f8f9fa; padding:8px; border-radius:7px; border:1px solid #e2e8f0; margin-bottom:8px;">
@@ -1104,31 +1175,12 @@
         </div>
       `;
 
-      if (currentShopType === 'ಮೊಬೈಲ್ ಶಾಪ್') {
-        syncMobBrandChips();
-        syncMobRamChips();
-        syncMobNetChips();
-      }
-      if (currentShopType === 'ಕಿರಾಣಿ ಅಂಗಡಿ') {
-        syncGroceryWtChips();
-      }
-      if (currentShopType === 'ಚಪ್ಪಲಿ ಅಂಗಡಿ') {
-        updateFootwearSizeSelect();
-        syncFootwearAgeChips();
-        syncFootwearNumChips();
-      }
-      if (currentShopType === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
-        renderClothStageOptions();
-        syncClothStageChips();
-      }
-      if (currentShopType === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') {
-        syncGiftTypeChips();
-      }
-      if (currentShopType === 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್') {
-        updateElecSizeOptions();
-        syncElecTypeChips();
-        syncElecSizeChips();
-      }
+      if (currentShopType === 'ಮೊಬೈಲ್ ಶಾಪ್') { syncMobBrandChips(); syncMobRamChips(); syncMobNetChips(); }
+      if (currentShopType === 'ಕಿರಾಣಿ ಅಂಗಡಿ') { syncGroceryWtChips(); }
+      if (currentShopType === 'ಚಪ್ಪಲಿ ಅಂಗಡಿ') { updateFootwearSizeSelect(); syncFootwearAgeChips(); syncFootwearNumChips(); }
+      if (currentShopType === 'ಬಟ್ಟೆ ಅಂಗಡಿ') { renderClothStageOptions(); syncClothStageChips(); }
+      if (currentShopType === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') { syncGiftTypeChips(); }
+      if (currentShopType === 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್') { updateElecSizeOptions(); syncElecTypeChips(); syncElecSizeChips(); }
     }
 
     function updateFootwearSizeSelect() {
@@ -1137,87 +1189,56 @@
       if (!sel) return;
       let opts = '';
       if (grp === 'CHILD') {
-        for (let n = 2; n <= 8; n++) {
-          opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
-        }
+        for (let n = 2; n <= 8; n++) opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
       } else {
-        for (let n = 8; n <= 12; n++) {
-          opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
-        }
+        for (let n = 8; n <= 12; n++) opts += `<option value="${n} No">${n} ನಂಬರ್ (Size ${n})</option>`;
       }
       sel.innerHTML = opts;
     }
 
     function syncMobBrandChips() {
       renderLogoChips('mobBrandChips', 'mobBrand', [
-        { logo: 'SM', label: 'Samsung', value: 'Samsung' },
-        { logo: 'VV', label: 'Vivo', value: 'Vivo' },
-        { logo: 'RD', label: 'Redmi', value: 'Redmi / Xiaomi' },
-        { logo: 'RL', label: 'Realme', value: 'Realme' },
-        { logo: 'OP', label: 'Oppo', value: 'Oppo' },
-        { logo: '1+', label: 'OnePlus', value: 'OnePlus' },
-        { logo: 'IQ', label: 'iQOO', value: 'iQOO' },
-        { logo: 'PC', label: 'Poco', value: 'Poco' },
-        { logo: 'MT', label: 'Motorola', value: 'Motorola' },
-        { logo: '', label: 'iPhone', value: 'Apple iPhone' }
+        { logo: 'SM', label: 'Samsung', value: 'Samsung' }, { logo: 'VV', label: 'Vivo', value: 'Vivo' },
+        { logo: 'RD', label: 'Redmi', value: 'Redmi / Xiaomi' }, { logo: 'RL', label: 'Realme', value: 'Realme' },
+        { logo: 'OP', label: 'Oppo', value: 'Oppo' }, { logo: '1+', label: 'OnePlus', value: 'OnePlus' },
+        { logo: 'IQ', label: 'iQOO', value: 'iQOO' }, { logo: 'PC', label: 'Poco', value: 'Poco' },
+        { logo: 'MT', label: 'Motorola', value: 'Motorola' }, { logo: '', label: 'iPhone', value: 'Apple iPhone' }
       ]);
     }
-
     function syncMobRamChips() {
       renderLogoChips('mobRamChips', 'mobRam', [
-        { logo: '4G', label: '4GB', value: '4GB RAM' },
-        { logo: '6G', label: '6GB', value: '6GB RAM' },
-        { logo: '8G', label: '8GB', value: '8GB RAM' },
-        { logo: '12G', label: '12GB', value: '12GB RAM' },
+        { logo: '4G', label: '4GB', value: '4GB RAM' }, { logo: '6G', label: '6GB', value: '6GB RAM' },
+        { logo: '8G', label: '8GB', value: '8GB RAM' }, { logo: '12G', label: '12GB', value: '12GB RAM' },
         { logo: '16G', label: '16GB', value: '16GB RAM' }
       ]);
     }
-
     function syncMobNetChips() {
       renderLogoChips('mobNetChips', 'mobNetwork', [
-        { logo: '4G', label: '64GB/4G', value: '64GB / 4G' },
-        { logo: '5G', label: '128GB/5G', value: '128GB / 5G' },
-        { logo: '5G', label: '256GB/5G', value: '256GB / 5G' },
-        { logo: '5G', label: '512GB/5G', value: '512GB / 5G' }
+        { logo: '4G', label: '64GB/4G', value: '64GB / 4G' }, { logo: '5G', label: '128GB/5G', value: '128GB / 5G' },
+        { logo: '5G', label: '256GB/5G', value: '256GB / 5G' }, { logo: '5G', label: '512GB/5G', value: '512GB / 5G' }
       ]);
     }
-
     function syncGroceryWtChips() {
-      const weights = [
-        { logo: '0.5', label: '0.5 KG', value: '0.5 KG (ಅರ್ಧ ಕೆಜಿ)' },
-        { logo: '1K', label: '1 KG', value: '1 KG' },
-        { logo: '2K', label: '2 KG', value: '2 KG' },
-        { logo: '3K', label: '3 KG', value: '3 KG' },
-        { logo: '4K', label: '4 KG', value: '4 KG' },
-        { logo: '5K', label: '5 KG', value: '5 KG' },
-        { logo: '6K', label: '6 KG', value: '6 KG' },
-        { logo: '7K', label: '7 KG', value: '7 KG' },
-        { logo: '8K', label: '8 KG', value: '8 KG' },
-        { logo: '9K', label: '9 KG', value: '9 KG' },
+      renderLogoChips('groceryWtChips', 'groceryWeight', [
+        { logo: '0.5', label: '0.5 KG', value: '0.5 KG (ಅರ್ಧ ಕೆಜಿ)' }, { logo: '1K', label: '1 KG', value: '1 KG' },
+        { logo: '2K', label: '2 KG', value: '2 KG' }, { logo: '3K', label: '3 KG', value: '3 KG' },
+        { logo: '4K', label: '4 KG', value: '4 KG' }, { logo: '5K', label: '5 KG', value: '5 KG' },
+        { logo: '6K', label: '6 KG', value: '6 KG' }, { logo: '7K', label: '7 KG', value: '7 KG' },
+        { logo: '8K', label: '8 KG', value: '8 KG' }, { logo: '9K', label: '9 KG', value: '9 KG' },
         { logo: '10K', label: '10 KG', value: '10 KG' }
-      ];
-      renderLogoChips('groceryWtChips', 'groceryWeight', weights);
+      ]);
     }
-
     function syncFootwearAgeChips() {
       renderLogoChips('footwearAgeChips', 'footwearAgeGroup', [
         { logo: '👶', label: 'ಚಿಕ್ಕ ಮಕ್ಕಳು (2-8)', value: 'CHILD' },
         { logo: '🧑', label: 'ದೊಡ್ಡವರು (8-12)', value: 'ADULT' }
       ], syncFootwearNumChips);
     }
-
     function syncFootwearNumChips() {
       const sel = document.getElementById('footwearSize');
       if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: '#' + o.value.replace(' No', ''),
-        label: o.value,
-        value: o.value
-      }));
-      renderLogoChips('footwearNumChips', 'footwearSize', items);
+      renderLogoChips('footwearNumChips', 'footwearSize', Array.from(sel.options).map(o => ({ logo: '#' + o.value.replace(' No', ''), label: o.value, value: o.value })));
     }
-
-    /* ಬಟ್ಟೆ ವಿಭಾಗ: ಚಿಕ್ಕ ಮಕ್ಕಳು / ದೊಡ್ಡವರು (ಗಂಡು ಮಕ್ಕಳು / ಲೇಡೀಸ್) & ಆಟೋ ಸೈಜ್ */
     function syncClothStageChips() {
       renderLogoChips('clothStageChips', 'clothMainStage', [
         { logo: '👶', label: 'ಚಿಕ್ಕ ಮಕ್ಕಳು', value: 'SMALL_KIDS' },
@@ -1225,257 +1246,139 @@
         { logo: '👩', label: 'ದೊಡ್ಡವರು - ಲೇಡೀಸ್', value: 'ADULT_LADIES' }
       ]);
     }
-
     function renderClothStageOptions() {
       const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS';
       const subBox = document.getElementById('clothSubOptionsContainer');
       if (!subBox) return;
-
       if (stage === 'SMALL_KIDS') {
         let kidAges = '';
-        for (let a = 1; a <= 14; a++) {
-          kidAges += `<option value="${a} ವರ್ಷ (Age ${a})">${a} ವರ್ಷ (Age ${a})</option>`;
-        }
+        for (let a = 1; a <= 14; a++) kidAges += `<option value="${a} ವರ್ಷ (Age ${a})">${a} ವರ್ಷ (Age ${a})</option>`;
         subBox.innerHTML = `
-          <div class="form-group">
-            <label><span class="opt-logo-badge green">🧸</span> ಚಿಕ್ಕ ಮಕ್ಕಳಲ್ಲಿ ಯಾವ ವಸ್ತು ಇದೆ? (ಪ್ಯಾಂಟ್ / ಅಂಗಿ / ಇತ್ಯಾದಿ):</label>
+          <div class="form-group"><label><span class="opt-logo-badge green">🧸</span> ಚಿಕ್ಕ ಮಕ್ಕಳಲ್ಲಿ ಯಾವ ವಸ್ತು ಇದೆ?</label>
             <select id="smallKidItemType" required onchange="updateAutoClothSizeByItem('smallKidItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncSmallKidItemChips();">
-              <option value="ಪ್ಯಾಂಟ್ (Kids Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option>
-              <option value="ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)">👔 ಅಂಗಿ / ಶರ್ಟ್ (Shirt)</option>
-              <option value="ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option>
-              <option value="ಬನಿಯನ್ (Kids Vest)">🦺 ಬನಿಯನ್ (Vest)</option>
-              <option value="ಅಂಡರ್‌ವೇರ್ (Kids Underwear)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option>
-              <option value="ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)">👗 ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Dress)</option>
-            </select>
-            <div id="smallKidItemChips" class="logo-chips-strip"></div>
+              <option value="ಪ್ಯಾಂಟ್ (Kids Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option><option value="ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)">👔 ಅಂಗಿ / ಶರ್ಟ್ (Shirt)</option>
+              <option value="ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option><option value="ಬನಿಯನ್ (Kids Vest)">🦺 ಬನಿಯನ್ (Vest)</option>
+              <option value="ಅಂಡರ್‌ವೇರ್ (Kids Underwear)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option><option value="ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)">👗 ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Dress)</option>
+            </select><div id="smallKidItemChips" class="logo-chips-strip"></div>
           </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge orange">🎂</span> ಮಗುವಿನ ವಯಸ್ಸು:</label>
-            <select id="smallKidAgeSelect" onchange="syncSmallKidAgeChips()">${kidAges}</select>
-            <div id="smallKidAgeChips" class="logo-chips-strip"></div>
-          </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge purple">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ವಸ್ತುವಿಗೆ ತಕ್ಕಂತೆ):</label>
-            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
-            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
-          </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge">✨</span> ಬಣ್ಣ / ಹೆಚ್ಚುವರಿ ಹೆಸರು:</label>
-            <input type="text" id="clothType" required placeholder="ಉದಾ: ಕಾಟನ್ ಪ್ಯಾಂಟ್ / ಅಂಗಿ ಸೆಟ್">
-          </div>
+          <div class="form-group"><label><span class="opt-logo-badge orange">🎂</span> ಮಗುವಿನ ವಯಸ್ಸು:</label><select id="smallKidAgeSelect" onchange="syncSmallKidAgeChips()">${kidAges}</select><div id="smallKidAgeChips" class="logo-chips-strip"></div></div>
+          <div class="form-group"><label><span class="opt-logo-badge purple">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್:</label><select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select><div id="autoClothSizeChips" class="logo-chips-strip"></div></div>
+          <div class="form-group"><label><span class="opt-logo-badge">✨</span> ಬಣ್ಣ / ಹೆಚ್ಚುವರಿ ಹೆಸರು:</label><input type="text" id="clothType" required placeholder="ಉದಾ: ಕಾಟನ್ ಪ್ಯಾಂಟ್ / ಅಂಗಿ ಸೆಟ್"></div>
         `;
-        syncSmallKidItemChips();
-        syncSmallKidAgeChips();
-        updateAutoClothSizeByItem('smallKidItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
+        syncSmallKidItemChips(); syncSmallKidAgeChips(); updateAutoClothSizeByItem('smallKidItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
       } else if (stage === 'ADULT_BOYS') {
         subBox.innerHTML = `
-          <div class="form-group">
-            <label><span class="opt-logo-badge">👔</span> ಗಂಡು ಮಕ್ಕಳ ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ (ಅಂಡರ್‌ವೇರ್, ಅಂಗಿ, ಪ್ಯಾಂಟ್, ಬನಿಯನ್, ಟಿ-ಶರ್ಟ್):</label>
+          <div class="form-group"><label><span class="opt-logo-badge">👔</span> ಗಂಡು ಮಕ್ಕಳ ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ:</label>
             <select id="adultBoyItemType" required onchange="updateAutoClothSizeByItem('adultBoyItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncAdultBoyItemChips();">
-              <option value="ಅಂಗಿ (Shirt)">👔 ಅಂಗಿ (Shirt)</option>
-              <option value="ಪ್ಯಾಂಟ್ (Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option>
-              <option value="ಬನಿಯನ್ (Banian / Vest)">🦺 ಬನಿಯನ್ (Banian / Vest)</option>
-              <option value="ಟಿ-ಶರ್ಟ್ (T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option>
-              <option value="ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option>
-              <option value="ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)">🩳 ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)</option>
+              <option value="ಅಂಗಿ (Shirt)">👔 ಅಂಗಿ (Shirt)</option><option value="ಪ್ಯಾಂಟ್ (Pant)">👖 ಪ್ಯಾಂಟ್ (Pant)</option>
+              <option value="ಬನಿಯನ್ (Banian / Vest)">🦺 ಬನಿಯನ್ (Banian / Vest)</option><option value="ಟಿ-ಶರ್ಟ್ (T-Shirt)">👕 ಟಿ-ಶರ್ಟ್ (T-Shirt)</option>
+              <option value="ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)">🩲 ಅಂಡರ್‌ವೇರ್ (Underwear)</option><option value="ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)">🩳 ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)</option>
               <option value="ಕುರ್ತಾ (Kurta)">👘 ಕುರ್ತಾ (Kurta)</option>
-            </select>
-            <div id="adultBoyItemChips" class="logo-chips-strip"></div>
+            </select><div id="adultBoyItemChips" class="logo-chips-strip"></div>
           </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ಆಯ್ಕೆ ಮಾಡಿದ ಬಟ್ಟೆಗೆ ತಕ್ಕಂತೆ):</label>
-            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
-            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
-          </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge orange">✨</span> ಬಟ್ಟೆ ಹೆಸರು / ಬ್ರಾಂಡ್ ವಿವರ:</label>
-            <input type="text" id="clothType" required placeholder="ಉದಾ: Formal Shirt / Cotton Pant / T-Shirt">
-          </div>
+          <div class="form-group"><label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್:</label><select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select><div id="autoClothSizeChips" class="logo-chips-strip"></div></div>
+          <div class="form-group"><label><span class="opt-logo-badge orange">✨</span> ಬಟ್ಟೆ ಹೆಸರು / ಬ್ರಾಂಡ್ ವಿವರ:</label><input type="text" id="clothType" required placeholder="ಉದಾ: Formal Shirt / Cotton Pant"></div>
         `;
-        syncAdultBoyItemChips();
-        updateAutoClothSizeByItem('adultBoyItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
+        syncAdultBoyItemChips(); updateAutoClothSizeByItem('adultBoyItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
       } else {
-        /* ಲೇಡೀಸ್ / ಹೆಣ್ಣು ಮಕ್ಕಳು */
         subBox.innerHTML = `
-          <div class="form-group">
-            <label><span class="opt-logo-badge purple">👗</span> ಲೇಡೀಸ್ (ಹೆಣ್ಣು ಮಕ್ಕಳು) ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ:</label>
+          <div class="form-group"><label><span class="opt-logo-badge purple">👗</span> ಲೇಡೀಸ್ ಬಟ್ಟೆ ಆಯ್ಕೆಮಾಡಿ:</label>
             <select id="ladiesItemType" required onchange="updateAutoClothSizeByItem('ladiesItemType', 'autoClothSizeSelect', 'autoClothSizeChips'); syncLadiesItemChips();">
-              <option value="ಸೀರೆ (Saree)">🥻 ಸೀರೆ (Saree)</option>
-              <option value="ಡ್ರೆಸ್ (Dress)">👗 ಡ್ರೆಸ್ (Dress)</option>
-              <option value="ಕುರ್ತಾ (Kurta)">👘 ಕುರ್ತಾ (Kurta)</option>
-              <option value="ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)">👚 ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)</option>
-              <option value="ಲೆಹೆಂಗಾ (Lehenga)">💃 ಲೆಹೆಂಗಾ (Lehenga)</option>
-              <option value="ಟಾಪ್ (Top)">👕 ಟಾಪ್ (Top)</option>
-              <option value="ಸ್ಕರ್ಟ್ (Skirt)">🩱 ಸ್ಕರ್ಟ್ (Skirt)</option>
-              <option value="ನೈಟಿ (Nighty)">🛌 ನೈಟಿ (Nighty)</option>
-              <option value="ದುಪಟ್ಟಾ (Dupatta)">🧣 ದುಪಟ್ಟಾ (Dupatta)</option>
-              <option value="ಬ್ಲೌಸ್ (Blouse)">🦺 ಬ್ಲೌಸ್ (Blouse)</option>
-            </select>
-            <div id="ladiesItemChips" class="logo-chips-strip"></div>
+              <option value="ಸೀರೆ (Saree)">🥻 ಸೀರೆ (Saree)</option><option value="ಡ್ರೆಸ್ (Dress)">👗 ಡ್ರೆಸ್ (Dress)</option>
+              <option value="ಕುರ್ತಾ (Kurta)">👘 ಕುರ್ತಾ (Kurta)</option><option value="ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)">👚 ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)</option>
+              <option value="ಲೆಹೆಂಗಾ (Lehenga)">💃 ಲೆಹೆಂಗಾ (Lehenga)</option><option value="ಟಾಪ್ (Top)">👕 ಟಾಪ್ (Top)</option>
+              <option value="ಸ್ಕರ್ಟ್ (Skirt)">🩱 ಸ್ಕರ್ಟ್ (Skirt)</option><option value="ನೈಟಿ (Nighty)">🛌 ನೈಟಿ (Nighty)</option>
+              <option value="ದುಪಟ್ಟಾ (Dupatta)">🧣 ದುಪಟ್ಟಾ (Dupatta)</option><option value="ಬ್ಲೌಸ್ (Blouse)">🦺 ಬ್ಲೌಸ್ (Blouse)</option>
+            </select><div id="ladiesItemChips" class="logo-chips-strip"></div>
           </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್ (ಲೇಡೀಸ್ ಬಟ್ಟೆಗೆ ತಕ್ಕಂತೆ):</label>
-            <select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select>
-            <div id="autoClothSizeChips" class="logo-chips-strip"></div>
-          </div>
-          <div class="form-group">
-            <label><span class="opt-logo-badge orange">✨</span> ಹೆಚ್ಚುವರಿ ಹೆಸರು / ವಿವರ:</label>
-            <input type="text" id="clothType" required placeholder="ಉದಾ: Silk Saree / Cotton Kurti">
-          </div>
+          <div class="form-group"><label><span class="opt-logo-badge green">📏</span> ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್:</label><select id="autoClothSizeSelect" required onchange="syncAutoClothSizeChips()"></select><div id="autoClothSizeChips" class="logo-chips-strip"></div></div>
+          <div class="form-group"><label><span class="opt-logo-badge orange">✨</span> ಹೆಚ್ಚುವರಿ ಹೆಸರು / ವಿವರ:</label><input type="text" id="clothType" required placeholder="ಉದಾ: Silk Saree / Cotton Kurti"></div>
         `;
-        syncLadiesItemChips();
-        updateAutoClothSizeByItem('ladiesItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
+        syncLadiesItemChips(); updateAutoClothSizeByItem('ladiesItemType', 'autoClothSizeSelect', 'autoClothSizeChips');
       }
     }
-
-    /* ಆಯ್ಕೆ ಮಾಡಿದ ಬಟ್ಟೆಗೆ ತಕ್ಕ ಆಟೋಮ್ಯಾಟಿಕ್ ಸೈಜ್‌ಗಳನ್ನು ತುಂಬುವ ಫಂಕ್ಷನ್ */
     function updateAutoClothSizeByItem(itemSelectId, sizeSelectId, chipsContainerId) {
       const itemVal = document.getElementById(itemSelectId)?.value || '';
       const sizeSel = document.getElementById(sizeSelectId);
       if (!sizeSel) return;
-
       let optionsList = [];
-
       if (itemVal.includes('ಪ್ಯಾಂಟ್') || itemVal.includes('ಜೀನ್ಸ್')) {
-        for (let p = 26; p <= 44; p += 2) {
-          optionsList.push({ logo: String(p), label: `Size ${p}`, value: `${p} Size` });
-        }
+        for (let p = 26; p <= 44; p += 2) optionsList.push({ logo: String(p), label: `Size ${p}`, value: `${p} Size` });
       } else if (itemVal.includes('ಅಂಡರ್‌ವೇರ್')) {
-        ['75 cm (S)', '80 cm (M)', '85 cm (L)', '90 cm (XL)', '95 cm (XXL)'].forEach(s => {
-          optionsList.push({ logo: s.split(' ')[0], label: s, value: s });
-        });
+        ['75 cm (S)', '80 cm (M)', '85 cm (L)', '90 cm (XL)', '95 cm (XXL)'].forEach(s => optionsList.push({ logo: s.split(' ')[0], label: s, value: s }));
       } else if (itemVal.includes('ಸೀರೆ') || itemVal.includes('ದುಪಟ್ಟಾ')) {
-        optionsList = [
-          { logo: '5.5m', label: 'Free Size (5.5m)', value: 'Free Size (5.5m)' },
-          { logo: '6.3m', label: '6.3m with Blouse', value: '6.3m with Blouse' }
-        ];
+        optionsList = [{ logo: '5.5m', label: 'Free Size (5.5m)', value: 'Free Size (5.5m)' }, { logo: '6.3m', label: '6.3m with Blouse', value: '6.3m with Blouse' }];
       } else if (itemVal.includes('ಫ್ರಾಕ್') || itemVal.includes('Kids')) {
-        ['20 Size', '22 Size', '24 Size', '26 Size', '28 Size', '30 Size', '32 Size'].forEach(s => {
-          optionsList.push({ logo: s.split(' ')[0], label: s, value: s });
-        });
+        ['20 Size', '22 Size', '24 Size', '26 Size', '28 Size', '30 Size', '32 Size'].forEach(s => optionsList.push({ logo: s.split(' ')[0], label: s, value: s }));
       } else {
-        /* ಅಂಗಿ / ಶರ್ಟ್ / ಟಿ-ಶರ್ಟ್ / ಬನಿಯನ್ / ಕುರ್ತಾ / ಟಾಪ್ / ಡ್ರೆಸ್ / ನೈಟಿ */
-        ['S', 'M', 'L', 'XL', 'XXL'].forEach(s => {
-          optionsList.push({ logo: s, label: `${s} Size`, value: `${s} Size` });
-        });
+        ['S', 'M', 'L', 'XL', 'XXL'].forEach(s => optionsList.push({ logo: s, label: `${s} Size`, value: `${s} Size` }));
       }
-
       sizeSel.innerHTML = optionsList.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
-      if (chipsContainerId) {
-        renderLogoChips(chipsContainerId, sizeSelectId, optionsList);
-      }
+      if (chipsContainerId) renderLogoChips(chipsContainerId, sizeSelectId, optionsList);
     }
-
     function syncAutoClothSizeChips() {
       const sel = document.getElementById('autoClothSizeSelect');
       if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: o.value.split(' ')[0],
-        label: o.label,
-        value: o.value
-      }));
-      renderLogoChips('autoClothSizeChips', 'autoClothSizeSelect', items);
+      renderLogoChips('autoClothSizeChips', 'autoClothSizeSelect', Array.from(sel.options).map(o => ({ logo: o.value.split(' ')[0], label: o.label, value: o.value })));
     }
-
     function syncSmallKidItemChips() {
       renderLogoChips('smallKidItemChips', 'smallKidItemType', [
-        { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Kids Pant)' },
-        { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)' },
-        { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)' },
-        { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Kids Vest)' },
-        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Kids Underwear)' },
-        { logo: '👗', label: 'ಫ್ರಾಕ್', value: 'ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)' }
+        { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Kids Pant)' }, { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ / ಶರ್ಟ್ (Kids Shirt)' },
+        { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (Kids T-Shirt)' }, { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Kids Vest)' },
+        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Kids Underwear)' }, { logo: '👗', label: 'ಫ್ರಾಕ್', value: 'ಫ್ರಾಕ್ / ಡ್ರೆಸ್ (Kids Dress)' }
       ]);
     }
-
     function syncSmallKidAgeChips() {
       const sel = document.getElementById('smallKidAgeSelect');
       if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: o.value.split(' ')[0] + 'y',
-        label: o.value.split(' (')[0],
-        value: o.value
-      }));
-      renderLogoChips('smallKidAgeChips', 'smallKidAgeSelect', items);
+      renderLogoChips('smallKidAgeChips', 'smallKidAgeSelect', Array.from(sel.options).map(o => ({ logo: o.value.split(' ')[0] + 'y', label: o.value.split(' (')[0], value: o.value })));
     }
-
     function syncAdultBoyItemChips() {
       renderLogoChips('adultBoyItemChips', 'adultBoyItemType', [
-        { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ (Shirt)' },
-        { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Pant)' },
-        { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Banian / Vest)' },
-        { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (T-Shirt)' },
-        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)' },
-        { logo: '🩳', label: 'ಜೀನ್ಸ್', value: 'ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)' },
+        { logo: '👔', label: 'ಅಂಗಿ', value: 'ಅಂಗಿ (Shirt)' }, { logo: '👖', label: 'ಪ್ಯಾಂಟ್', value: 'ಪ್ಯಾಂಟ್ (Pant)' },
+        { logo: '🦺', label: 'ಬನಿಯನ್', value: 'ಬನಿಯನ್ (Banian / Vest)' }, { logo: '👕', label: 'ಟಿ-ಶರ್ಟ್', value: 'ಟಿ-ಶರ್ಟ್ (T-Shirt)' },
+        { logo: '🩲', label: 'ಅಂಡರ್‌ವೇರ್', value: 'ಅಂಡರ್‌ವೇರ್ (Underwear / Brief)' }, { logo: '🩳', label: 'ಜೀನ್ಸ್', value: 'ಜೀನ್ಸ್ ಪ್ಯಾಂಟ್ (Jeans)' },
         { logo: '👘', label: 'ಕುರ್ತಾ', value: 'ಕುರ್ತಾ (Kurta)' }
       ]);
     }
-
     function syncLadiesItemChips() {
       renderLogoChips('ladiesItemChips', 'ladiesItemType', [
-        { logo: '🥻', label: 'ಸೀರೆ', value: 'ಸೀರೆ (Saree)' },
-        { logo: '👗', label: 'ಡ್ರೆಸ್', value: 'ಡ್ರೆಸ್ (Dress)' },
-        { logo: '👘', label: 'ಕುರ್ತಾ', value: 'ಕುರ್ತಾ (Kurta)' },
-        { logo: '👚', label: 'ಪಂಜಾಬಿ', value: 'ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)' },
-        { logo: '💃', label: 'ಲೆಹೆಂಗಾ', value: 'ಲೆಹೆಂಗಾ (Lehenga)' },
-        { logo: '👕', label: 'ಟಾಪ್', value: 'ಟಾಪ್ (Top)' },
-        { logo: '🩱', label: 'ಸ್ಕರ್ಟ್', value: 'ಸ್ಕರ್ಟ್ (Skirt)' },
-        { logo: '🛌', label: 'ನೈಟಿ', value: 'ನೈಟಿ (Nighty)' },
-        { logo: '🧣', label: 'ದುಪಟ್ಟಾ', value: 'ದುಪಟ್ಟಾ (Dupatta)' },
-        { logo: '🦺', label: 'ಬ್ಲೌಸ್', value: 'ಬ್ಲೌಸ್ (Blouse)' }
+        { logo: '🥻', label: 'ಸೀರೆ', value: 'ಸೀರೆ (Saree)' }, { logo: '👗', label: 'ಡ್ರೆಸ್', value: 'ಡ್ರೆಸ್ (Dress)' },
+        { logo: '👘', label: 'ಕುರ್ತಾ', value: 'ಕುರ್ತಾ (Kurta)' }, { logo: '👚', label: 'ಪಂಜಾಬಿ', value: 'ಪಂಜಾಬಿ ಡ್ರೆಸ್ (Punjabi)' },
+        { logo: '💃', label: 'ಲೆಹೆಂಗಾ', value: 'ಲೆಹೆಂಗಾ (Lehenga)' }, { logo: '👕', label: 'ಟಾಪ್', value: 'ಟಾಪ್ (Top)' },
+        { logo: '🩱', label: 'ಸ್ಕರ್ಟ್', value: 'ಸ್ಕರ್ಟ್ (Skirt)' }, { logo: '🛌', label: 'ನೈಟಿ', value: 'ನೈಟಿ (Nighty)' },
+        { logo: '🧣', label: 'ದುಪಟ್ಟಾ', value: 'ದುಪಟ್ಟಾ (Dupatta)' }, { logo: '🦺', label: 'ಬ್ಲೌಸ್', value: 'ಬ್ಲೌಸ್ (Blouse)' }
       ]);
     }
-
     function syncGiftTypeChips() {
       renderLogoChips('giftTypeChips', 'giftType', [
-        { logo: '🎁', label: 'ಗಿಫ್ಟ್ ಬಾಕ್ಸ್', value: 'ಗಿಫ್ಟ್ ಬಾಕ್ಸ್ (Gift Box)' },
-        { logo: '🧸', label: 'ಟಾಯ್ಸ್', value: 'ಮಕ್ಕಳ ಆಟಿಕೆ / ಟಾಯ್ಸ್ (Toys)' },
-        { logo: '⌚', label: 'ವಾಚ್', value: 'ಕೈ ಗಡಿಯಾರ / ವಾಚ್ (Watch)' },
-        { logo: '🧴', label: 'ಪರ್ಫ್ಯೂಮ್', value: 'ಪರ್ಫ್ಯೂಮ್ (Perfume)' },
-        { logo: '🖼️', label: 'ಫ್ರೇಮ್', value: 'ಫೋಟೋ ಫ್ರೇಮ್ (Photo Frame)' },
-        { logo: '☕', label: 'ಕಪ್/ಮಗ್', value: 'ಕಪ್ & ಮಗ್ ಸೆಟ್ (Cup/Mug)' },
-        { logo: '🕰️', label: 'ಗಡಿಯಾರ', value: 'ಗೋಡೆ ಗಡಿಯಾರ (Wall Clock)' },
-        { logo: '🪆', label: 'ಬೊಂಬೆ', value: 'ಬೊಂಬೆ / ಡಾಲ್ (Doll)' }
+        { logo: '🎁', label: 'ಗಿಫ್ಟ್ ಬಾಕ್ಸ್', value: 'ಗಿಫ್ಟ್ ಬಾಕ್ಸ್ (Gift Box)' }, { logo: '🧸', label: 'ಟಾಯ್ಸ್', value: 'ಮಕ್ಕಳ ಆಟಿಕೆ / ಟಾಯ್ಸ್ (Toys)' },
+        { logo: '⌚', label: 'ವಾಚ್', value: 'ಕೈ ಗಡಿಯಾರ / ವಾಚ್ (Watch)' }, { logo: '🧴', label: 'ಪರ್ಫ್ಯೂಮ್', value: 'ಪರ್ಫ್ಯೂಮ್ (Perfume)' },
+        { logo: '🖼️', label: 'ಫ್ರೇಮ್', value: 'ಫೋಟೋ ಫ್ರೇಮ್ (Photo Frame)' }, { logo: '☕', label: 'ಕಪ್/ಮಗ್', value: 'ಕಪ್ & ಮಗ್ ಸೆಟ್ (Cup/Mug)' },
+        { logo: '🕰️', label: 'ಗಡಿಯಾರ', value: 'ಗೋಡೆ ಗಡಿಯಾರ (Wall Clock)' }, { logo: '🪆', label: 'ಬೊಂಬೆ', value: 'ಬೊಂಬೆ / ಡಾಲ್ (Doll)' }
       ]);
     }
-
     function syncElecTypeChips() {
       renderLogoChips('elecTypeChips', 'elecItemType', [
-        { logo: '🧊', label: 'ಫ್ರಿಡ್ಜ್', value: 'ಫ್ರಿಡ್ಜ್ (Fridge)' },
-        { logo: '🪑', label: 'ಟೇಬಲ್', value: 'ಟೇಬಲ್ & ಚೇರ್ / ಟೇಬಲ್ ಲ್ಯಾಂಪ್ (Table)' },
-        { logo: '📺', label: 'ಟಿವಿ', value: 'ಟಿವಿ (TV)' },
-        { logo: '🧺', label: 'ವಾಷಿಂಗ್ ಮಷಿನ್', value: 'ವಾಷಿಂಗ್ ಮಷಿನ್ (Washing Machine)' },
-        { logo: '🌀', label: 'ಫ್ಯಾನ್', value: 'ಫ್ಯಾನ್ (Fan)' },
-        { logo: '❄️', label: 'ಕೂಲರ್', value: 'ಏರ್ ಕೂಲರ್ (Air Cooler)' },
-        { logo: '🫙', label: 'ಮಿಕ್ಸರ್', value: 'ಮಿಕ್ಸರ್ ಗ್ರೈಂಡರ್ (Mixer)' },
-        { logo: '♨️', label: 'ಐರನ್ ಬಾಕ್ಸ್', value: 'ಐರನ್ ಬಾಕ್ಸ್ (Iron Box)' }
+        { logo: '🧊', label: 'ಫ್ರಿಡ್ಜ್', value: 'ಫ್ರಿಡ್ಜ್ (Fridge)' }, { logo: '🪑', label: 'ಟೇಬಲ್', value: 'ಟೇಬಲ್ & ಚೇರ್ / ಟೇಬಲ್ ಲ್ಯಾಂಪ್ (Table)' },
+        { logo: '📺', label: 'ಟಿವಿ', value: 'ಟಿವಿ (TV)' }, { logo: '🧺', label: 'ವಾಷಿಂಗ್ ಮಷಿನ್', value: 'ವಾಷಿಂಗ್ ಮಷಿನ್ (Washing Machine)' },
+        { logo: '🌀', label: 'ಫ್ಯಾನ್', value: 'ಫ್ಯಾನ್ (Fan)' }, { logo: '❄️', label: 'ಕೂಲರ್', value: 'ಏರ್ ಕೂಲರ್ (Air Cooler)' },
+        { logo: '🫙', label: 'ಮಿಕ್ಸರ್', value: 'ಮಿಕ್ಸರ್ ಗ್ರೈಂಡರ್ (Mixer)' }, { logo: '♨️', label: 'ಐರನ್ ಬಾಕ್ಸ್', value: 'ಐರನ್ ಬಾಕ್ಸ್ (Iron Box)' }
       ]);
     }
-
     function syncElecSizeChips() {
       const sel = document.getElementById('elecSizeOpt');
       if (!sel) return;
-      const items = Array.from(sel.options).map(o => ({
-        logo: '⚡',
-        label: o.value,
-        value: o.value
-      }));
-      renderLogoChips('elecSizeChips', 'elecSizeOpt', items);
+      renderLogoChips('elecSizeChips', 'elecSizeOpt', Array.from(sel.options).map(o => ({ logo: '⚡', label: o.value, value: o.value })));
     }
-
     function updateElecSizeOptions() {
       const item = document.getElementById('elecItemType')?.value || '';
       const sel = document.getElementById('elecSizeOpt');
       if (!sel) return;
-      if (item.includes('ಫ್ರಿಡ್ಜ್')) {
-        sel.innerHTML = `<option value="185L Single Door">185L Single Door</option><option value="240L Double Door">240L Double Door</option><option value="300L+">300L+</option>`;
-      } else if (item.includes('ಟೇಬಲ್')) {
-        sel.innerHTML = `<option value="Small Table">Small Table</option><option value="Medium Table">Medium Table</option><option value="Large Table">Large Table</option>`;
-      } else if (item.includes('ಟಿವಿ')) {
-        sel.innerHTML = `<option value="32 Inch">32 Inch</option><option value="43 Inch">43 Inch</option><option value="55 Inch">55 Inch</option>`;
-      } else {
-        sel.innerHTML = `<option value="Standard">Standard</option><option value="Medium">Medium</option><option value="Large">Large</option>`;
-      }
+      if (item.includes('ಫ್ರಿಡ್ಜ್')) sel.innerHTML = `<option value="185L Single Door">185L Single Door</option><option value="240L Double Door">240L Double Door</option><option value="300L+">300L+</option>`;
+      else if (item.includes('ಟೇಬಲ್')) sel.innerHTML = `<option value="Small Table">Small Table</option><option value="Medium Table">Medium Table</option><option value="Large Table">Large Table</option>`;
+      else if (item.includes('ಟಿವಿ')) sel.innerHTML = `<option value="32 Inch">32 Inch</option><option value="43 Inch">43 Inch</option><option value="55 Inch">55 Inch</option>`;
+      else sel.innerHTML = `<option value="Standard">Standard</option><option value="Medium">Medium</option><option value="Large">Large</option>`;
     }
 
     function convertFileToBase64(file) {
@@ -1504,16 +1407,10 @@
       e.preventDefault();
       const photoFile = document.getElementById('shopPhotoFile').files[0];
       const qrFile = document.getElementById('shopQrFile').files[0];
-
-      if (!qrFile) {
-        alert("❌ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಯುಪಿಐ ಕ್ಯೂಆರ್ ಕೋಡ್ ಫೋಟೋ ಕಡ್ಡಾಯವಾಗಿ ಹಾಕಿ!");
-        return;
-      }
-
+      if (!qrFile) { alert("❌ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಯುಪಿಐ ಕ್ಯೂಆರ್ ಕೋಡ್ ಫೋಟೋ ಕಡ್ಡಾಯವಾಗಿ ಹಾಕಿ!"); return; }
       const photoBase64 = await convertFileToBase64(photoFile);
       const qrBase64 = await convertFileToBase64(qrFile);
       const fourDigitId = Math.floor(1000 + Math.random() * 9000).toString();
-
       shopOwner = {
         id: fourDigitId,
         name: document.getElementById('ownerName').value.trim(),
@@ -1530,7 +1427,6 @@
         upiId: DEFAULT_UPI_ID,
         isPaid: false
       };
-
       try {
         await window.setDoc(window.doc(window.db, "shop_owners", fourDigitId), shopOwner);
         localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
@@ -1541,45 +1437,30 @@
     }
 
     async function loginWithExistingId() {
-      let idVal = document.getElementById('existingIdInput').value.trim();
+      let idVal = String(document.getElementById('existingIdInput').value.trim());
       if (!idVal) { alert("ದಯವಿಟ್ಟು ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ಐಡಿ ನಮೂದಿಸಿ."); return; }
-      idVal = String(idVal);
-
       try {
         const deletedDoc = await window.getDoc(window.doc(window.db, "deleted_shops", idVal));
-        if (deletedDoc.exists()) {
-          alert("❌ ಈ ಐಡಿಯನ್ನು ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಡಿಲೀಟ್ ಮಾಡಲಾಗಿದೆ.");
-          return;
-        }
-
-        const docRef = window.doc(window.db, "shop_owners", idVal);
-        const docSnap = await window.getDoc(docRef);
-
+        if (deletedDoc.exists()) { alert("❌ ಈ ಐಡಿಯನ್ನು ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಡಿಲೀಟ್ ಮಾಡಲಾಗಿದೆ."); return; }
+        const docSnap = await window.getDoc(window.doc(window.db, "shop_owners", idVal));
         if (docSnap.exists()) {
           shopOwner = docSnap.data();
           localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
-
           isUserPaidMembership = shopOwner.isPaid === true;
           updateMembershipBadgeUI();
-
-          renderIDCard();
-          renderDynamicUploadForm();
+          renderIDCard(); renderDynamicUploadForm();
           document.getElementById('loginSection').style.display = 'none';
           document.getElementById('dashboardSection').style.display = 'block';
           startRealtimeSync();
           alert("🎉 ನಿಮ್ಮ ಐಡಿ ಯಶಸ್ವಿಯಾಗಿ ಲಾಗಿನ್ ಆಗಿದೆ!");
-        } else {
-          alert("ಈ ಐಡಿಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೇ ಅಂಗಡಿ ಕಂಡುಬಂದಿಲ್ಲ. ದಯವಿಟ್ಟು ಸರಿಯಾದ ಐಡಿ ನಮೂದಿಸಿ.");
-        }
+        } else { alert("ಈ ಐಡಿಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೇ ಅಂಗಡಿ ಕಂಡುಬಂದಿಲ್ಲ."); }
       } catch (err) { alert("ಲಾಗಿನ್ ದೋಷ: " + err.message); }
     }
 
     function closeSuccessModal() {
       document.getElementById('successModal').style.display = 'none';
       isUserPaidMembership = shopOwner.isPaid === true;
-      updateMembershipBadgeUI();
-      renderIDCard();
-      renderDynamicUploadForm();
+      updateMembershipBadgeUI(); renderIDCard(); renderDynamicUploadForm();
       document.getElementById('loginSection').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
       startRealtimeSync();
@@ -1593,13 +1474,10 @@
       document.getElementById('displayPincode').innerText = shopOwner.pincode || '585287';
       document.getElementById('displayId').innerText = shopOwner.id;
       if (shopOwner.photo) document.getElementById('displayShopPhoto').src = shopOwner.photo;
-
       const smallQrImg = document.getElementById('displaySmallQr');
       const smallQrContainer = document.getElementById('smallQrContainer');
       if (shopOwner.qrPhoto) {
-        smallQrImg.src = shopOwner.qrPhoto;
-        smallQrImg.style.display = 'block';
-        smallQrContainer.style.display = 'block';
+        smallQrImg.src = shopOwner.qrPhoto; smallQrImg.style.display = 'block'; smallQrContainer.style.display = 'block';
       } else {
         smallQrImg.style.display = 'none';
         smallQrContainer.innerHTML = '<span style="font-size:0.68rem; color:#ffebee; background:#c62828; padding:2px 4px; border-radius:4px;">QR ಇಲ್ಲ</span>';
@@ -1615,13 +1493,10 @@
       history.pushState({ page: 'tab_' + tab }, '', '');
     }
 
-    /* ಗ್ರಾಹಕರು ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದರೆ ಆಟೋಮ್ಯಾಟಿಕ್ ಆಗಿ ಡಿಲೀಟ್ ಮಾಡುವ ಫಂಕ್ಷನ್ */
     function isReturnCancelledByCustomer(o) {
       return Boolean(
-        o.returnCancelled === true ||
-        o.isReturnCancelled === true ||
-        o.returnStatus === 'CANCELLED' ||
-        o.returnStatus === 'RETURN_CANCELLED' ||
+        o.returnCancelled === true || o.isReturnCancelled === true ||
+        o.returnStatus === 'CANCELLED' || o.returnStatus === 'RETURN_CANCELLED' ||
         o.status === 'RETURN_CANCELLED'
       );
     }
@@ -1630,11 +1505,7 @@
       for (const o of orders) {
         if (o.docId && isReturnCancelledByCustomer(o) && !autoDeletedReturnIds.has(o.docId)) {
           autoDeletedReturnIds.add(o.docId);
-          try {
-            await window.deleteDoc(window.doc(window.db, "orders", o.docId));
-          } catch (err) {
-            console.log("Auto-delete cancelled return error:", err);
-          }
+          try { await window.deleteDoc(window.doc(window.db, "orders", o.docId)); } catch (err) {}
         }
       }
     }
@@ -1648,9 +1519,7 @@
           shopOwner = docSnap.data();
           localStorage.setItem('my_shop_owner_session', JSON.stringify(shopOwner));
           isUserPaidMembership = shopOwner.isPaid === true;
-          updateMembershipBadgeUI();
-          renderIDCard();
-          renderDashboard(latestOrdersCache);
+          updateMembershipBadgeUI(); renderIDCard(); renderDashboard(latestOrdersCache);
         }
       });
 
@@ -1663,25 +1532,16 @@
         renderProducts(products);
       });
 
-      const ordersRef = window.collection(window.db, "orders");
-      window.onSnapshot(ordersRef, (snapshot) => {
+      window.onSnapshot(window.collection(window.db, "orders"), (snapshot) => {
         let orders = [];
         snapshot.forEach(docSnap => {
           const o = docSnap.data();
-          if (o.shopId === String(shopOwner.id)) {
-            orders.push({ docId: docSnap.id, ...o });
-          }
+          if (o.shopId === String(shopOwner.id)) orders.push({ docId: docSnap.id, ...o });
         });
-
-        /* ರಿಟರ್ನ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿರುವವುಗಳನ್ನು ಆಟೋಮ್ಯಾಟಿಕ್ ಡಿಲೀಟ್ ಮಾಡಿ ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕುವುದು */
         autoDeleteCancelledReturns(orders);
         const validOrders = orders.filter(o => !isReturnCancelledByCustomer(o));
-
-        if (validOrders.length > previousOrdersCount && previousOrdersCount > 0) {
-          playAlarmSound6Times();
-        }
+        if (validOrders.length > previousOrdersCount && previousOrdersCount > 0) playAlarmSound6Times();
         previousOrdersCount = validOrders.length;
-
         validOrders.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         latestOrdersCache = validOrders;
         renderDashboard(validOrders);
@@ -1690,32 +1550,22 @@
 
     function isOrderPickedUpByDelivery(o) {
       return Boolean(
-        o.isPickedUp === true ||
-        o.pickedUp === true ||
-        o.pickupVerified === true ||
-        o.status === 'PICKED_UP' ||
-        o.status === 'OUT_FOR_DELIVERY' ||
-        o.status === 'IN_TRANSIT'
+        o.isPickedUp === true || o.pickedUp === true || o.pickupVerified === true ||
+        o.status === 'PICKED_UP' || o.status === 'OUT_FOR_DELIVERY' || o.status === 'IN_TRANSIT'
       );
     }
 
     function isOrderDeliveredSuccess(o) {
       return Boolean(
-        o.isDelivered === true ||
-        o.delivered === true ||
-        o.status === 'DELIVERED' ||
-        o.status === 'STEP_4'
+        o.isDelivered === true || o.delivered === true || o.status === 'DELIVERED' || o.status === 'STEP_4'
       );
     }
 
     function isOrderCancelledByDelivery(o) {
       return Boolean(
-        o.isCancelled === true ||
-        o.cancelledByDelivery === true ||
-        o.status === 'CANCELLED_BY_DELIVERY' ||
-        o.status === 'DELIVERY_CANCELLED' ||
-        o.status === 'CANCELLED' ||
-        o.status === 'RETURN_TO_SHOP'
+        o.isCancelled === true || o.cancelledByDelivery === true ||
+        o.status === 'CANCELLED_BY_DELIVERY' || o.status === 'DELIVERY_CANCELLED' ||
+        o.status === 'CANCELLED' || o.status === 'RETURN_TO_SHOP'
       );
     }
 
@@ -1727,47 +1577,52 @@
       document.getElementById('statEarningsTitle').innerText = `ನಿಮ್ಮ ಶುದ್ಧ ಮೊತ್ತ (${commPercentageStr} ಕಡಿತ)`;
 
       const deliveredOrders = myOrders.filter(o => isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED');
-      const totalDeliveredAmount = deliveredOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
-
       const returnedOrders = myOrders.filter(o =>
         !isReturnCancelledByCustomer(o) && (
-          o.status === 'RETURNED' ||
-          o.isReturned ||
-          o.status === 'RETURN_COMPLETED' ||
-          o.isReturnRequested ||
-          isOrderCancelledByDelivery(o)
+          o.status === 'RETURNED' || o.isReturned || o.status === 'RETURN_COMPLETED' ||
+          o.isReturnRequested || isOrderCancelledByDelivery(o)
         )
       );
-      const totalReturnedAmount = returnedOrders.reduce((acc, curr) => acc + Number(curr.basePrice || curr.itemPrice || curr.totalPrice || 0), 0);
+
+      /* ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ ಆದ ನಂತರ ಬಾಕಿ ಮೊತ್ತ ₹0 ಆಗುತ್ತದೆ; ನಂತರದ ಹೊಸ ಡೆಲಿವರಿ ಮಾತ್ರ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತದೆ */
+      const unsettledDelivered = deliveredOrders.filter(o => !isOrderPaymentSettled(o));
+      const unsettledReturned = returnedOrders.filter(o => !isOrderPaymentSettled(o));
+
+      const totalDeliveredAmount = unsettledDelivered.reduce((acc, curr) => acc + getShopItemBasePrice(curr), 0);
+      const totalReturnedAmount = unsettledReturned.reduce((acc, curr) => acc + getShopItemBasePrice(curr), 0);
 
       const effectiveSales = Math.max(0, totalDeliveredAmount - totalReturnedAmount);
-      let netEarnings = Math.round(effectiveSales * (1 - commRate));
+      const netEarnings = Math.round(effectiveSales * (1 - commRate));
+
+      const settledBanner = document.getElementById('paymentSettledBanner');
+      const hasAnySettled = deliveredOrders.some(o => isOrderPaymentSettled(o));
+      if (hasAnySettled && unsettledDelivered.length === 0) {
+        settledBanner.style.display = 'block';
+        settledBanner.innerHTML = '✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ಬಾಕಿ ಪಾವತಿ: ₹0';
+      } else {
+        settledBanner.style.display = 'none';
+      }
 
       const activeNewOrders = myOrders.filter(o =>
-        !isOrderDeliveredSuccess(o) &&
-        !isOrderCancelledByDelivery(o) &&
-        o.status !== 'RETURN_COMPLETED' &&
-        o.status !== 'RETURNED'
+        !isOrderDeliveredSuccess(o) && !isOrderCancelledByDelivery(o) &&
+        o.status !== 'RETURN_COMPLETED' && o.status !== 'RETURNED'
       );
 
       const paymentStatusOrders = myOrders.filter(o =>
-        isOrderPickedUpByDelivery(o) ||
-        isOrderDeliveredSuccess(o) ||
-        isOrderCancelledByDelivery(o) ||
-        o.status === 'RETURN_COMPLETED' ||
-        o.status === 'RETURNED' ||
-        o.isReturnRequested
+        isOrderPickedUpByDelivery(o) || isOrderDeliveredSuccess(o) || isOrderCancelledByDelivery(o) ||
+        o.status === 'RETURN_COMPLETED' || o.status === 'RETURNED' || o.isReturnRequested ||
+        Boolean(o.courierTrackingNumber || o.trackingNumber || o.dispatchMode)
       );
 
       document.getElementById('statTotalOrders').innerText = activeNewOrders.length;
       document.getElementById('statReturns').innerText = returnedOrders.length;
-      document.getElementById('returnCountBadge').innerText = returnedOrders.length;
       document.getElementById('statEarnings').innerText = `₹${netEarnings}`;
       document.getElementById('orderCount').innerText = activeNewOrders.length;
+      document.getElementById('returnCountBadge').innerText = returnedOrders.length;
 
       renderOrders(activeNewOrders);
       renderReturnsList(myOrders);
-      renderPaymentsLedger(paymentStatusOrders, commRate, commPercentageStr, totalDeliveredAmount, totalReturnedAmount, netEarnings);
+      renderPaymentsLedger(paymentStatusOrders, commRate, commPercentageStr, totalDeliveredAmount, totalReturnedAmount, netEarnings, hasAnySettled && unsettledDelivered.length === 0);
     }
 
     function escapeHtmlAttr(str) {
@@ -1775,17 +1630,17 @@
     }
 
     function getPaymentLabelText(paymentMode) {
-      if (!paymentMode || paymentMode === 'COD' || paymentMode === 'CASH_ON_DELIVERY') {
-        return 'Cash on Delivery (ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ)';
-      }
+      if (!paymentMode || paymentMode === 'COD' || paymentMode === 'CASH_ON_DELIVERY') return 'Cash on Delivery (ಕ್ಯಾಶ್ ಆನ್ ಡೆಲಿವರಿ)';
       return 'ಆನ್ಲೈನ್ ಪಾವತಿ / UPI (' + paymentMode + ')';
     }
 
     function getOrderStatusKannadaLabel(o) {
+      const disp = getDispatchInfo(o);
       if (isOrderDeliveredSuccess(o)) return '✔ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered)';
-      if (isOrderCancelledByDelivery(o)) return '❌ ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದಾರೆ — ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ & ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ';
-      if (isOrderPickedUpByDelivery(o)) return '🚚 ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ — ಡೆಲಿವರಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ';
-      if (o.status === 'STEP_3') return '📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ';
+      if (isOrderCancelledByDelivery(o)) return '❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ — ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ';
+      if (disp.type === 'COURIER') return `${disp.label}${disp.trackingNo ? ' (Tracking: ' + disp.trackingNo + ')' : ''}`;
+      if (disp.type === 'LOCAL' || isOrderPickedUpByDelivery(o)) return '🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ';
+      if (o.status === 'STEP_3') return '📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ';
       if (o.status === 'CONFIRMED' || o.status === 'STEP_2') return '✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ';
       return '⏳ ಹೊಸ ಆರ್ಡರ್ (ಕನ್ಫರ್ಮ್ ಬಾಕಿ ಇದೆ)';
     }
@@ -1793,7 +1648,7 @@
     function renderOrders(orders) {
       const listDiv = document.getElementById('shopOrdersList');
       if (!orders || orders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಪಿಕಪ್ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳು "ಪೇಮೆಂಟ್" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</p>';
+        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಪಿಕಪ್ / ಕೊರಿಯರ್ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳು "ಪೇಮೆಂಟ್" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</p>';
         return;
       }
 
@@ -1801,19 +1656,18 @@
         let orderStatus = o.status || 'STEP_1';
         let actionButtonHTML = '';
         let returnAlertBanner = '';
-        let otpOrStatusBox = '';
+        let dispatchBannerBox = '';
 
         if (o.isReturnRequested && !isReturnCancelledByCustomer(o)) {
-          returnAlertBanner = `
-            <div style="background:#ffebee; border:1.5px solid #d32f2f; border-radius:6px; padding:6px; margin-bottom:6px;">
-              <span style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">⚠️ ಗ್ರಾಹಕರಿಂದ ರಿಟರ್ನ್ ವಿನಂತಿ ಬಂದಿದೆ!</span>
-            </div>
-          `;
+          returnAlertBanner = `<div style="background:#ffebee; border:1.5px solid #d32f2f; border-radius:6px; padding:6px; margin-bottom:6px;"><span style="color:#d32f2f; font-weight:bold; font-size:0.78rem;">⚠️ ಗ್ರಾಹಕರಿಂದ ರಿಟರ್ನ್ ವಿನಂತಿ ಬಂದಿದೆ!</span></div>`;
         }
+
+        const itemBasePrice = getShopItemBasePrice(o);
+        const totalCustomerPrice = o.totalPrice ? Number(o.totalPrice) : (itemBasePrice + DELIVERY_CHARGE_FIXED);
 
         const safeOrderId = escapeHtmlAttr(o.orderId || 'OD000000');
         const safeProdName = escapeHtmlAttr(o.productName || 'ವಸ್ತು');
-        const safeBasePrice = escapeHtmlAttr(o.basePrice || o.itemPrice || o.totalPrice || 0);
+        const safeBasePrice = escapeHtmlAttr(itemBasePrice);
         const safeCustName = escapeHtmlAttr(o.customer?.name || 'ಗ್ರಾಹಕರು');
         const safeCustPhone = escapeHtmlAttr(o.customer?.phone || '');
         const safeCustVillage = escapeHtmlAttr(o.customer?.village || o.customer?.address || '');
@@ -1823,39 +1677,41 @@
         const safeCustLandmark = escapeHtmlAttr(o.customer?.landmark || '');
         const safePayMode = escapeHtmlAttr(o.paymentMode || 'COD');
 
-        const pickedUp = isOrderPickedUpByDelivery(o);
+        const disp = getDispatchInfo(o);
+        const pickedUp = isOrderPickedUpByDelivery(o) || disp.type === 'LOCAL' || disp.type === 'COURIER';
 
         if (orderStatus === 'STEP_1' || orderStatus === 'PENDING') {
           actionButtonHTML = `<button onclick="updateOrderStatus('${o.docId}', 'CONFIRMED')" class="btn-confirm">✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>`;
         } else if ((orderStatus === 'CONFIRMED' || orderStatus === 'STEP_2') && !pickedUp) {
           let shopPickupOtp = o.pickupOtp || String(Math.floor(1000 + Math.random() * 9000));
           let custDeliveryOtp = o.deliveryOtp || String(Math.floor(1000 + Math.random() * 9000));
-          if (custDeliveryOtp === shopPickupOtp) {
-            shopPickupOtp = String((Number(shopPickupOtp) + 137) % 9000 + 1000);
-          }
+          if (custDeliveryOtp === shopPickupOtp) shopPickupOtp = String((Number(shopPickupOtp) + 137) % 9000 + 1000);
 
           actionButtonHTML = `
             <button onclick="openPrintModalForOrder('${o.docId}', '${safeOrderId}', '${safeProdName}', '${safeBasePrice}', '${safeCustName}', '${safeCustPhone}', '${safeCustVillage}', '${safeCustTaluk}', '${safeCustDistrict}', '${safeCustPincode}', '${safeCustLandmark}', '${safePayMode}')" class="btn-print">🖨️ ಪ್ರಿಂಟ್ & ಶೇರ್ ಮಾಡಿ</button>
-            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${shopPickupOtp}', '${custDeliveryOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಡೆಲಿವರಿ ಬಾಯ್‌ಗೆ ಕಳಿಸಿ)</button>
+            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${shopPickupOtp}', '${custDeliveryOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳಿಸಿ)</button>
           `;
         } else if (orderStatus === 'STEP_3' && !pickedUp) {
-          let shopPickupOtp = o.pickupOtp || '2275';
-          let commRate = getShopCommissionRate(shopOwner.shopType);
-          let itemPriceVal = Number(o.basePrice || o.itemPrice || o.totalPrice || 800);
-          let netAmtAfterComm = Math.round(itemPriceVal * (1 - commRate));
-
-          otpOrStatusBox = `
+          const commRate = getShopCommissionRate(shopOwner.shopType);
+          const netAmtAfterComm = Math.round(itemBasePrice * (1 - commRate));
+          dispatchBannerBox = `
             <div style="background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:7px; padding:7px; margin-top:6px; text-align:center;">
-              <p style="font-size:0.75rem; color:#1565c0; font-weight:bold;">🔑 ಅಂಗಡಿ ಪಿಕಪ್ ಒಟಿಪಿ (Shop Pickup OTP):</p>
-              <div style="font-size:1.3rem; font-weight:bold; color:#0d47a1; letter-spacing:2px; margin:2px 0;">${shopPickupOtp}</div>
-              <p style="font-size:0.68rem; color:#555;">(ಗ್ರಾಹಕರ ಡೆಲಿವರಿ OTP ಇದಕ್ಕಿಂತ ಬೇರೆಯಾಗಿರುತ್ತದೆ)</p>
-              <p style="font-size:0.72rem; color:#333; font-weight:bold; margin-top:2px;">ಕಮಿಷನ್ ಕಟ್ ಆಗಿ ಉಳಿಯುವ ಶುದ್ಧ ಮೊತ್ತ: ₹${netAmtAfterComm}</p>
+              <p style="font-size:0.75rem; color:#1565c0; font-weight:bold;">📡 ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ</p>
+              <p style="font-size:0.7rem; color:#333; margin-top:2px;">ಮಾಸ್ಟರ್ ಲೋಕಲ್ ಡೆಲಿವರಿ ಅಥವಾ ಕೊರಿಯರ್ (DTDC) ಟ್ರ್ಯಾಕರ್ ಹಾಕಿದ ತಕ್ಷಣ ಇಲ್ಲಿ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.</p>
+              <p style="font-size:0.72rem; color:#2e7d32; font-weight:bold; margin-top:3px;">ವಸ್ತು ರೇಟು: ₹${itemBasePrice} | ಕಮಿಷನ್ ಕಟ್ ನಂತರ: ₹${netAmtAfterComm}</p>
             </div>
           `;
-        } else if (pickedUp) {
-          otpOrStatusBox = `
+        } else if (disp.type === 'COURIER') {
+          dispatchBannerBox = `
+            <div class="status-banner-box status-courier">
+              ${disp.label}
+              ${disp.trackingNo ? `<div style="margin-top:3px; font-size:0.73rem;">🔢 ಟ್ರ್ಯಾಕಿಂಗ್ ನಂಬರ್: <b>${disp.trackingNo}</b></div>` : ''}
+            </div>
+          `;
+        } else if (disp.type === 'LOCAL' || isOrderPickedUpByDelivery(o)) {
+          dispatchBannerBox = `
             <div class="status-banner-box status-picked">
-              🚚 ಡೆಲಿವರಿ ಬಾಯ್ ವಸ್ತುವನ್ನು ಪಿಕಪ್ ಮಾಡಿದ್ದಾರೆ. ಡೆಲಿವರಿ ಸ್ಥಿತಿ: ಡೆಲಿವರಿಗೆ ತೆರಳಿದ್ದಾರೆ (ವಿವರ ಪೇಮೆಂಟ್ಸ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿಯೂ ಇದೆ).
+              🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ.
             </div>
           `;
         }
@@ -1868,17 +1724,12 @@
         const custLandmark = o.customer?.landmark ? ` (${o.customer.landmark})` : '';
         const custPincode = o.customer?.pincode ? ` - ${o.customer.pincode}` : '';
 
-        let itemPriceNum = Number(o.basePrice || o.itemPrice || o.totalPrice || 800);
-        let totalCustomerPrice = o.totalPrice ? Number(o.totalPrice) : (itemPriceNum + 100);
-
         let distanceKm = "3.5 ಕಿ.ಮೀ.";
         if (shopOwner.pincode && o.customer?.pincode) {
           let diff = Math.abs(parseInt(shopOwner.pincode) - parseInt(o.customer.pincode));
           distanceKm = diff === 0 ? "1.2 ಕಿ.ಮೀ." : `${(diff % 15) + 2.4} ಕಿ.ಮೀ.`;
         }
-        if (o.distanceKm) {
-          distanceKm = o.distanceKm;
-        }
+        if (o.distanceKm) distanceKm = o.distanceKm;
 
         let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(custVillage + ' ' + custTaluk + ' ' + custDistrict)}`;
 
@@ -1897,7 +1748,7 @@
               <img src="${o.productPhoto}" style="width:54px; height:54px; object-fit:cover; border-radius:6px;">
               <div>
                 <h4 style="font-size:0.86rem;">${o.productName} ${o.selectedSize ? `[Size: ${o.selectedSize}]` : ''}</h4>
-                <p style="font-size:0.8rem; color:#2e7d32; font-weight:bold;">₹${itemPriceNum} <span style="font-size:0.68rem; color:#555;">(ವಸ್ತುವಿನ ಬೆಲೆ)</span></p>
+                <p style="font-size:0.8rem; color:#2e7d32; font-weight:bold;">₹${itemBasePrice} <span style="font-size:0.68rem; color:#555;">(ನಿಮ್ಮ ವಸ್ತುವಿನ ರೇಟು - ₹100 ಡೆಲಿವರಿ ಚಾರ್ಜ್ ಕಟ್)</span></p>
                 <p style="font-size:0.72rem; color:#0288d1; font-weight:bold;">ಗ್ರಾಹಕರಿಗೆ ಒಟ್ಟು ಮೊತ್ತ: ₹${totalCustomerPrice}</p>
               </div>
             </div>
@@ -1917,7 +1768,7 @@
 
             <p style="margin-top:5px; font-size:0.74rem; color:#333;"><b>ಸ್ಥಿತಿ:</b> ${getOrderStatusKannadaLabel(o)}</p>
             ${actionButtonHTML}
-            ${otpOrStatusBox}
+            ${dispatchBannerBox}
           </div>
         `;
       }).join('');
@@ -1927,11 +1778,8 @@
       const listDiv = document.getElementById('shopReturnsList');
       const returns = orders.filter(o =>
         !isReturnCancelledByCustomer(o) && (
-          o.isReturnRequested ||
-          o.status === 'RETURNED' ||
-          o.isReturned ||
-          o.status === 'RETURN_COMPLETED' ||
-          isOrderCancelledByDelivery(o)
+          o.isReturnRequested || o.status === 'RETURNED' || o.isReturned ||
+          o.status === 'RETURN_COMPLETED' || isOrderCancelledByDelivery(o)
         )
       );
 
@@ -1941,44 +1789,39 @@
       }
 
       listDiv.innerHTML = returns.map(o => {
+        const itemBasePrice = getShopItemBasePrice(o);
         let photosHtml = '';
         if (o.returnPhotos && o.returnPhotos.length > 0) {
           photosHtml = `<div style="display:flex; gap:5px; margin-top:6px;">` +
-            o.returnPhotos.map(img => `<img src="${img}" style="width:60px; height:60px; object-fit:cover; border-radius:5px; border:1px solid #ccc;">`).join('') +
-            `</div>`;
+            o.returnPhotos.map(img => `<img src="${img}" style="width:60px; height:60px; object-fit:cover; border-radius:5px; border:1px solid #ccc;">`).join('') + `</div>`;
         }
-
         let custPhone = o.customer?.phone || '';
         let custVillage = o.customer?.village || '';
         let custTaluk = o.customer?.taluk || shopOwner.taluk || '';
         let custDistrict = o.customer?.district || shopOwner.district || '';
         let returnMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(custVillage + ' ' + custTaluk + ' ' + custDistrict)}`;
-
         let returnOtpCode = o.returnOtp || '8842';
         let cancelledInfo = isOrderCancelledByDelivery(o)
-          ? `<p style="margin-top:4px; color:#b71c1c; font-weight:bold;">❌ ಡೆಲಿವರಿ ಬಾಯ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಿದ್ದಾರೆ — ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿ ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ.</p>`
-          : `<p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ ವಿನಂತಿ'}</p>`;
+          ? `<p style="margin-top:4px; color:#b71c1c; font-weight:bold;">❌ ಡೆಲಿವರಿ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ — ರಿಟರ್ನ್ ಮೈನಸ್: -₹${itemBasePrice}</p>`
+          : `<p style="margin-top:2px; color:#d32f2f;"><b>ಕಾರಣ:</b> ${o.returnReason || 'ರಿಟರ್ನ್ ವಿನಂತಿ'} (<b>-₹${itemBasePrice}</b>)</p>`;
 
         return `
           <div class="order-item return-alert" style="border-left-width:6px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:0.75rem; font-weight:bold; color:#c62828;">ಆರ್ಡರ್ ಐಡಿ: ${o.orderId}</span>
-              <span style="font-size:0.7rem; background:#ffebee; padding:2px 5px; border-radius:4px; color:#d32f2f; font-weight:bold;">${o.status === 'RETURN_COMPLETED' ? '✔ ಮುಕ್ತಾಯ' : 'ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ ಸ್ಟೇಟಸ್'}</span>
+              <span style="font-size:0.7rem; background:#ffebee; padding:2px 5px; border-radius:4px; color:#d32f2f; font-weight:bold;">${o.status === 'RETURN_COMPLETED' ? '✔ ಮುಕ್ತಾಯ' : 'ರಿಟರ್ನ್ (-₹' + itemBasePrice + ')'}</span>
             </div>
-            <p style="margin-top:4px;"><b>ಪ್ರಾಡಕ್ಟ್:</b> ${o.productName} (₹${o.basePrice || o.itemPrice || o.totalPrice})</p>
+            <p style="margin-top:4px;"><b>ಪ್ರಾಡಕ್ಟ್:</b> ${o.productName} (<span style="color:#b71c1c; font-weight:bold;">-₹${itemBasePrice}</span>)</p>
             <p style="margin-top:2px;"><b>ಗ್ರಾಹಕರು:</b> ${o.customer?.name} (${custPhone})</p>
             ${cancelledInfo}
-
             <div style="background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:6px; padding:6px; margin:6px 0; text-align:center;">
               <p style="font-size:0.7rem; color:#1565c0; font-weight:bold;">🔄 ಡೆಲಿವರಿ ರಿಟರ್ನ್ ಒಟಿಪಿ (Return OTP):</p>
               <div style="font-size:1.15rem; font-weight:bold; color:#0d47a1; letter-spacing:2px;">${returnOtpCode}</div>
             </div>
-
             <div style="display:flex; gap:5px; margin-top:4px;">
               <a href="tel:${custPhone}" class="btn-call-cust">📞 ಕಾಲ್ ಮಾಡಿ</a>
               <a href="${returnMapsUrl}" target="_blank" class="btn-map-loc">🗺️ ಗೂಗಲ್ ಜಿಪಿಎಸ್ ಲೊಕೇಶನ್</a>
             </div>
-
             ${photosHtml}
             ${o.status !== 'RETURN_COMPLETED' ? `<button onclick="markReturnComplete('${o.docId}')" class="btn btn-success" style="margin-top:8px; padding:6px; font-size:0.78rem;">✔ ರಿಟರ್ನ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>` : ''}
           </div>
@@ -1989,54 +1832,64 @@
     async function markReturnComplete(docId) {
       if (confirm("ಈ ರಿಟರ್ನ್ ಪ್ರಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸುವುದೇ?")) {
         try {
-          await window.updateDoc(window.doc(window.db, "orders", docId), {
-            status: 'RETURN_COMPLETED',
-            returnStatus: 'COMPLETED'
-          });
+          await window.updateDoc(window.doc(window.db, "orders", docId), { status: 'RETURN_COMPLETED', returnStatus: 'COMPLETED' });
           alert("✅ ರಿಟರ್ನ್ ಪ್ರಕ್ರಿಯೆ ಯಶಸ್ವಿಯಾಗಿ ಮುಕ್ತಾಯಗೊಂಡಿದೆ!");
-        } catch (e) {
-          alert("ದೋಷ: " + e.message);
-        }
+        } catch (e) { alert("ದೋಷ: " + e.message); }
       }
     }
 
-    function renderPaymentsLedger(statusOrders, commRate, commPercentageStr, totalSales, totalReturned, netPayable) {
+    function renderPaymentsLedger(statusOrders, commRate, commPercentageStr, totalSales, totalReturned, netPayable, isAllSettledZero) {
       const summaryDiv = document.getElementById('paymentLedgerSummary');
       const listDiv = document.getElementById('shopPaymentsList');
       const activeUpi = getActiveUpiId();
       const activeQr = getActiveQrPhoto();
 
+      const settledMsg = isAllSettledZero
+        ? `<div style="background:#e8f5e9; color:#1b5e20; border:1px solid #4caf50; padding:6px; border-radius:6px; font-weight:800; margin-bottom:6px;">✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ಬಾಕಿ ಪಾವತಿ: ₹0</div>`
+        : '';
+
       summaryDiv.innerHTML = `
+        ${settledMsg}
         <p><b>UPI ID:</b> <span style="color:#0d47a1; font-weight:bold;">${activeUpi}</span></p>
         <p><b>ಮಾಸ್ಟರ್ ಕಮಿಷನ್ ದರ:</b> <span style="color:#e65100; font-weight:bold;">${commPercentageStr}</span></p>
-        <p><b>ಒಟ್ಟು ಡೆಲಿವರಿ ಸಕ್ಸಸ್ ಮಾರಾಟ:</b> ₹${totalSales}</p>
-        <p><b>ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಮೈನಸ್ ಮೊತ್ತ:</b> <span style="color:#d32f2f;">- ₹${totalReturned}</span></p>
+        <p><b>ಒಟ್ಟು ಡೆಲಿವರಿ ಸಕ್ಸಸ್ (₹100 ಡೆಲಿವರಿ ಚಾರ್ಜ್ ಕಟ್):</b> ₹${totalSales}</p>
+        <p><b>ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಮೈನಸ್ ಮೊತ್ತ:</b> <span style="color:#d32f2f; font-weight:bold;">- ₹${totalReturned}</span></p>
         <p><b>ಕಮಿಷನ್ ಕಟ್ (${commPercentageStr}) ಹೋಗಿ ಉಳಿದ ಶುದ್ಧ ಮೊತ್ತ:</b> <span style="color:#2e7d32; font-weight:bold; font-size:1rem;">₹${netPayable}</span></p>
       `;
 
       if (!statusOrders || statusOrders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಪಿಕಪ್ ಆದ, ಡೆಲಿವರಿ ಆದ ಅಥವಾ ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳ ಪೇಮೆಂಟ್ ಸ್ಟೇಟಸ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>';
+        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಪಿಕಪ್ ಆದ, ಕೊರಿಯರ್ ಕಳಿಸಿದ, ಡೆಲಿವರಿ ಆದ ಅಥವಾ ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳ ಪೇಮೆಂಟ್ ಸ್ಟೇಟಸ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>';
         return;
       }
 
       listDiv.innerHTML = statusOrders.map(o => {
-        let price = Number(o.basePrice || o.itemPrice || o.totalPrice || 0);
-        let discountedPrice = Math.round(price * (1 - commRate));
-        let statusClass = 'status-picked';
-        let statusText = '🚚 ಪಿಕಪ್ ಆಗಿದೆ — ಡೆಲಿವರಿ ಪ್ರಕ್ರಿಯೆಯಲ್ಲಿದೆ';
+        const price = getShopItemBasePrice(o);
+        const isSettled = isOrderPaymentSettled(o);
+        const isReturnedOrCancelled = isOrderCancelledByDelivery(o) || o.status === 'RETURNED' || o.isReturnRequested;
+        const discountedPrice = isSettled ? 0 : (isReturnedOrCancelled ? -price : Math.round(price * (1 - commRate)));
+        const disp = getDispatchInfo(o);
 
-        if (isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED') {
+        let statusClass = 'status-picked';
+        let statusText = '🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ';
+
+        if (isSettled) {
+          statusClass = 'status-delivered';
+          statusText = '✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ಬಾಕಿ: ₹0';
+        } else if (isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED') {
           statusClass = 'status-delivered';
           statusText = '✔ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered) — ಪೇಮೆಂಟ್ ಲೆಕ್ಕಾಚಾರ ಸಿದ್ಧ';
-        } else if (isOrderCancelledByDelivery(o) || o.status === 'RETURNED' || o.isReturnRequested) {
+        } else if (isReturnedOrCancelled) {
           statusClass = 'status-cancelled-return';
-          statusText = '❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ — ನಿಮ್ಮ ಅಂಗಡಿಗೆ ರಿಟರ್ನ್ ಬರುತ್ತಾ ಇದೆ';
+          statusText = `❌ ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ ಆಗಿದೆ — ಮೈನಸ್: -₹${price}`;
+        } else if (disp.type === 'COURIER') {
+          statusClass = 'status-courier';
+          statusText = `${disp.label}${disp.trackingNo ? ' (Tracking: ' + disp.trackingNo + ')' : ''}`;
         }
 
         return `
           <div class="order-item" style="border-left-color: var(--warning); background:#fffde7;">
             <p><b>ID: ${o.orderId || 'OD000000'} | ${o.productName}</b></p>
-            <p style="margin-top:2px;">ಅಸಲಿ ಬೆಲೆ: <b>₹${price}</b> | ಕಮಿಷನ್ ಕಡಿತ (${commPercentageStr}) ನಂತರ ಶುದ್ಧ ಮೊತ್ತ: <b style="color:#2e7d32;">₹${discountedPrice}</b></p>
+            <p style="margin-top:2px;">ವಸ್ತುವಿನ ರೇಟು: <b>₹${price}</b> | ಶುದ್ಧ ಮೊತ್ತ: <b style="color:${discountedPrice < 0 ? '#d32f2f' : '#2e7d32'};">${discountedPrice < 0 ? '-₹' + Math.abs(discountedPrice) : '₹' + discountedPrice}</b></p>
             <div class="status-banner-box ${statusClass}">${statusText}</div>
             <div class="bill-qr-pay-box" style="margin-top:6px;">
               <img src="${activeQr}" alt="QR Code" onerror="this.src='https://via.placeholder.com/78/ffffff/0d47a1?text=QR'">
@@ -2059,13 +1912,11 @@
       const shopTalukVal = shopOwner?.taluk || 'ಶಹಾಪುರ';
       const shopVillageVal = shopOwner?.villageArea || shopTalukVal;
       const shopPincodeVal = shopOwner?.pincode || '585287';
-
       const custDistVal = custDistrict || shopDistrictVal;
       const custTalVal = custTaluk || shopTalukVal;
       const custVilVal = custVillage || 'ಗ್ರಾಹಕರ ವಿಳಾಸ';
       const custPinVal = custPincode || '';
       const custLandVal = custLandmark ? ` (${custLandmark})` : '';
-
       const qrToPrint = getActiveQrPhoto();
       const upiToPrint = getActiveUpiId();
 
@@ -2077,17 +1928,9 @@
         `💰 ಬೆಲೆ: ₹${basePrice}\n` +
         `📲 UPI ID: ${upiToPrint}\n\n` +
         `👤 *ಗ್ರಾಹಕರ ವಿಳಾಸ:*\n` +
-        `ಹೆಸರು: ${custName}\n` +
-        `ಫೋನ್: ${custPhone}\n` +
-        `ಜಿಲ್ಲೆ: ${custDistVal}, ತಾಲೂಕು: ${custTalVal}\n` +
-        `ಊರು: ${custVilVal}${custLandVal}\n` +
-        `ಪಿನ್ ಕೋಡ್: ${custPinVal}\n\n` +
+        `ಹೆಸರು: ${custName}\nಫೋನ್: ${custPhone}\nಜಿಲ್ಲೆ: ${custDistVal}, ತಾಲೂಕು: ${custTalVal}\nಊರು: ${custVilVal}${custLandVal}\nಪಿನ್ ಕೋಡ್: ${custPinVal}\n\n` +
         `🏪 *ರಿಟರ್ನ್ / ಅಂಗಡಿ ವಿಳಾಸ:*\n` +
-        `ಅಂಗಡಿ: ${shopNameVal}\n` +
-        `ಮಾಲೀಕರು: ${ownerNameVal}\n` +
-        `ಮೊಬೈಲ್: ${shopPhoneVal}\n` +
-        `ಜಿಲ್ಲೆ: ${shopDistrictVal}, ತಾಲೂಕು: ${shopTalukVal}\n` +
-        `ಊರು: ${shopVillageVal}, ಪಿನ್ ಕೋಡ್: ${shopPincodeVal}`;
+        `ಅಂಗಡಿ: ${shopNameVal}\nಮಾಲೀಕರು: ${ownerNameVal}\nಮೊಬೈಲ್: ${shopPhoneVal}\nಜಿಲ್ಲೆ: ${shopDistrictVal}, ತಾಲೂಕು: ${shopTalukVal}\nಊರು: ${shopVillageVal}, ಪಿನ್ ಕೋಡ್: ${shopPincodeVal}`;
 
       document.getElementById('printModalBody').innerHTML = `
         <div class="cust-address-box" style="margin-top:0;">
@@ -2096,20 +1939,16 @@
           <p><b>ಜಿಲ್ಲೆ:</b> ${custDistVal}, <b>ತಾಲೂಕು:</b> ${custTalVal}</p>
           <p><b>ಊರು:</b> ${custVilVal}${custLandVal} <b>ಪಿನ್:</b> ${custPinVal}</p>
         </div>
-
         <p><b>ID:</b> ${orderId} | <b>ಬೆಲೆ:</b> ₹${basePrice}</p>
         <p><b>ಪ್ರಾಡಕ್ಟ್:</b> ${productName}</p>
         <div class="bill-payment-badge">💳 ${paymentText}</div>
-
         <div class="bill-qr-pay-box">
           <img src="${qrToPrint}" alt="QR Code" onerror="this.src='https://via.placeholder.com/80/ffffff/0d47a1?text=QR'">
           <div class="bill-qr-meta">
             <p style="font-weight:bold; color:#0d47a1;">📲 ಸ್ಕ್ಯಾನ್ & ಆನ್ಲೈನ್ ಪೇಮೆಂಟ್ (₹${basePrice})</p>
             <span class="bill-upi-text">UPI: ${upiToPrint}</span>
-            <p style="font-size:0.66rem; color:#475569; margin-top:2px;">ಡೆಲಿವರಿ ಬಾಯ್ / ಗ್ರಾಹಕರು ಇಲ್ಲಿಂದಲೇ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು.</p>
           </div>
         </div>
-
         <div class="shop-return-address-box">
           <p style="font-weight:bold; font-size:0.78rem; color:#bf360c; margin-bottom:2px;">↩️ ರಿಟರ್ನ್ / ಅಂಗಡಿ ವಿಳಾಸ:</p>
           <p><b>ಅಂಗಡಿ:</b> ${shopNameVal} (${ownerNameVal}) | <b>ಫೋನ್:</b> ${shopPhoneVal}</p>
@@ -2122,182 +1961,142 @@
 
     function closePrintModal() { document.getElementById('printModal').style.display = 'none'; }
     function shareOrderDetails() {
-      if (navigator.share) {
-        navigator.share({ title: 'ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ - ಆರ್ಡರ್ ವಿವರ', text: currentShareText }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(currentShareText);
-        alert("📋 ವಿವರಗಳು ಕಾಪಿ ಆಗಿವೆ!");
-      }
+      if (navigator.share) navigator.share({ title: 'ಪೂನಂ ಪಾರ್ಟ್ನರ್ ಆಪ್ - ಆರ್ಡರ್ ವಿವರ', text: currentShareText }).catch(() => {});
+      else { navigator.clipboard.writeText(currentShareText); alert("📋 ವಿವರಗಳು ಕಾಪಿ ಆಗಿವೆ!"); }
     }
 
     async function updateOrderStatus(orderId, newStatus, shopPickupOtp, custDeliveryOtp) {
       try {
         let updateData = { status: newStatus };
-        if (newStatus === 'STEP_3' && shopPickupOtp) {
-          updateData.pickupOtp = String(shopPickupOtp);
+        if (newStatus === 'STEP_3') {
+          updateData.pickupOtp = String(shopPickupOtp || Math.floor(1000 + Math.random() * 9000));
           updateData.deliveryOtp = String(custDeliveryOtp || Math.floor(1000 + Math.random() * 9000));
           updateData.isPickedUp = false;
+          updateData.readyForMaster = true;
+          updateData.routedTo = 'MASTER_PANEL';
+          updateData.dispatchMode = 'PENDING_MASTER';
+          updateData.sentToLocalDeliveryBoy = false;
+          updateData.masterDispatchedToLocal = false;
+          updateData.deliveryBoyId = null;
+          updateData.assignedDeliveryBoyName = null;
           updateData.qrPhoto = getActiveQrPhoto();
           updateData.upiId = getActiveUpiId();
         }
         await window.updateDoc(window.doc(window.db, "orders", orderId), updateData);
-        alert("✅ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
+        alert(newStatus === 'STEP_3' ? "✅ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಆರ್ಡರ್ ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!" : "✅ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
       } catch (e) { alert("ದೋಷ: " + e.message); }
     }
 
     async function saveProduct(e) {
       e.preventDefault();
-
       if (!isUserPaidMembership) {
         alert("❌ ಮೆಂಬರ್‌ಶಿಪ್ ಅನ್ನು ನೀವು ಇನ್ನು ಪಡೆದಿಲ್ಲ. ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ ಮೆಂಬರ್‌ಶಿಪ್ ಅಪ್ರೂವ್ ಆದ ನಂತರವೇ ವಸ್ತುವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿರುತ್ತದೆ!");
         return;
       }
-
       const returnPolicy = document.getElementById('prodReturnPolicy').value;
       const sideComment = (document.getElementById('prodSideComment')?.value || '').trim();
       const shopTypeVal = shopOwner.shopType || 'ಇತರ ಅಂಗಡಿ';
-
-      let autoCategory = 'ಇತರ';
-      let finalName = 'Item';
-      let collectedVariants = [];
-      let ramVal = '';
-      let storageVal = '';
+      let autoCategory = 'ಇತರ', finalName = 'Item', collectedVariants = [], ramVal = '', storageVal = '';
 
       if (shopTypeVal === 'ಮೊಬೈಲ್ ಶಾಪ್') {
         autoCategory = 'ಮೊಬೈಲ್';
-        const brand = document.getElementById('mobBrand')?.value || '';
-        const model = document.getElementById('mobModel')?.value || '';
         ramVal = document.getElementById('mobRam')?.value || '';
         storageVal = document.getElementById('mobNetwork')?.value || '';
-        finalName = `${brand} ${model}`.trim();
+        finalName = `${document.getElementById('mobBrand')?.value || ''} ${document.getElementById('mobModel')?.value || ''}`.trim();
         collectedVariants = [ramVal, storageVal].filter(Boolean);
       } else if (shopTypeVal === 'ಕಿರಾಣಿ ಅಂಗಡಿ') {
         autoCategory = 'ಕಿರಾಣಿ';
-        const gName = document.getElementById('groceryName')?.value || '';
         const gWt = document.getElementById('groceryWeight')?.value || '';
-        finalName = `${gName} (${gWt})`.trim();
+        finalName = `${document.getElementById('groceryName')?.value || ''} (${gWt})`.trim();
         collectedVariants = [gWt].filter(Boolean);
       } else if (shopTypeVal === 'ಚಪ್ಪಲಿ ಅಂಗಡಿ') {
         autoCategory = 'ಚಪ್ಪಲಿ';
-        const fName = document.getElementById('footwearName')?.value || '';
         const fSize = document.getElementById('footwearSize')?.value || '';
         const fGrp = document.getElementById('footwearAgeGroup')?.value === 'CHILD' ? 'ಮಕ್ಕಳು' : 'ದೊಡ್ಡವರು';
-        finalName = `${fName} [${fGrp}]`.trim();
+        finalName = `${document.getElementById('footwearName')?.value || ''} [${fGrp}]`.trim();
         collectedVariants = [fSize].filter(Boolean);
       } else if (shopTypeVal === 'ಬಟ್ಟೆ ಅಂಗಡಿ') {
         autoCategory = 'ಬಟ್ಟೆ';
         const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS';
         const cName = document.getElementById('clothType')?.value || '';
         const autoSizeVal = document.getElementById('autoClothSizeSelect')?.value || '';
-
         if (stage === 'SMALL_KIDS') {
-          const kItem = document.getElementById('smallKidItemType')?.value || '';
-          const kAge = document.getElementById('smallKidAgeSelect')?.value || '';
-          finalName = `[ಚಿಕ್ಕ ಮಕ್ಕಳು] ${kItem} - ${cName}`.trim();
-          collectedVariants = [autoSizeVal, kAge].filter(Boolean);
+          finalName = `[ಚಿಕ್ಕ ಮಕ್ಕಳು] ${document.getElementById('smallKidItemType')?.value || ''} - ${cName}`.trim();
+          collectedVariants = [autoSizeVal, document.getElementById('smallKidAgeSelect')?.value || ''].filter(Boolean);
         } else if (stage === 'ADULT_BOYS') {
-          const bItem = document.getElementById('adultBoyItemType')?.value || '';
-          finalName = `[ಗಂಡು ಮಕ್ಕಳು] ${bItem} - ${cName}`.trim();
+          finalName = `[ಗಂಡು ಮಕ್ಕಳು] ${document.getElementById('adultBoyItemType')?.value || ''} - ${cName}`.trim();
           collectedVariants = [autoSizeVal].filter(Boolean);
         } else {
-          const lType = document.getElementById('ladiesItemType')?.value || '';
-          finalName = `[ಲೇಡೀಸ್] ${lType} - ${cName}`.trim();
+          finalName = `[ಲೇಡೀಸ್] ${document.getElementById('ladiesItemType')?.value || ''} - ${cName}`.trim();
           collectedVariants = [autoSizeVal].filter(Boolean);
         }
       } else if (shopTypeVal === 'ಗಿಫ್ಟ್ ಸೆಂಟರ್') {
         autoCategory = 'ಗಿಫ್ಟ್';
         const gType = document.getElementById('giftType')?.value || '';
-        const gName = document.getElementById('giftName')?.value || '';
-        finalName = `${gType} - ${gName}`.trim();
+        finalName = `${gType} - ${document.getElementById('giftName')?.value || ''}`.trim();
         collectedVariants = [gType].filter(Boolean);
       } else if (shopTypeVal === 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್') {
         autoCategory = 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್';
         const eType = document.getElementById('elecItemType')?.value || '';
         const eSize = document.getElementById('elecSizeOpt')?.value || '';
-        const eModel = document.getElementById('elecModelName')?.value || '';
-        finalName = `${eType} - ${eModel}`.trim();
+        finalName = `${eType} - ${document.getElementById('elecModelName')?.value || ''}`.trim();
         collectedVariants = [eSize].filter(Boolean);
       } else {
         finalName = document.getElementById('generalName')?.value || 'Item';
       }
 
-      const price = document.getElementById('prodPrice').value.trim() || '800';
+      const price = Number(document.getElementById('prodPrice').value.trim() || 420);
       const oldPrice = document.getElementById('prodOldPrice')?.value.trim() || '';
       const quantity = document.getElementById('prodQuantity').value;
-
       const c1_b1 = await convertFileToBase64(document.getElementById('c1_p1').files[0]);
       const c1_b2 = await convertFileToBase64(document.getElementById('c1_p2').files[0]);
       const c1_b3 = await convertFileToBase64(document.getElementById('c1_p3').files[0]);
       const c1_b4 = await convertFileToBase64(document.getElementById('c1_p4').files[0]);
 
       const prodData = {
-        shopId: String(shopOwner.id),
-        shopName: shopOwner.shopName,
-        shopType: shopOwner.shopType,
-        taluk: shopOwner.taluk || 'ಶಹಾಪುರ (Shahapur)',
-        district: shopOwner.district || 'ಯಾದಗಿರಿ (Yadgir)',
-        pincode: shopOwner.pincode || '585287',
-        category: autoCategory,
-        name: finalName,
-        sideComment: sideComment,
-        variants: collectedVariants.length > 0 ? collectedVariants : ['Standard'],
-        ram: ramVal,
-        storage: storageVal,
-        price: Number(price),
-        oldPrice: oldPrice ? Number(oldPrice) : null,
-        quantity: quantity,
-        returnPolicy: returnPolicy,
+        shopId: String(shopOwner.id), shopName: shopOwner.shopName, shopType: shopOwner.shopType,
+        taluk: shopOwner.taluk || 'ಶಹಾಪುರ (Shahapur)', district: shopOwner.district || 'ಯಾದಗಿರಿ (Yadgir)',
+        pincode: shopOwner.pincode || '585287', category: autoCategory, name: finalName,
+        sideComment: sideComment, variants: collectedVariants.length > 0 ? collectedVariants : ['Standard'],
+        ram: ramVal, storage: storageVal, price: price, basePrice: price, shopItemPrice: price,
+        deliveryCharge: DELIVERY_CHARGE_FIXED, customerPriceWithDelivery: price + DELIVERY_CHARGE_FIXED,
+        oldPrice: oldPrice ? Number(oldPrice) : null, quantity: quantity, returnPolicy: returnPolicy,
         colors: [{ colorName: 'Default', photos: [c1_b1, c1_b2, c1_b3, c1_b4].filter(Boolean) }],
-        photo: c1_b1 || 'https://via.placeholder.com/100',
-        timestamp: window.serverTimestamp()
+        photo: c1_b1 || 'https://via.placeholder.com/100', timestamp: window.serverTimestamp()
       };
 
       try {
         await window.addDoc(window.collection(window.db, "products"), prodData);
         alert("🎉 ವಸ್ತು ಮತ್ತು ವಿವರಗಳು ಯಶಸ್ವಿಯಾಗಿ ಗ್ರಾಹಕರ ಆಪ್‌ಗೆ ಅಪ್ಲೋಡ್ ಆಗಿದೆ!");
         document.getElementById('addProductForm').reset();
-        renderDynamicUploadForm();
-        syncReturnPolicyChips();
-        syncQtyChips();
-      } catch (err) {
-        alert("ಅಪ್ಲೋಡ್ ದೋಷ: " + err.message);
-      }
+        renderDynamicUploadForm(); syncReturnPolicyChips(); syncQtyChips();
+      } catch (err) { alert("ಅಪ್ಲೋಡ್ ದೋಷ: " + err.message); }
     }
 
     function stepProductPrice(docId, delta) {
       const inp = document.getElementById('rateInput_' + docId);
       if (!inp) return;
-      let curr = Number(inp.value || 0);
-      let next = Math.max(1, curr + delta);
-      inp.value = next;
+      inp.value = Math.max(1, Number(inp.value || 0) + delta);
     }
 
     async function saveProductPriceChange(docId) {
       const inp = document.getElementById('rateInput_' + docId);
       if (!inp) return;
-      let newRate = Number(inp.value);
-      if (!newRate || newRate < 1) {
-        alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ ರೇಟು ನಮೂದಿಸಿ.");
-        return;
-      }
+      const newRate = Number(inp.value);
+      if (!newRate || newRate < 1) { alert("ದಯವಿಟ್ಟು ಸರಿಯಾದ ರೇಟು ನಮೂದಿಸಿ."); return; }
       try {
         await window.updateDoc(window.doc(window.db, "products", docId), {
-          price: newRate
+          price: newRate, basePrice: newRate, shopItemPrice: newRate,
+          deliveryCharge: DELIVERY_CHARGE_FIXED, customerPriceWithDelivery: newRate + DELIVERY_CHARGE_FIXED
         });
         alert(`✅ ರೇಟು ₹${newRate} ಗೆ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!`);
-      } catch (err) {
-        alert("ರೇಟು ಬದಲಾಯಿಸಲು ದೋಷ: " + err.message);
-      }
+      } catch (err) { alert("ರೇಟು ಬದಲಾಯಿಸಲು ದೋಷ: " + err.message); }
     }
 
     async function deleteShopProduct(docId, prodName) {
-      if (!confirm(`"${prodName}" ವಸ್ತುವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಡಿಲೀಟ್ ಮಾಡಲು ಖಚಿತವೇ? (ಗ್ರಾಹಕರ ಆಪ್‌ನಿಂದಲೂ ಡಿಲೀಟ್ ಆಗುತ್ತದೆ)`)) return;
-      try {
-        await window.deleteDoc(window.doc(window.db, "products", docId));
-        alert("🗑️ ವಸ್ತು ಯಶಸ್ವಿಯಾಗಿ ಡಿಲೀಟ್ ಆಗಿದೆ!");
-      } catch (err) {
-        alert("ಡಿಲೀಟ್ ದೋಷ: " + err.message);
-      }
+      if (!confirm(`"${prodName}" ವಸ್ತುವನ್ನು ಸಂಪೂರ್ಣವಾಗಿ ಡಿಲೀಟ್ ಮಾಡಲು ಖಚಿತವೇ?`)) return;
+      try { await window.deleteDoc(window.doc(window.db, "products", docId)); alert("🗑️ ವಸ್ತು ಯಶಸ್ವಿಯಾಗಿ ಡಿಲೀಟ್ ಆಗಿದೆ!"); }
+      catch (err) { alert("ಡಿಲೀಟ್ ದೋಷ: " + err.message); }
     }
 
     function renderProducts(products) {
@@ -2311,10 +2110,7 @@
         const commentBadge = p.sideComment ? `<div class="side-mini-comment">${p.sideComment}</div>` : '';
         return `
           <div class="card-small">
-            <div class="photo-stage-box">
-              <img src="${p.photo}" alt="${p.name}">
-              ${commentBadge}
-            </div>
+            <div class="photo-stage-box"><img src="${p.photo}" alt="${p.name}">${commentBadge}</div>
             <div class="card-title-small">${p.name}</div>
             ${varText ? `<div class="card-meta-small">📏 ${varText}</div>` : ''}
             <div class="price-edit-row">
