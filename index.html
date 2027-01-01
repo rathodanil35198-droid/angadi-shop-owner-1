@@ -109,6 +109,17 @@
     .sup-btn.call { background: #ff9800; }
     .sup-btn.lang { background: #1e88e5; }
 
+    .lang-switcher-bar {
+      display: flex; align-items: center; gap: 4px; background: #fff; border: 1.5px solid #1e88e5;
+      border-radius: 7px; padding: 3px 5px; margin-bottom: 7px; justify-content: space-between;
+    }
+    .lang-switcher-label { font-size: 0.68rem; font-weight: 800; color: #0d47a1; padding-left: 3px; }
+    .lang-pill-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; border-radius: 5px;
+      padding: 4px 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; flex: 1;
+    }
+    .lang-pill-btn.active { background: #1e88e5; color: #fff; border-color: #0d47a1; box-shadow: 0 1px 4px rgba(30,136,229,0.35); }
+
     .floating-wa-share-btn {
       position: fixed; right: 12px; bottom: 16px; width: 48px; height: 48px; border-radius: 50%;
       background: linear-gradient(135deg, #1ebe5d, #25d366); color: #fff; border: 2px solid #ffffff;
@@ -149,6 +160,18 @@
     }
     .option-logo-chip.active { background: #1e88e5; color: #fff; border-color: #0d47a1; box-shadow: 0 2px 5px rgba(30, 136, 229, 0.3); }
     .option-logo-chip.active .chip-mini-logo { background: #fff; color: #1e88e5; }
+
+    .nearby-po-box {
+      background: #e8f5e9; border: 1.5px solid #4caf50; border-radius: 7px; padding: 7px; margin-bottom: 8px;
+    }
+    .po-chips-wrap {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px;
+    }
+    .po-option-chip {
+      border: 1.2px solid #2e7d32; background: #fff; color: #1b5e20; border-radius: 6px;
+      padding: 4px 7px; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+    }
+    .po-option-chip.active { background: #2e7d32; color: #fff; }
 
     .btn { width: 100%; padding: 9px; border: none; border-radius: 7px; font-weight: bold; cursor: pointer; font-size: 0.88rem; color: white; background: var(--primary); }
     .btn-success { background: var(--success); }
@@ -206,7 +229,6 @@
     .status-cancelled-return { background: #ffebee; border: 1px solid #e53935; color: #b71c1c; }
     .status-tomorrow { background: #ede7f6; border: 1.5px solid #5e35b1; color: #311b92; }
 
-    /* Live Tracking Roadmap (Flipkart Style) */
     .roadmap-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-top: 6px; }
     .roadmap-step { display: flex; align-items: flex-start; gap: 8px; position: relative; padding-bottom: 10px; font-size: 0.74rem; }
     .roadmap-step:last-child { padding-bottom: 0; }
@@ -217,29 +239,11 @@
     .roadmap-step.done .roadmap-dot { background: #2e7d32; box-shadow: 0 0 0 1px #2e7d32; }
     .roadmap-step.cancelled .roadmap-dot { background: #d32f2f; box-shadow: 0 0 0 1px #d32f2f; }
 
-    /* ಹೊಸ ಆಕರ್ಷಕ ಪ್ರಿಂಟ್ ಲೇಬಲ್ ಬ್ಯಾನರ್ (Poonam Shopping - Flipkart Style) */
-    .poonam-print-hero {
-      display: flex; align-items: stretch; gap: 8px;
-      background: #fff; border-radius: 8px; overflow: hidden;
-      margin-bottom: 8px; border: 1.5px solid #e91e63;
-    }
-    .poonam-hero-photo-wrap {
-      width: 112px; min-height: 98px; flex-shrink: 0;
-      position: relative; background: #fce4ec; overflow: hidden;
-    }
-    .poonam-hero-photo-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .poonam-hero-right {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px;
-      padding: 6px 8px 6px 0;
-    }
-    .poonam-pink-pill {
-      background: linear-gradient(135deg, #ec0076, #e91e63);
-      color: #fff; border-radius: 8px; padding: 6px 8px;
-      display: flex; align-items: center; gap: 6px;
-      box-shadow: 0 2px 5px rgba(233,30,99,0.28);
-    }
+    .poonam-print-hero { display: flex; align-items: stretch; gap: 8px; background: #fff; border-radius: 8px; overflow: hidden; margin-bottom: 8px; border: 1.5px solid #e91e63; }
+    .poonam-hero-photo-wrap { width: 112px; min-height: 98px; flex-shrink: 0; position: relative; background: #fce4ec; overflow: hidden; }
+    .poonam-hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poonam-hero-right { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 6px 8px 6px 0; }
+    .poonam-pink-pill { background: linear-gradient(135deg, #ec0076, #e91e63); color: #fff; border-radius: 8px; padding: 6px 8px; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 5px rgba(233,30,99,0.28); }
     .poonam-pink-icon { font-size: 1.3rem; line-height: 1; }
     .poonam-pink-en { font-size: 0.88rem; font-weight: 900; color: #ffe500; line-height: 1.15; letter-spacing: 0.2px; }
     .poonam-pink-kn { font-size: 0.68rem; font-weight: 800; color: #fff; }
@@ -260,7 +264,6 @@
     .bill-qr-pay-box { background: #f0f7ff; border: 1.2px solid #1e88e5; border-radius: 6px; padding: 6px 8px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
     .bill-qr-canvas { width: 88px; height: 88px; border-radius: 5px; border: 1.5px solid #0d47a1; background: #fff; padding: 2px; flex-shrink: 0; }
     .bill-qr-meta { flex: 1; font-size: 0.7rem; line-height: 1.28; color: #1e293b; }
-    .bill-upi-text { display: inline-block; margin-top: 3px; padding: 2px 6px; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; border-radius: 4px; font-size: 0.68rem; font-weight: 800; word-break: break-all; }
     .shop-return-address-box { background: #fff8e1; border: 1px dashed #fb8c00; border-radius: 6px; padding: 7px 8px; margin-top: 6px; font-size: 0.74rem; line-height: 1.3; color: #4e342e; }
 
     .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); text-align: center; padding: 12px; overflow-y: auto; justify-content: center; align-items: center; }
@@ -275,7 +278,7 @@
     @media print {
       @page { size: A4 portrait; margin: 8mm; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
-      .container, .support-bar, .floating-wa-share-btn, #splashScreen, #serverDownOverlay, .modal { display: none !important; }
+      .container, .support-bar, .lang-switcher-bar, .floating-wa-share-btn, #splashScreen, #serverDownOverlay, .modal { display: none !important; }
       #printOnlySheet {
         display: block !important; width: 100% !important; max-width: 100% !important;
         border: 2px solid #000 !important; border-radius: 10px !important; padding: 12px !important;
@@ -306,10 +309,17 @@
   </div>
 
   <div class="support-bar">
-    <button onclick="toggleAppLanguage()" id="langToggleBtn" class="sup-btn lang">🌐 ಕನ್ನಡ / EN / हिं</button>
     <button onclick="logoutShop()" class="sup-btn" style="background:#e53935;">🔄 ಮರು ಲಾಗಿನ್</button>
     <a href="tel:8105010768" class="sup-btn call">📞 ತುರ್ತು ಕಾಲ್ ಸೇವೆ</a>
     <a href="https://chat.whatsapp.com/FVqMudphf523fv65gFRtP1?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="sup-btn">💬 ವಾಟ್ಸಾಪ್ ಜಾಯಿನಿಂಗ್</a>
+  </div>
+
+  <!-- 3-ಭಾಷಾ ಆಯ್ಕೆ ಪಟ್ಟಿ (ಕನ್ನಡ / English / हिन्दी) -->
+  <div class="lang-switcher-bar" style="max-width:480px; margin:0 auto 7px auto;">
+    <span class="lang-switcher-label">🌐 ಭಾಷೆ:</span>
+    <button type="button" id="langBtnKn" class="lang-pill-btn active" onclick="setAppLanguage('kn')">ಕನ್ನಡ + EN</button>
+    <button type="button" id="langBtnHi" class="lang-pill-btn" onclick="setAppLanguage('hi')">हिन्दी + EN</button>
+    <button type="button" id="langBtnEn" class="lang-pill-btn" onclick="setAppLanguage('en')">English</button>
   </div>
 
   <div class="container">
@@ -318,11 +328,11 @@
         <img src="logo.png" alt="Poonam Shopping" class="header-app-logo" onerror="this.src='https://via.placeholder.com/34/e91e63/ffffff?text=PS'">
         <h1>Poonam Shopping</h1>
       </div>
-      <p style="font-size: 0.74rem; opacity: 0.95; font-weight: 700;">ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग — ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್</p>
+      <p style="font-size: 0.74rem; opacity: 0.95; font-weight: 700;" id="headerSubText">ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग — ಅಂಗಡಿ ಮಾಲೀಕರ ಆಪ್</p>
     </header>
 
     <div class="install-app-banner" id="installBanner">
-      <span>📱 "Poonam Shopping / ಪೂನಂ ಶಾಪಿಂಗ್" ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!</span>
+      <span id="installBannerText">📱 "Poonam Shopping / ಪೂನಂ ಶಾಪಿಂಗ್" ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ!</span>
       <button class="install-action-btn" onclick="triggerAppInstall()">📲 ಇನ್‌ಸ್ಟಾಲ್</button>
     </div>
 
@@ -342,18 +352,16 @@
         <h3 style="color: var(--primary); margin-bottom: 6px; font-size:0.92rem;">📷 ಯುಪಿಐ ಕ್ಯೂಆರ್ ಕೋಡ್ (Scanner)</h3>
         <img id="modalQrImage" src="" style="width: 150px; height: 150px; object-fit: contain; border: 1.5px solid #ddd; border-radius: 7px; margin: 6px auto; display:block;">
         <div style="background:#e3f2fd; color:#0d47a1; font-size:0.75rem; font-weight:800; padding:4px 8px; border-radius:5px; margin-bottom:8px;">UPI ID: <span id="modalUpiIdText"></span></div>
-
         <div style="background:#f1f8e9; padding:8px; border-radius:7px; border:1px solid #c8e6c9; margin-bottom:8px; text-align:left;">
           <label style="font-size:0.7rem; color:#2e7d32; font-weight:bold;"><span class="opt-logo-badge green">QR</span> ಕ್ಯೂಆರ್ ಕೋಡ್ ಬದಲಾಯಿಸಿ:</label>
           <input type="file" id="changeQrFileInput" accept="image/*" style="font-size:0.75rem; margin-top:3px; width:100%;">
           <button class="btn btn-success" style="padding:5px; font-size:0.75rem; margin-top:5px;" onclick="updateShopQrCode()">🔄 ಕ್ಯೂಆರ್ ಕೋಡ್ ಬದಲಾಯಿಸಿ</button>
         </div>
-
         <button class="btn btn-danger" onclick="closeQrModal()" style="padding:6px; font-size:0.8rem;">ಮುಚ್ಚಿ</button>
       </div>
     </div>
 
-    <!-- ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal (Flipkart Style) -->
+    <!-- ಪ್ರಿಂಟ್ ಲೇಬಲ್ Modal -->
     <div id="printModal" class="modal">
       <div class="modal-content-box" style="text-align: left; max-width: 360px; padding: 10px;">
         <div id="printModalBody" style="font-size: 0.76rem; line-height: 1.32; background: #fff; padding: 6px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 8px;"></div>
@@ -369,7 +377,7 @@
         <h3 style="color:#0d47a1; font-size:0.95rem; margin-bottom:6px;">📜 Play Store ನಿಯಮಗಳು, ಪಾವತಿ & ಗೌಪ್ಯತಾ ನೀತಿ</h3>
         <div style="font-size:0.74rem; line-height:1.45; color:#333; max-height:60vh; overflow-y:auto;">
           <p><b>1. ಪಾವತಿ ನಿಯಮ:</b> ಗ್ರಾಹಕರಿಗೆ <b>ಡೆಲಿವರಿ ಆಗಿ 24 ಗಂಟೆಗಳಲ್ಲಿ</b> ನಿಮ್ಮ ಅಂಗಡಿ ಖಾತೆಗೆ/UPI ಗೆ ಶುದ್ಧ ಪೇಮೆಂಟ್ ಜಮೆ ಮಾಡಲಾಗುತ್ತದೆ.</p>
-          <p><b>2. ಡೆಲಿವರಿ ಚಾರ್ಜ್ & ಕಮಿಷನ್:</b> ಪ್ರತಿ ಆರ್ಡರ್‌ನಿಂದ <b>₹100 ಡೆಲಿವರಿ ಚಾರ್ಜಸ್</b> ಗ್ರಾಹಕರಿಂದ ಪಡೆದಿದೆ. ಉಳಿದ ವಸ್ತುವಿನ ಮೊತ್ತಕ್ಕೆ ಮಾತ್ರ ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಕಮಿಷನ್ ಕಡಿತವಾಗುತ್ತದೆ. ರಿಟರ್ನ್/ಕ್ಯಾನ್ಸಲ್ ಆರ್ಡರ್‌ಗಳು ಆಟೋಮ್ಯಾಟಿಕ್ ಮೈನಸ್ ಆಗುತ್ತವೆ.</p>
+          <p><b>2. ಡೆಲಿವರಿ ಚಾರ್ಜ್ & ಕಮಿಷನ್:</b> ಪ್ರತಿ ಆರ್ಡರ್‌ನಿಂದ <b>₹100 ಡೆಲಿವರಿ ಚಾರ್ಜಸ್</b> ಗ್ರಾಹಕರಿಂದ ಪಡೆದಿದೆ. ಉಳಿದ ವಸ್ತುವಿನ ಮೊತ್ತಕ್ಕೆ ಮಾತ್ರ ಮಾಸ್ಟರ್ ನಿಗದಿಪಡಿಸಿದ ಕಮಿಷನ್ ಕಡಿತವಾಗುತ್ತದೆ.</p>
           <p><b>3. ಡೇಟಾ ಗೌಪ್ಯತೆ (Privacy):</b> ನಿಮ್ಮ ಅಂಗಡಿ ವಿಳಾಸ, ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು GPS ಲೊಕೇಶನ್ ಅನ್ನು ಕೇವಲ ಆರ್ಡರ್ ಪಿಕಪ್ ಮತ್ತು ಡೆಲಿವರಿ ಸೇವೆಗಾಗಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.</p>
           <p><b>4. ಖಾತೆ ಅಳಿಸುವಿಕೆ (Delete Account):</b> ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಅಂಗಡಿ ಖಾತೆ ಮತ್ತು ಡೇಟಾವನ್ನು ಅಳಿಸಲು ನೀವು ಕೆಳಗಿನ "ಖಾತೆ ಅಳಿಸಿ" ಬಟನ್ ಬಳಸಬಹುದು.</p>
         </div>
@@ -379,10 +387,10 @@
 
     <!-- 1. ಲಾಗಿನ್ / ನೋಂದಣಿ ಫಾರ್ಮ್ -->
     <div id="loginSection" style="background:#f1f8e9; padding:11px; border-radius:8px; border:1px solid #c8e6c9;">
-      <h2>🔑 ಹಳೆಯ ಐಡಿ ಪಡೆಯಿರಿ / ಲಾಗಿನ್ ಮಾಡಿ</h2>
+      <h2 id="lblLoginHeading">🔑 ಹಳೆಯ ಐಡಿ ಪಡೆಯಿರಿ / ಲಾಗಿನ್ ಮಾಡಿ</h2>
 
       <div style="margin-bottom: 10px; background: #e3f2fd; padding: 9px; border-radius: 7px; border: 1px solid #90caf9;">
-        <label style="font-size:0.8rem; color:#1565c0; font-weight:bold; margin-bottom:4px;"><span class="opt-logo-badge">ID</span> ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ನಂಬರ್ ಐಡಿ ಹಾಕಿ:</label>
+        <label id="lblOldIdInput"><span class="opt-logo-badge">ID</span> ನಿಮ್ಮ 4-ಡಿಜಿಟ್ ನಂಬರ್ ಐಡಿ ಹಾಕಿ:</label>
         <div style="display:flex; gap:7px; align-items:center;">
           <input type="number" id="existingIdInput" placeholder="ಉದಾ: 4134" style="flex:1; padding:8px; font-size:1.1rem; font-weight:bold; text-align:center; border:1.5px solid #1e88e5; border-radius:7px; letter-spacing:2px; background:#fff;" maxlength="4">
           <button type="button" class="btn btn-warning" style="padding:9px 14px; font-size:0.85rem; font-weight:bold; width:auto;" onclick="loginWithExistingId()">ಲಾಗಿನ್</button>
@@ -391,22 +399,22 @@
 
       <hr style="margin: 9px 0; border:0; border-top:1px solid #c8e6c9;">
 
-      <h2 style="font-size:0.88rem;">📝 ಹೊಸ ಅಂಗಡಿ ನೋಂದಣಿ</h2>
-      <div class="policy-note-strip">💰 ಡೆಲಿವರಿ ಆಗಿ 24 ಗಂಟೆಗಳಲ್ಲಿ ನಿಮಗೆ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ</div>
+      <h2 id="lblRegisterHeading" style="font-size:0.88rem;">📝 ಹೊಸ ಅಂಗಡಿ ನೋಂದಣಿ</h2>
+      <div class="policy-note-strip" id="lbl24HrBanner">💰 ಡೆಲಿವರಿ ಆಗಿ 24 ಗಂಟೆಗಳಲ್ಲಿ ನಿಮಗೆ ಪೇಮೆಂಟ್ ಆಗುತ್ತದೆ</div>
 
       <form onsubmit="registerShopOwner(event)">
         <div style="display:flex; gap:7px;">
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge">👤</span> ಮಾಲೀಕರ ಹೆಸರು:</label><input type="text" id="ownerName" required placeholder="ನಿಮ್ಮ ಹೆಸರು"></div>
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge green">📞</span> ಮೊಬೈಲ್ ನಂಬರ್:</label><input type="tel" id="ownerPhone" required placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"></div>
+          <div class="form-group" style="flex:1;"><label id="lblOwnerName"><span class="opt-logo-badge">👤</span> ಮಾಲೀಕರ ಹೆಸರು:</label><input type="text" id="ownerName" required placeholder="ನಿಮ್ಮ ಹೆಸರು"></div>
+          <div class="form-group" style="flex:1;"><label id="lblOwnerPhone"><span class="opt-logo-badge green">📞</span> ಮೊಬೈಲ್ ನಂಬರ್:</label><input type="tel" id="ownerPhone" required placeholder="ಮೊಬೈಲ್ ಸಂಖ್ಯೆ"></div>
         </div>
         <div class="form-group">
-          <label><span class="opt-logo-badge green">💬</span> ವಾಟ್ಸಾಪ್ ನಂಬರ್ (WhatsApp Number):</label>
+          <label id="lblOwnerWhatsapp"><span class="opt-logo-badge green">💬</span> ವಾಟ್ಸಾಪ್ ನಂಬರ್ (WhatsApp Number):</label>
           <input type="tel" id="ownerWhatsapp" placeholder="ವಾಟ್ಸಾಪ್ ನಂಬರ್ (10 ಅಂಕಿ)">
         </div>
-        <div class="form-group"><label><span class="opt-logo-badge orange">🏪</span> ಅಂಗಡಿಯ ಹೆಸರು:</label><input type="text" id="shopName" required placeholder="ಉದಾ: ಶ್ರೀ ಸೇವಾಲಾಲ್ ಸ್ಟೋರ್ಸ್"></div>
+        <div class="form-group"><label id="lblShopName"><span class="opt-logo-badge orange">🏪</span> ಅಂಗಡಿಯ ಹೆಸರು:</label><input type="text" id="shopName" required placeholder="ಉದಾ: ಶ್ರೀ ಸೇವಾಲಾಲ್ ಸ್ಟೋರ್ಸ್"></div>
 
         <div class="form-group">
-          <label><span class="opt-logo-badge purple">🏷️</span> ಅಂಗಡಿಯ ಪ್ರಕಾರ (ವಿಭಾಗ):</label>
+          <label id="lblShopType"><span class="opt-logo-badge purple">🏷️</span> ಅಂಗಡಿಯ ಪ್ರಕಾರ (ವಿಭಾಗ):</label>
           <select id="shopType" required onchange="renderDynamicUploadForm(); syncShopTypeChips();">
             <option value="">-- ಆಯ್ಕೆಮಾಡಿ --</option>
             <option value="ಮೊಬೈಲ್ ಶಾಪ್">📱 ಮೊಬೈಲ್ ಶಾಪ್ (Mobile Shop)</option>
@@ -421,28 +429,36 @@
         </div>
 
         <div style="display:flex; gap:7px;">
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge">📮</span> ಪಿನ್ ಕೋಡ್:</label><input type="number" id="pincode" required placeholder="585287" maxlength="6" oninput="autoFillByPincode(this.value)"></div>
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge purple">🏛️</span> ರಾಜ್ಯ (State):</label><input type="text" id="stateName" placeholder="Karnataka / ಕರ್ನಾಟಕ" value="Karnataka / ಕರ್ನಾಟಕ" style="background:#fff; font-weight:bold;"></div>
+          <div class="form-group" style="flex:1;"><label id="lblPincode"><span class="opt-logo-badge">📮</span> ಪಿನ್ ಕೋಡ್:</label><input type="number" id="pincode" required placeholder="585287" maxlength="6" oninput="autoFillByPincode(this.value)"></div>
+          <div class="form-group" style="flex:1;"><label id="lblState"><span class="opt-logo-badge purple">🏛️</span> ರಾಜ್ಯ (State):</label><input type="text" id="stateName" placeholder="Karnataka / ಕರ್ನಾಟಕ" value="Karnataka / ಕರ್ನಾಟಕ" style="background:#fff; font-weight:bold;"></div>
         </div>
         <div style="display:flex; gap:7px;">
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge green">🏛️</span> ಜಿಲ್ಲೆ:</label><input type="text" id="district" placeholder="ಜಿಲ್ಲೆ" required style="background:#fff; font-weight:bold;"></div>
-          <div class="form-group" style="flex:1;"><label><span class="opt-logo-badge orange">🗺️</span> ತಾಲೂಕು:</label><input type="text" id="taluk" placeholder="ತಾಲೂಕು" required style="background:#fff; font-weight:bold;"></div>
+          <div class="form-group" style="flex:1;"><label id="lblDistrict"><span class="opt-logo-badge green">🏛️</span> ಜಿಲ್ಲೆ:</label><input type="text" id="district" placeholder="ಜಿಲ್ಲೆ / District" required style="background:#fff; font-weight:bold;"></div>
+          <div class="form-group" style="flex:1;"><label id="lblTaluk"><span class="opt-logo-badge orange">🗺️</span> ತಾಲೂಕು:</label><input type="text" id="taluk" placeholder="ತಾಲೂಕು / Taluk" required style="background:#fff; font-weight:bold;"></div>
         </div>
         <p id="pincodeLookupStatus" style="font-size:0.68rem; color:#0288d1; margin-top:-4px; margin-bottom:6px; font-weight:bold;"></p>
 
+        <!-- ಸಮೀಪದ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್‌ಕೋಡ್ & ಆಪ್ಷನ್ ಚಿಪ್ಸ್ -->
+        <div class="nearby-po-box">
+          <label id="lblNearbyPoPin" style="color:#1b5e20;"><span class="opt-logo-badge green">🏤</span> ನಿಮ್ಮ ಸಮೀಪ ಇರುವ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್ ಕೋಡ್ (Nearby Post Office Pincode):</label>
+          <input type="number" id="nearbyPoPincode" maxlength="6" placeholder="ಸಮೀಪದ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್‌ಕೋಡ್ ಹಾಕಿ (ಉದಾ: 585287)" oninput="lookupNearbyPostOffices(this.value)" style="background:#fff; font-weight:bold;">
+          <p id="nearbyPoStatus" style="font-size:0.68rem; color:#1b5e20; margin-top:4px; font-weight:700;"></p>
+          <div id="nearbyPoChips" class="po-chips-wrap"></div>
+        </div>
+
         <div class="form-group">
-          <label><span class="opt-logo-badge purple">🏡</span> ಊರು / ಪೋಸ್ಟ್ ಆಫೀಸ್ (Village/Area):</label>
-          <input type="text" id="villageArea" placeholder="ಊರು ಅಥವಾ ಪ್ರದೇಶದ ಹೆಸರು ಬರೆಯಿರಿ" required style="background:#fff; font-weight:bold;">
+          <label id="lblVillageArea"><span class="opt-logo-badge purple">🏡</span> ಊರು / ಪೋಸ್ಟ್ ಆಫೀಸ್ (Village/Area):</label>
+          <input type="text" id="villageArea" placeholder="ಮೇಲಿನ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಊರು ಬರೆಯಿರಿ" required style="background:#fff; font-weight:bold;">
         </div>
 
         <div class="form-group" style="background:#fff8e1; padding:7px; border-radius:7px; border:1px solid #ffe0b2;">
-          <label><span class="opt-logo-badge orange">📍</span> ಹತ್ತಿರದ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ (Landmark) & ಸರ್ಕಲ್:</label>
+          <label id="lblLandmark"><span class="opt-logo-badge orange">📍</span> ಹತ್ತಿರದ ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ (Landmark) & ಸರ್ಕಲ್:</label>
           <div id="landmarkChipsStrip" class="logo-chips-strip" style="margin-bottom:5px;">
-            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('ಬಸ್ ಸ್ಟ್ಯಾಂಡ್ (Bus Stand)', this)"><span class="chip-mini-logo">🚌</span><span>ಬಸ್ ಸ್ಟ್ಯಾಂಡ್</span></button>
-            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('ಆಸ್ಪತ್ರೆ (Hospital)', this)"><span class="chip-mini-logo">🏥</span><span>ಆಸ್ಪತ್ರೆ</span></button>
-            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('ದೇವಸ್ಥಾನ (Temple)', this)"><span class="chip-mini-logo">🛕</span><span>ದೇವಸ್ಥಾನ</span></button>
-            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ (Govt Hospital)', this)"><span class="chip-mini-logo">⚕️</span><span>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ</span></button>
-            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('ಸರ್ಕಲ್ (Circle)', this)"><span class="chip-mini-logo">⭕</span><span>ಸರ್ಕಲ್</span></button>
+            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('BUS_STAND', this)"><span class="chip-mini-logo">🚌</span><span class="lm-txt" data-kn="ಬಸ್ ಸ್ಟ್ಯಾಂಡ್" data-hi="बस स्टैंड" data-en="Bus Stand">ಬಸ್ ಸ್ಟ್ಯಾಂಡ್</span></button>
+            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('HOSPITAL', this)"><span class="chip-mini-logo">🏥</span><span class="lm-txt" data-kn="ಆಸ್ಪತ್ರೆ" data-hi="अस्पताल" data-en="Hospital">ಆಸ್ಪತ್ರೆ</span></button>
+            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('TEMPLE', this)"><span class="chip-mini-logo">🛕</span><span class="lm-txt" data-kn="ದೇವಸ್ಥಾನ" data-hi="मंदिर" data-en="Temple">ದೇವಸ್ಥಾನ</span></button>
+            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('GOVT_HOSPITAL', this)"><span class="chip-mini-logo">⚕️</span><span class="lm-txt" data-kn="ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ" data-hi="सरकारी अस्पताल" data-en="Govt Hospital">ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ</span></button>
+            <button type="button" class="option-logo-chip" onclick="selectLandmarkChip('CIRCLE', this)"><span class="chip-mini-logo">⭕</span><span class="lm-txt" data-kn="ಸರ್ಕಲ್" data-hi="सर्कल" data-en="Circle">ಸರ್ಕಲ್</span></button>
           </div>
           <input type="text" id="shopLandmark" placeholder="ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್ / ಸರ್ಕಲ್ ಹೆಸರು ಬರೆಯಿರಿ (ಎಡಿಟ್ ಮಾಡಬಹುದು)">
         </div>
@@ -548,7 +564,7 @@
         <div id="shopOrdersList" style="margin-top:8px;"></div>
       </div>
 
-      <!-- 🚚 ಡೆಲಿವರಿ ಟ್ರ್ಯಾಕಿಂಗ್ / ನನ್ನ ಆರ್ಡರ್ (Live Roadmap) -->
+      <!-- 🚚 ಡೆಲಿವರಿ ಟ್ರ್ಯಾಕಿಂಗ್ / ನನ್ನ ಆರ್ಡರ್ -->
       <div id="tabTrack" style="display:none; background:#fff; padding:10px; border-radius:8px; border:1px solid #cbd5e0;">
         <h2>🚚 ಡೆಲಿವರಿ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ (ನನ್ನ ಆರ್ಡರ್‌ಗಳು)</h2>
         <p style="font-size:0.74rem; color:#555; margin-bottom:6px;">ಪಿಕಪ್ ಆದ ವಸ್ತು ಯಾವ ಹಂತದಲ್ಲಿದೆ, ಯಾವ ತಾಲೂಕು ಹಬ್‌ಗೆ ತಲುಪಿದೆ ಮತ್ತು ಡೆಲಿವರಿ ಸ್ಟೇಟಸ್ ಇಲ್ಲಿ ಲೈವ್ ಆಗಿ ಕಾಣಿಸುತ್ತದೆ.</p>
@@ -594,45 +610,129 @@
     let isUserPaidMembership = false;
     let tempGpsCoordinates = "";
     let masterCommissionConfig = { globalRate: 0, byShopType: {}, byShopId: {}, companyQrPhoto: '', companyUpiId: '', razorpayKey: '', razorpayMode: 'test' };
+    let lastFetchedPinData = null;
     const DEFAULT_UPI_ID = "8105010768anil@slc";
     const COMPANY_QR_SRC = "qr-payment.png";
     const DELIVERY_CHARGE_FIXED = 100;
     const autoDeletedReturnIds = new Set();
 
-    // ಕನ್ನಡ ➔ ಇಂಗ್ಲಿಷ್ ಆಟೋ ವಸ್ತು ಹೆಸರು ಅನುವಾದಕ (Bilingual Product Name Helper)
-    const KN_TO_EN_PRODUCT_MAP = {
-      'ಪ್ಯಾಂಟ್': 'Pant', 'ಶರ್ಟ್': 'Shirt', 'ಟೀ ಶರ್ಟ್': 'T-Shirt', 'ಸೀರೆ': 'Saree', 'ಚೂಡಿದಾರ್': 'Chudidar',
-      'ಕುರ್ತಾ': 'Kurta', 'ಫ್ರಾಕ್': 'Frock', 'ಜೀನ್ಸ್': 'Jeans', 'ಶೂಸ್': 'Shoes', 'ಬೂಟ್': 'Boot',
-      'ಚಪ್ಪಲಿ': 'Slipper', 'ಸ್ಯಾಂಡಲ್': 'Sandal', 'ಮೊಬೈಲ್': 'Mobile', 'ಫೋನ್': 'Phone', 'ಚಾರ್ಜರ್': 'Charger',
-      'ಹೆಡ್‌ಫೋನ್': 'Headphone', 'ಇಯರ್‌ಬಡ್ಸ್': 'Earbuds', 'ವಾಚ್': 'Watch', 'ಟಿವಿ': 'TV', 'ಫ್ರಿಡ್ಜ್': 'Fridge',
-      'ಅಕ್ಕಿ': 'Rice', 'ಬೇಳೆ': 'Dal', 'ಎಣ್ಣೆ': 'Oil', 'ಸಕ್ಕರೆ': 'Sugar', 'ಚಹಾ': 'Tea', 'ಸಾಬೂನು': 'Soap',
-      'ಬ್ಯಾಗ್': 'Bag', 'ಪರ್ಸ್': 'Purse', 'ಟಾಯ್ಸ್': 'Toys', 'ಗಿಫ್ಟ್': 'Gift'
+    // ರಾಜ್ಯ / ಜಿಲ್ಲೆ / ತಾಲೂಕು ಭಾಷಾ ಮ್ಯಾಪಿಂಗ್ (ಕನ್ನಡ, ಹಿಂದಿ, ಇಂಗ್ಲಿಷ್)
+    const STATE_TRANSLATIONS = {
+      'karnataka': { kn: 'ಕರ್ನಾಟಕ', hi: 'कर्नाटक', en: 'Karnataka' }
+    };
+    const DISTRICT_TRANSLATIONS = {
+      'gulbarga': { kn: 'ಕಲಬುರ್ಗಿ', hi: 'कलबुर्गी', en: 'Kalaburagi' },
+      'kalaburagi': { kn: 'ಕಲಬುರ್ಗಿ', hi: 'कलबुर्गी', en: 'Kalaburagi' },
+      'yadgir': { kn: 'ಯಾದಗಿರಿ', hi: 'यादगीर', en: 'Yadgir' },
+      'raichur': { kn: 'ರಾಯಚೂರು', hi: 'रायचूर', en: 'Raichur' },
+      'bijapur': { kn: 'ವಿಜಯಪುರ', hi: 'विजयपुर', en: 'Vijayapura' },
+      'vijayapura': { kn: 'ವಿಜಯಪುರ', hi: 'विजयपुर', en: 'Vijayapura' },
+      'belgaum': { kn: 'ಬೆಳಗಾವಿ', hi: 'बेलगावी', en: 'Belagavi' },
+      'belagavi': { kn: 'ಬೆಳಗಾವಿ', hi: 'बेलगावी', en: 'Belagavi' },
+      'bidar': { kn: 'ಬೀದರ್', hi: 'बीदर', en: 'Bidar' },
+      'ballari': { kn: 'ಬಳ್ಳಾರಿ', hi: 'बल्लारी', en: 'Ballari' },
+      'bengaluru': { kn: 'ಬೆಂಗಳೂರು', hi: 'बेंगलुरु', en: 'Bengaluru' }
+    };
+    const TALUK_TRANSLATIONS = {
+      'jewargi': { kn: 'ಜೇವರ್ಗಿ', hi: 'जेवर्गी', en: 'Jewargi' },
+      'shahapur': { kn: 'ಶಹಾಪುರ', hi: 'शाहपुर', en: 'Shahapur' },
+      'surpur': { kn: 'ಸುರಪುರ', hi: 'सुरपुर', en: 'Surpur' },
+      'yadgir': { kn: 'ಯಾದಗಿರಿ', hi: 'यादगीर', en: 'Yadgir' },
+      'afzalpur': { kn: 'ಅಫ್ಜಲ್ಪುರ', hi: 'अफजलपुर', en: 'Afzalpur' },
+      'sedam': { kn: 'ಸೇಡಂ', hi: 'सेडम', en: 'Sedam' },
+      'chincholi': { kn: 'ಚಿಂಚೋಳಿ', hi: 'चिंचोली', en: 'Chincholi' },
+      'chitapur': { kn: 'ಚಿತ್ತಾಪುರ', hi: 'चित्तापुर', en: 'Chitapur' }
+    };
+    const LANDMARK_TRANSLATIONS = {
+      'BUS_STAND': { kn: 'ಬಸ್ ಸ್ಟ್ಯಾಂಡ್', hi: 'बस स्टैंड', en: 'Bus Stand' },
+      'HOSPITAL': { kn: 'ಆಸ್ಪತ್ರೆ', hi: 'अस्पताल', en: 'Hospital' },
+      'TEMPLE': { kn: 'ದೇವಸ್ಥಾನ', hi: 'मंदिर', en: 'Temple' },
+      'GOVT_HOSPITAL': { kn: 'ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ', hi: 'सरकारी अस्पताल', en: 'Govt Hospital' },
+      'CIRCLE': { kn: 'ಸರ್ಕಲ್', hi: 'सर्कल', en: 'Circle' }
     };
 
-    function formatBilingualProductName(rawName) {
+    const PRODUCT_BILINGUAL_DICT = [
+      { keys: ['ಪ್ಯಾಂಟ್', 'pant', 'पैंट'], kn: 'ಪ್ಯಾಂಟ್', hi: 'पैंट', en: 'Pant' },
+      { keys: ['ಶರ್ಟ್', 'shirt', 'शर्ट'], kn: 'ಶರ್ಟ್', hi: 'शर्ट', en: 'Shirt' },
+      { keys: ['ಟೀ ಶರ್ಟ್', 't-shirt', 'tshirt', 'टी शर्ट'], kn: 'ಟೀ ಶರ್ಟ್', hi: 'टी-शर्ट', en: 'T-Shirt' },
+      { keys: ['ಸೀರೆ', 'saree', 'साड़ी'], kn: 'ಸೀರೆ', hi: 'साड़ी', en: 'Saree' },
+      { keys: ['ಚೂಡಿದಾರ್', 'chudidar'], kn: 'ಚೂಡಿದಾರ್', hi: 'चूड़ीदार', en: 'Chudidar' },
+      { keys: ['ಕುರ್ತಾ', 'kurta', 'कुर्ता'], kn: 'ಕುರ್ತಾ', hi: 'कुर्ता', en: 'Kurta' },
+      { keys: ['ಫ್ರಾಕ್', 'frock'], kn: 'ಫ್ರಾಕ್', hi: 'फ्रॉक', en: 'Frock' },
+      { keys: ['ಜೀನ್ಸ್', 'jeans', 'जींस'], kn: 'ಜೀನ್ಸ್', hi: 'जींस', en: 'Jeans' },
+      { keys: ['ಶೂಸ್', 'shoes', 'जूते'], kn: 'ಶೂಸ್', hi: 'जूते', en: 'Shoes' },
+      { keys: ['ಚಪ್ಪಲಿ', 'slipper', 'चप्पल'], kn: 'ಚಪ್ಪಲಿ', hi: 'चप्पल', en: 'Slipper' },
+      { keys: ['ಸ್ಯಾಂಡಲ್', 'sandal'], kn: 'ಸ್ಯಾಂಡಲ್', hi: 'सैंडल', en: 'Sandal' },
+      { keys: ['ಮೊಬೈಲ್', 'mobile', 'मोबाइल'], kn: 'ಮೊಬೈಲ್', hi: 'मोबाइल', en: 'Mobile' },
+      { keys: ['ವಾಚ್', 'watch', 'घड़ी'], kn: 'ವಾಚ್', hi: 'घड़ी', en: 'Watch' },
+      { keys: ['ಟಿವಿ', 'tv'], kn: 'ಟಿವಿ', hi: 'टीवी', en: 'TV' },
+      { keys: ['ಫ್ರಿಡ್ಜ್', 'fridge'], kn: 'ಫ್ರಿಡ್ಜ್', hi: 'फ्रिज', en: 'Fridge' }
+    ];
+
+    function formatBilingualByLang(rawEnglishName, mapObj) {
+      const clean = String(rawEnglishName || '').trim();
+      if (!clean) return '';
+      const lower = clean.toLowerCase();
+      const entry = mapObj[lower] || Object.entries(mapObj).find(([k]) => lower.includes(k))?.[1];
+      if (!entry) return clean;
+      if (currentLang === 'en') return entry.en;
+      if (currentLang === 'hi') return `${entry.hi} / ${entry.en}`;
+      return `${entry.kn} / ${entry.en}`;
+    }
+
+    function formatProductNameByLang(rawName) {
       const name = String(rawName || '').trim();
       if (!name) return name;
-      const hasEnglish = /[a-zA-Z]/.test(name);
-      if (hasEnglish) return name;
-      const matched = [];
-      for (const [kn, en] of Object.entries(KN_TO_EN_PRODUCT_MAP)) {
-        if (name.includes(kn) && !matched.includes(en)) matched.push(en);
+      const lower = name.toLowerCase();
+      for (const item of PRODUCT_BILINGUAL_DICT) {
+        if (item.keys.some(k => lower.includes(k.toLowerCase()))) {
+          const base = name.replace(/\s*\([^)]*\)\s*/g, '').replace(/\s*\/[^/]*$/g, '').trim();
+          if (currentLang === 'en') return item.en;
+          if (currentLang === 'hi') return `${base} (${item.hi} / ${item.en})`;
+          return `${base} (${item.kn} / ${item.en})`;
+        }
       }
-      return matched.length > 0 ? `${name} (${matched.join(' ')})` : name;
+      return name;
     }
 
-    function toggleAppLanguage() {
-      currentLang = currentLang === 'kn' ? 'en' : (currentLang === 'en' ? 'hi' : 'kn');
+    function setAppLanguage(lang) {
+      currentLang = (lang === 'hi' || lang === 'en') ? lang : 'kn';
       localStorage.setItem('shop_app_lang', currentLang);
-      const btn = document.getElementById('langToggleBtn');
-      if (btn) btn.innerText = currentLang === 'kn' ? '🌐 ಕನ್ನಡ' : (currentLang === 'en' ? '🌐 English' : '🌐 हिन्दी');
+      document.getElementById('langBtnKn')?.classList.toggle('active', currentLang === 'kn');
+      document.getElementById('langBtnHi')?.classList.toggle('active', currentLang === 'hi');
+      document.getElementById('langBtnEn')?.classList.toggle('active', currentLang === 'en');
+
+      document.querySelectorAll('.lm-txt').forEach(el => {
+        el.innerText = el.getAttribute('data-' + currentLang) || el.getAttribute('data-en');
+      });
+
+      if (lastFetchedPinData) applyPinDataToInputs(lastFetchedPinData, false);
+      const poPin = document.getElementById('nearbyPoPincode')?.value;
+      if (poPin && poPin.length === 6) lookupNearbyPostOffices(poPin);
+      if (typeof window.rerenderCurrentOrders === 'function' && shopOwner) window.rerenderCurrentOrders();
     }
 
-    function selectLandmarkChip(text, btnEl) {
+    function selectLandmarkChip(code, btnEl) {
+      const entry = LANDMARK_TRANSLATIONS[code];
       const inp = document.getElementById('shopLandmark');
-      if (inp) inp.value = text;
+      if (inp && entry) {
+        inp.value = currentLang === 'en' ? entry.en : (currentLang === 'hi' ? `${entry.hi} / ${entry.en}` : `${entry.kn} / ${entry.en}`);
+      }
       document.querySelectorAll('#landmarkChipsStrip .option-logo-chip').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+    }
+
+    function applyPinDataToInputs(po, overwriteVillage) {
+      const stateVal = formatBilingualByLang(po.State || 'Karnataka', STATE_TRANSLATIONS);
+      const distVal = formatBilingualByLang(po.District || '', DISTRICT_TRANSLATIONS);
+      const talukVal = formatBilingualByLang(po.Block || po.Taluk || po.District || '', TALUK_TRANSLATIONS);
+      if (document.getElementById('stateName')) document.getElementById('stateName').value = stateVal;
+      if (document.getElementById('district')) document.getElementById('district').value = distVal;
+      if (document.getElementById('taluk')) document.getElementById('taluk').value = talukVal;
+      if (overwriteVillage && document.getElementById('villageArea')) {
+        const poName = po.Name || '';
+        document.getElementById('villageArea').value = currentLang === 'en' ? poName : `${poName}`;
+      }
     }
 
     async function autoFillByPincode(pinVal) {
@@ -645,19 +745,53 @@
         const data = await res.json();
         if (data && data[0] && data[0].Status === 'Success' && data[0].PostOffice && data[0].PostOffice.length > 0) {
           const po = data[0].PostOffice[0];
-          const stateStr = currentLang === 'hi' ? `${po.State} / ${po.State}` : `${po.State} / ಕರ್ನಾಟಕ`;
-          if (document.getElementById('stateName')) document.getElementById('stateName').value = po.State === 'Karnataka' ? stateStr : po.State;
-          if (document.getElementById('district')) document.getElementById('district').value = po.District || '';
-          if (document.getElementById('taluk')) document.getElementById('taluk').value = po.Block || po.Taluk || po.District || '';
-          if (document.getElementById('villageArea') && !document.getElementById('villageArea').value) document.getElementById('villageArea').value = po.Name || '';
-          if (statusEl) statusEl.innerText = `✅ ಸಿಕ್ಕಿದೆ: ${po.District}, ${po.Block || po.Name} (${po.State})`;
+          lastFetchedPinData = po;
+          applyPinDataToInputs(po, false);
+          if (statusEl) statusEl.innerText = `✅ ಸಿಕ್ಕಿದೆ: ${document.getElementById('district').value}, ${document.getElementById('taluk').value}`;
+        } else if (statusEl) statusEl.innerText = '⚠️ ಪಿನ್‌ಕೋಡ್ ವಿವರ ಸಿಗಲಿಲ್ಲ.';
+      } catch (e) { if (statusEl) statusEl.innerText = ''; }
+    }
+
+    // ಸಮೀಪದ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಪಿನ್‌ಕೋಡ್ ಹಾಕಿದಾಗ ಎಲ್ಲಾ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಹೆಸರುಗಳು ಆಪ್ಷನ್‌ನಲ್ಲಿ ಕಾಣುತ್ತವೆ
+    async function lookupNearbyPostOffices(pinVal) {
+      const pin = String(pinVal || '').trim();
+      const statusEl = document.getElementById('nearbyPoStatus');
+      const chipsWrap = document.getElementById('nearbyPoChips');
+      if (pin.length !== 6) {
+        if (statusEl) statusEl.innerText = '';
+        if (chipsWrap) chipsWrap.innerHTML = '';
+        return;
+      }
+      if (statusEl) statusEl.innerText = '⏳ ಸಮೀಪದ ಪೋಸ್ಟ್ ಆಫೀಸ್‌ಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ...';
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pin}`);
+        const data = await res.json();
+        if (data && data[0] && data[0].Status === 'Success' && Array.isArray(data[0].PostOffice) && data[0].PostOffice.length > 0) {
+          const list = data[0].PostOffice;
+          lastFetchedPinData = list[0];
+          applyPinDataToInputs(list[0], false);
+          if (statusEl) statusEl.innerText = `✅ ${list.length} ಪೋಸ್ಟ್ ಆಫೀಸ್ ಸಿಕ್ಕಿವೆ — ನಿಮ್ಮ ಊರಿನದನ್ನು ಆಯ್ಕೆಮಾಡಿ:`;
+          chipsWrap.innerHTML = list.map((po, idx) => {
+            const label = currentLang === 'en' ? `${po.Name} (${po.BranchType})` : `${po.Name} / ${po.BranchType}`;
+            return `<button type="button" class="po-option-chip" onclick="pickPostOfficeName('${escapeHtmlAttr(po.Name)}', '${escapeHtmlAttr(po.BranchType || '')}', this)">🏤 ${label}</button>`;
+          }).join('');
         } else {
-          if (statusEl) statusEl.innerText = '⚠️ ಪಿನ್‌ಕೋಡ್ ವಿವರ ಸಿಗಲಿಲ್ಲ, ಕೈಯಿಂದ ಬರೆಯಿರಿ.';
+          if (statusEl) statusEl.innerText = '⚠️ ಈ ಪಿನ್‌ಕೋಡ್‌ಗೆ ಪೋಸ್ಟ್ ಆಫೀಸ್ ಸಿಗಲಿಲ್ಲ.';
+          if (chipsWrap) chipsWrap.innerHTML = '';
         }
       } catch (e) {
-        if (statusEl) statusEl.innerText = '';
+        if (statusEl) statusEl.innerText = '⚠️ ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆ.';
       }
     }
+
+    window.pickPostOfficeName = function(poName, branchType, btnEl) {
+      const villageInp = document.getElementById('villageArea');
+      if (villageInp) {
+        villageInp.value = currentLang === 'en' ? poName : `${poName} Post Office`;
+      }
+      document.querySelectorAll('#nearbyPoChips .po-option-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    };
 
     function openPolicyModal() { document.getElementById('policyModal').style.display = 'flex'; }
     function closePolicyModal() { document.getElementById('policyModal').style.display = 'none'; }
@@ -675,23 +809,17 @@
     }
 
     function getActiveUpiId() { return masterCommissionConfig.companyUpiId || DEFAULT_UPI_ID; }
-    function getCompanyFixedQrPhoto() { return masterCommissionConfig.companyQrPhoto || COMPANY_QR_SRC; }
     function getUnifiedOrderOtp(o) { return String(o.orderOtp || o.deliveryOtp || o.pickupOtp || '').trim(); }
 
-    // ಫ್ಲಿಪ್‌ಕಾರ್ಟ್ ಮಾದರಿಯ ಪೂರ್ಣ ವಿಳಾಸ & ಆರ್ಡರ್ ಸ್ಕ್ಯಾನ್ QR Payload (UPI ಇಲ್ಲದೆ)
     function buildOrderScanQrPayload(data) {
       return `POONAM|ORD:${data.orderId}|PAY:${data.isOnlinePaid ? 'PAID' : 'COD'}|AMT:${data.totalCustomerPrice}|ITEM:${data.basePrice}|CUST:${data.custName}|PH:${data.custPhone}|ADDR:${data.custVillage}, ${data.custTaluk}, ${data.custDistrict} - ${data.custPincode}|SHOP:${data.shopNameVal}`;
     }
 
-    // Barcode (Code-128 Visual Style) ಡ್ರಾಯಿಂಗ್
     function drawBarcodeOnCanvas(canvas, text) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const w = canvas.width || 300;
-      const h = canvas.height || 52;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#000000';
+      const w = canvas.width || 300, h = canvas.height || 52;
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#000000';
       const str = String(text || 'OD000000');
       let x = 10;
       const barUnit = Math.max(1.5, (w - 20) / (str.length * 11 + 6));
@@ -705,58 +833,33 @@
           if (x > w - 10) break;
         }
       }
-      ctx.fillStyle = '#000000';
-      ctx.font = 'bold 11px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(str, w / 2, h - 3);
+      ctx.fillStyle = '#000000'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center'; ctx.fillText(str, w / 2, h - 3);
     }
 
     function drawQrMatrixOnCanvas(canvas, payloadText) {
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const size = canvas.width || 112;
-      const cells = 25;
-      const cellSize = Math.floor(size / cells);
-      const offset = Math.floor((size - cells * cellSize) / 2);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, size, size);
-
+      const size = canvas.width || 112, cells = 25, cellSize = Math.floor(size / cells), offset = Math.floor((size - cells * cellSize) / 2);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
       let hash = 2166136261;
-      for (let i = 0; i < payloadText.length; i++) {
-        hash ^= payloadText.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
+      for (let i = 0; i < payloadText.length; i++) { hash ^= payloadText.charCodeAt(i); hash = Math.imul(hash, 16777619); }
       const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
       const drawFinder = (r0, c0) => {
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 7; c++) {
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            ctx.fillStyle = (border || center) ? '#000000' : '#ffffff';
-            ctx.fillRect(offset + (c0 + c) * cellSize, offset + (r0 + r) * cellSize, cellSize, cellSize);
-          }
+        for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+          const border = r === 0 || r === 6 || c === 0 || c === 6;
+          const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          ctx.fillStyle = (border || center) ? '#000000' : '#ffffff';
+          ctx.fillRect(offset + (c0 + c) * cellSize, offset + (r0 + r) * cellSize, cellSize, cellSize);
         }
       };
-
-      drawFinder(0, 0);
-      drawFinder(0, cells - 7);
-      drawFinder(cells - 7, 0);
-
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          if (isFinder(r, c)) continue;
-          const seed = (hash ^ (r * 73856093) ^ (c * 19349663) ^ (payloadText.length * 83492791)) >>> 0;
-          if (seed % 3 !== 0) {
-            ctx.fillStyle = '#000000';
-            ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
-          }
-        }
+      drawFinder(0, 0); drawFinder(0, cells - 7); drawFinder(cells - 7, 0);
+      for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) {
+        if (isFinder(r, c)) continue;
+        const seed = (hash ^ (r * 73856093) ^ (c * 19349663) ^ (payloadText.length * 83492791)) >>> 0;
+        if (seed % 3 !== 0) { ctx.fillStyle = '#000000'; ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize); }
       }
     }
 
-    // ₹100 ಡೆಲಿವರಿ ಚಾರ್ಜ್ ಕಡ್ಡಾಯವಾಗಿ ಕಳೆದು ಉಳಿದ ಹಣ (Shop Item Base Price) ಲೆಕ್ಕಾಚಾರ
     function getShopItemBasePrice(o) {
       const total = Number(o.totalPrice || 0);
       const delCharge = (o.deliveryCharge !== undefined && o.deliveryCharge !== null) ? Number(o.deliveryCharge) : DELIVERY_CHARGE_FIXED;
@@ -768,11 +871,7 @@
     }
 
     function isTomorrowDelivery(o) {
-      return Boolean(
-        o.tomorrowDelivery === true || o.isTomorrowDelivery === true ||
-        o.status === 'TOMORROW_DELIVERY' || o.status === 'RESCHEDULED_TOMORROW' ||
-        String(o.deliverySchedule || '').toUpperCase().includes('TOMORROW')
-      );
+      return Boolean(o.tomorrowDelivery === true || o.isTomorrowDelivery === true || o.status === 'TOMORROW_DELIVERY' || o.status === 'RESCHEDULED_TOMORROW' || String(o.deliverySchedule || '').toUpperCase().includes('TOMORROW'));
     }
 
     function getDispatchInfo(o) {
@@ -780,25 +879,15 @@
       const trackingNo = o.courierTrackingNumber || o.trackingNumber || o.dtdcTrackingNumber || o.awbNumber || '';
       const courierName = o.courierPartner || o.courierName || (mode.includes('DTDC') ? 'DTDC' : 'ಕೊರಿಯರ್');
       const talukHubName = o.autoRoutedTaluk || o.custTaluk || o.shopTaluk || shopOwner?.taluk || '';
-
-      if (mode.includes('COURIER') || mode.includes('DTDC') || Boolean(trackingNo)) {
-        return { type: 'COURIER', label: `📦 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ${courierName} ಕಳಿಸಲಾಗಿದೆ`, trackingNo };
-      }
+      if (mode.includes('COURIER') || mode.includes('DTDC') || Boolean(trackingNo)) return { type: 'COURIER', label: `📦 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ${courierName} ಕಳಿಸಲಾಗಿದೆ`, trackingNo };
       if (isTomorrowDelivery(o)) return { type: 'TOMORROW', label: '🗓️ ನಾಳೆ ಡೆಲಿವರಿ (Tomorrow Delivery Scheduled)', trackingNo: '' };
-      if (mode.includes('LOCAL') || o.masterDispatchedToLocal === true || o.sentToLocalDeliveryBoy === true) {
-        return { type: 'LOCAL', label: '🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ', trackingNo: '' };
-      }
-      if (o.status === 'STEP_3' || o.routedTo === 'TALUK_HUB') {
-        return { type: 'HUB_AUTO', label: `🏢 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ${talukHubName} ತಾಲೂಕು ಹಬ್‌ಗೆ ಆಟೋ ಕಳುಹಿಸಲಾಗಿದೆ`, trackingNo: '' };
-      }
+      if (mode.includes('LOCAL') || o.masterDispatchedToLocal === true || o.sentToLocalDeliveryBoy === true) return { type: 'LOCAL', label: '🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ', trackingNo: '' };
+      if (o.status === 'STEP_3' || o.routedTo === 'TALUK_HUB') return { type: 'HUB_AUTO', label: `🏢 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ${talukHubName} ತಾಲೂಕು ಹಬ್‌ಗೆ ಆಟೋ ಕಳುಹಿಸಲಾಗಿದೆ`, trackingNo: '' };
       return { type: 'MASTER_PENDING', label: '⏳ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ — ಮಾಸ್ಟರ್ ಪ್ಯಾನೆಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ', trackingNo: '' };
     }
 
     function isOrderPaymentSettled(o) {
-      return Boolean(
-        o.paymentSettled === true || o.isPaymentSettled === true || o.paymentSuccess === true ||
-        o.settledInPayout === true || o.payoutStatus === 'SUCCESS' || o.payoutStatus === 'SETTLED'
-      );
+      return Boolean(o.paymentSettled === true || o.isPaymentSettled === true || o.paymentSuccess === true || o.settledInPayout === true || o.payoutStatus === 'SUCCESS' || o.payoutStatus === 'SETTLED');
     }
 
     function renderLogoChips(containerId, selectId, items, onAfterSelect) {
@@ -815,8 +904,7 @@
     window.pickLogoChip = function(selectId, val, containerId, callbackFn) {
       const sel = document.getElementById(selectId);
       if (!sel) return;
-      sel.value = val;
-      sel.dispatchEvent(new Event('change'));
+      sel.value = val; sel.dispatchEvent(new Event('change'));
       const box = document.getElementById(containerId);
       if (box) {
         box.querySelectorAll('.option-logo-chip').forEach(btn => btn.classList.remove('active'));
@@ -842,6 +930,7 @@
     }
 
     window.initFirebaseShopApp = function() {
+      setAppLanguage(currentLang);
       checkAppLiveStatus(); listenMasterCommissionRates(); syncShopTypeChips(); syncReturnPolicyChips(); syncQtyChips();
       setTimeout(() => {
         const splash = document.getElementById('splashScreen');
@@ -878,6 +967,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      setAppLanguage(currentLang);
       syncShopTypeChips(); syncReturnPolicyChips(); syncQtyChips();
       window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; const b = document.getElementById('installBanner'); if (b) b.style.display = 'flex'; });
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -906,7 +996,6 @@
       } else alert("ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಜಿಪಿಎಸ್ ಸೌಲಭ್ಯವಿಲ್ಲ.");
     }
 
-    // ಮಾಸ್ಟರ್ ಪ್ಯಾನಲ್‌ನಿಂದ Razorpay API Key & ಆ್ಯಪ್ ಆನ್/ಆಫ್ ಲೈವ್ ಸಿಂಕ್
     function checkAppLiveStatus() {
       window.onSnapshot(window.doc(window.db, "settings", "instapp_control"), (docSnap) => {
         if (docSnap.exists()) {
@@ -1071,8 +1160,7 @@
     }
 
     function updateFootwearSizeSelect() {
-      const grp = document.getElementById('footwearAgeGroup')?.value;
-      const sel = document.getElementById('footwearSize');
+      const grp = document.getElementById('footwearAgeGroup')?.value, sel = document.getElementById('footwearSize');
       if (!sel) return;
       let opts = '';
       if (grp === 'CHILD') for (let n = 2; n <= 8; n++) opts += `<option value="${n} No">${n} ನಂಬರ್</option>`;
@@ -1087,23 +1175,18 @@
     function syncFootwearNumChips() { const sel = document.getElementById('footwearSize'); if (sel) renderLogoChips('footwearNumChips', 'footwearSize', Array.from(sel.options).map(o => ({ logo: '#' + o.value.replace(' No', ''), label: o.value, value: o.value }))); }
     function syncClothStageChips() { renderLogoChips('clothStageChips', 'clothMainStage', [{ logo: '👶', label: 'ಚಿಕ್ಕ ಮಕ್ಕಳು', value: 'SMALL_KIDS' }, { logo: '👦', label: 'ಗಂಡು', value: 'ADULT_BOYS' }, { logo: '👩', label: 'ಲೇಡೀಸ್', value: 'ADULT_LADIES' }]); }
     function renderClothStageOptions() {
-      const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS';
-      const subBox = document.getElementById('clothSubOptionsContainer');
+      const stage = document.getElementById('clothMainStage')?.value || 'SMALL_KIDS', subBox = document.getElementById('clothSubOptionsContainer');
       if (!subBox) return;
       const sizeOpts = stage === 'SMALL_KIDS'
         ? `<option value="0-1 Yr">0-1 ವರ್ಷ</option><option value="1-3 Yr">1-3 ವರ್ಷ</option><option value="3-6 Yr">3-6 ವರ್ಷ</option><option value="6-10 Yr">6-10 ವರ್ಷ</option>`
         : `<option value="S Size">S</option><option value="M Size">M</option><option value="L Size">L</option><option value="XL Size">XL</option><option value="XXL Size">XXL</option>`;
-      subBox.innerHTML = `<div class="form-group"><label>ಸೈಜ್:</label><select id="autoClothSizeSelect">${sizeOpts}</select></div><div class="form-group"><label>ಹೆಸರು (ಕನ್ನಡದಲ್ಲಿ ಬರೆದರೆ ಇಂಗ್ಲಿಷ್ ಆಟೋಮ್ಯಾಟಿಕ್ ಸೇರುತ್ತದೆ):</label><input type="text" id="clothType" required placeholder="ಉದಾ: ಪ್ಯಾಂಟ್ / ಶರ್ಟ್ / ಸೀರೆ"></div>`;
+      subBox.innerHTML = `<div class="form-group"><label>ಸೈಜ್:</label><select id="autoClothSizeSelect">${sizeOpts}</select></div><div class="form-group"><label>ಹೆಸರು:</label><input type="text" id="clothType" required placeholder="ಉದಾ: ಪ್ಯಾಂಟ್ / ಶರ್ಟ್ / ಸೀರೆ"></div>`;
     }
     function syncGiftTypeChips() { renderLogoChips('giftTypeChips', 'giftType', [{ logo: '🎁', label: 'ಬಾಕ್ಸ್', value: 'ಗಿಫ್ಟ್ ಬಾಕ್ಸ್ (Gift Box)' }, { logo: '🧸', label: 'ಟಾಯ್ಸ್', value: 'ಮಕ್ಕಳ ಆಟಿಕೆ / ಟಾಯ್ಸ್ (Toys)' }, { logo: '⌚', label: 'ವಾಚ್', value: 'ಕೈ ಗಡಿಯಾರ / ವಾಚ್ (Watch)' }]); }
     function syncElecTypeChips() { renderLogoChips('elecTypeChips', 'elecItemType', [{ logo: '🧊', label: 'ಫ್ರಿಡ್ಜ್', value: 'ಫ್ರಿಡ್ಜ್ (Fridge)' }, { logo: '📺', label: 'ಟಿವಿ', value: 'ಟಿವಿ (TV)' }, { logo: '🧺', label: 'ಮಷಿನ್', value: 'ವಾಷಿಂಗ್ ಮಷಿನ್ (Washing Machine)' }]); }
-    function syncElecSizeChips() {
-      const sel = document.getElementById('elecSizeOpt');
-      if (sel) renderLogoChips('elecSizeChips', 'elecSizeOpt', Array.from(sel.options).map(o => ({ logo: '📐', label: o.text, value: o.value })));
-    }
+    function syncElecSizeChips() { const sel = document.getElementById('elecSizeOpt'); if (sel) renderLogoChips('elecSizeChips', 'elecSizeOpt', Array.from(sel.options).map(o => ({ logo: '📐', label: o.text, value: o.value }))); }
     function updateElecSizeOptions() {
-      const item = document.getElementById('elecItemType')?.value || '';
-      const sel = document.getElementById('elecSizeOpt');
+      const item = document.getElementById('elecItemType')?.value || '', sel = document.getElementById('elecSizeOpt');
       if (!sel) return;
       if (item.includes('Fridge')) sel.innerHTML = `<option value="190L">190 Liters</option><option value="240L">240 Liters</option><option value="320L+">320L+ Double Door</option>`;
       else if (item.includes('TV')) sel.innerHTML = `<option value="32 Inch">32 Inch</option><option value="43 Inch">43 Inch</option><option value="55 Inch">55 Inch</option>`;
@@ -1113,8 +1196,7 @@
     function convertFileToBase64(file) {
       return new Promise((resolve) => {
         if (!file) { resolve(''); return; }
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
+        const reader = new FileReader(); reader.readAsDataURL(file);
         reader.onload = (ev) => {
           const img = new Image(); img.src = ev.target.result;
           img.onload = () => {
@@ -1147,6 +1229,7 @@
         state: (document.getElementById('stateName')?.value || 'Karnataka').trim(),
         district: document.getElementById('district').value.trim(),
         taluk: document.getElementById('taluk').value.trim(),
+        nearbyPoPincode: (document.getElementById('nearbyPoPincode')?.value || '').trim(),
         villageArea: document.getElementById('villageArea').value.trim(),
         landmark: (document.getElementById('shopLandmark')?.value || '').trim(),
         pincode: document.getElementById('pincode').value.trim(),
@@ -1208,9 +1291,7 @@
       history.pushState({ page: 'tab_' + tab }, '', '');
     }
 
-    function isReturnCancelledByCustomer(o) {
-      return Boolean(o.returnCancelled === true || o.isReturnCancelled === true || o.returnStatus === 'CANCELLED' || o.returnStatus === 'RETURN_CANCELLED' || o.status === 'RETURN_CANCELLED');
-    }
+    function isReturnCancelledByCustomer(o) { return Boolean(o.returnCancelled === true || o.isReturnCancelled === true || o.returnStatus === 'CANCELLED' || o.returnStatus === 'RETURN_CANCELLED' || o.status === 'RETURN_CANCELLED'); }
 
     async function autoDeleteCancelledReturns(orders) {
       for (const o of orders) {
@@ -1317,13 +1398,9 @@
       return '⏳ ಹೊಸ ಆರ್ಡರ್ (ಕನ್ಫರ್ಮ್ ಬಾಕಿ ಇದೆ)';
     }
 
-    // ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್ ಪಟ್ಟಿ ("ಡೆಲಿವರಿ" ಟ್ಯಾಬ್)
     function renderTrackingRoadmapList(orders) {
       const listDiv = document.getElementById('shopTrackingList');
-      if (!orders || orders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777; text-align:center; padding:12px;">ಕನ್ಫರ್ಮ್ ಅಥವಾ ಪಿಕಪ್ ಆದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್‌ನೊಂದಿಗೆ ಕಾಣಿಸುತ್ತವೆ.</p>';
-        return;
-      }
+      if (!orders || orders.length === 0) { listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777; text-align:center; padding:12px;">ಕನ್ಫರ್ಮ್ ಅಥವಾ ಪಿಕಪ್ ಆದ ಆರ್ಡರ್‌ಗಳು ಇಲ್ಲಿ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್ ರೋಡ್‌ಮ್ಯಾಪ್‌ನೊಂದಿಗೆ ಕಾಣಿಸುತ್ತವೆ.</p>'; return; }
       listDiv.innerHTML = orders.map(o => {
         const isPacked = o.status === 'STEP_3' || isOrderPickedUpByDelivery(o) || isOrderDeliveredSuccess(o);
         const isPicked = isOrderPickedUpByDelivery(o) || isOrderDeliveredSuccess(o);
@@ -1332,42 +1409,19 @@
         const isSettled = isOrderPaymentSettled(o);
         const price = getShopItemBasePrice(o);
         const talukName = o.autoRoutedTaluk || o.customer?.taluk || shopOwner.taluk || 'ತಾಲೂಕು';
-
         return `
           <div class="order-item" style="border-left-color:${isDelivered ? '#2e7d32' : (isCancelled ? '#d32f2f' : '#0288d1')};">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <b>ID: ${o.orderId || 'OD000000'}</b>
-              <span style="font-size:0.68rem; font-weight:800; padding:2px 6px; border-radius:4px; background:${isSettled ? '#e8f5e9' : '#fff3e0'}; color:${isSettled ? '#1b5e20' : '#e65100'};">
-                ${isSettled ? '✅ ಪೇಮೆಂಟ್ ಆಗಿದೆ (₹0 ಬಾಕಿ)' : `⏳ ಪೇಮೆಂಟ್ ಬಾಕಿ: ₹${price}`}
-              </span>
+              <span style="font-size:0.68rem; font-weight:800; padding:2px 6px; border-radius:4px; background:${isSettled ? '#e8f5e9' : '#fff3e0'}; color:${isSettled ? '#1b5e20' : '#e65100'};">${isSettled ? '✅ ಪೇಮೆಂಟ್ ಆಗಿದೆ (₹0 ಬಾಕಿ)' : `⏳ ಪೇಮೆಂಟ್ ಬಾಕಿ: ₹${price}`}</span>
             </div>
-            <p style="font-size:0.78rem; font-weight:700;">${o.productName} — ₹${price}</p>
+            <p style="font-size:0.78rem; font-weight:700;">${formatProductNameByLang(o.productName)} — ₹${price}</p>
             <div class="roadmap-box">
-              <div class="roadmap-step done">
-                <div class="roadmap-dot"></div>
-                <div><b>ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ (Order Placed)</b></div>
-              </div>
-              <div class="roadmap-step ${isPacked ? 'done' : ''}">
-                <div class="roadmap-dot"></div>
-                <div><b>ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (Packed)</b></div>
-              </div>
-              <div class="roadmap-step ${isPicked ? 'done' : ''}">
-                <div class="roadmap-dot"></div>
-                <div><b>ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಆಗಿದೆ (Picked Up)</b></div>
-              </div>
-              <div class="roadmap-step ${(isPacked || isPicked) ? 'done' : ''}">
-                <div class="roadmap-dot"></div>
-                <div><b>${talukName} ತಾಲೂಕು ಹಬ್ (Taluk Hub)</b></div>
-              </div>
-              ${isCancelled ? `
-              <div class="roadmap-step cancelled">
-                <div class="roadmap-dot"></div>
-                <div style="color:#d32f2f;"><b>❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಆಗಿದೆ</b></div>
-              </div>` : `
-              <div class="roadmap-step ${isDelivered ? 'done' : ''}">
-                <div class="roadmap-dot"></div>
-                <div style="color:${isDelivered ? '#1b5e20' : '#555'};"><b>${isDelivered ? '✅ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered)' : '⏳ ಡೆಲಿವರಿ ಬಾಕಿ ಇದೆ'}</b></div>
-              </div>`}
+              <div class="roadmap-step done"><div class="roadmap-dot"></div><div><b>ಆರ್ಡರ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ (Order Placed)</b></div></div>
+              <div class="roadmap-step ${isPacked ? 'done' : ''}"><div class="roadmap-dot"></div><div><b>ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (Packed)</b></div></div>
+              <div class="roadmap-step ${isPicked ? 'done' : ''}"><div class="roadmap-dot"></div><div><b>ಡೆಲಿವರಿ ಬಾಯ್ ಪಿಕಪ್ ಆಗಿದೆ (Picked Up)</b></div></div>
+              <div class="roadmap-step ${(isPacked || isPicked) ? 'done' : ''}"><div class="roadmap-dot"></div><div><b>${talukName} ತಾಲೂಕು ಹಬ್ (Taluk Hub)</b></div></div>
+              ${isCancelled ? `<div class="roadmap-step cancelled"><div class="roadmap-dot"></div><div style="color:#d32f2f;"><b>❌ ಆರ್ಡರ್ ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಆಗಿದೆ</b></div></div>` : `<div class="roadmap-step ${isDelivered ? 'done' : ''}"><div class="roadmap-dot"></div><div style="color:${isDelivered ? '#1b5e20' : '#555'};"><b>${isDelivered ? '✅ ಡೆಲಿವರಿ ಸಕ್ಸಸ್‌ಫುಲ್ (Delivered)' : '⏳ ಡೆಲಿವರಿ ಬಾಕಿ ಇದೆ'}</b></div></div>`}
             </div>
           </div>`;
       }).join('');
@@ -1375,31 +1429,20 @@
 
     function renderOrders(orders) {
       const listDiv = document.getElementById('shopOrdersList');
-      if (!orders || orders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. ಪಿಕಪ್ / ಕೊರಿಯರ್ / ನಾಳೆ ಡೆಲಿವರಿ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳು "ಪೇಮೆಂಟ್" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</p>';
-        return;
-      }
-
+      if (!orders || orders.length === 0) { listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಹೊಸ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ.</p>'; return; }
       listDiv.innerHTML = orders.map(o => {
         const orderStatus = o.status || 'STEP_1';
-        let actionButtonHTML = '';
-        let dispatchBannerBox = '';
+        let actionButtonHTML = '', dispatchBannerBox = '';
         const itemBasePrice = getShopItemBasePrice(o);
         const totalCustomerPrice = o.totalPrice ? Number(o.totalPrice) : (itemBasePrice + DELIVERY_CHARGE_FIXED);
         const disp = getDispatchInfo(o);
         const pickedUp = isOrderPickedUpByDelivery(o) || disp.type === 'LOCAL' || disp.type === 'COURIER';
-
-        const custName = o.customer?.name || 'ಗ್ರಾಹಕರು';
-        const custPhone = o.customer?.phone || 'ಸಂಖ್ಯೆ ಇಲ್ಲ';
+        const custName = o.customer?.name || 'ಗ್ರಾಹಕರು', custPhone = o.customer?.phone || 'ಸಂಖ್ಯೆ ಇಲ್ಲ';
         const custVillage = o.customer?.village || o.customer?.address || 'ವಿಳಾಸ ಲಭ್ಯವಿಲ್ಲ';
-        const custTaluk = o.customer?.taluk || shopOwner.taluk || '';
-        const custDistrict = o.customer?.district || shopOwner.district || '';
-        const custLandmark = o.customer?.landmark ? ` (${o.customer.landmark})` : '';
-        const custPincode = o.customer?.pincode || '';
-
-        const safeOrderId = escapeHtmlAttr(o.orderId || 'OD000000');
-        const safeProdName = escapeHtmlAttr(o.productName || 'ವಸ್ತು');
-        const safePayMode = escapeHtmlAttr(o.paymentMode || 'COD');
+        const custTaluk = o.customer?.taluk || shopOwner.taluk || '', custDistrict = o.customer?.district || shopOwner.district || '';
+        const custLandmark = o.customer?.landmark ? ` (${o.customer.landmark})` : '', custPincode = o.customer?.pincode || '';
+        const prodDisplay = formatProductNameByLang(o.productName || 'ವಸ್ತು');
+        const safeOrderId = escapeHtmlAttr(o.orderId || 'OD000000'), safeProdName = escapeHtmlAttr(prodDisplay), safePayMode = escapeHtmlAttr(o.paymentMode || 'COD');
 
         if (orderStatus === 'STEP_1' || orderStatus === 'PENDING') {
           actionButtonHTML = `<button onclick="updateOrderStatus('${o.docId}', 'CONFIRMED')" class="btn-confirm">✅ ಆರ್ಡರ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>`;
@@ -1407,63 +1450,43 @@
           const singleOtp = getUnifiedOrderOtp(o) || String(Math.floor(1000 + Math.random() * 9000));
           actionButtonHTML = `
             <button onclick="openPrintModalForOrder('${o.docId}', '${safeOrderId}', '${safeProdName}', '${itemBasePrice}', '${totalCustomerPrice}', '${escapeHtmlAttr(custName)}', '${escapeHtmlAttr(custPhone)}', '${escapeHtmlAttr(custVillage)}', '${escapeHtmlAttr(custTaluk)}', '${escapeHtmlAttr(custDistrict)}', '${escapeHtmlAttr(custPincode)}', '${escapeHtmlAttr(custLandmark)}', '${safePayMode}')" class="btn-print">🖨️ ಪ್ರಿಂಟ್ (QR + Barcode) & ಶೇರ್ ಮಾಡಿ</button>
-            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${singleOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಆಟೋ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ)</button>
-          `;
+            <button onclick="updateOrderStatus('${o.docId}', 'STEP_3', '${singleOtp}')" class="btn-pack" style="margin-top:5px;">📦 ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ (ಆಟೋ ತಾಲೂಕು ಹಬ್‌ಗೆ ಕಳಿಸಿ)</button>`;
         } else if (orderStatus === 'STEP_3' && !pickedUp) {
           const commRate = getShopCommissionRate(shopOwner.shopType);
           const netAmtAfterComm = Math.round(itemBasePrice * (1 - commRate));
           const singleOtp = getUnifiedOrderOtp(o) || '----';
-          dispatchBannerBox = `
-            <div class="otp-ready-box">
-              <div style="font-size:0.78rem; font-weight:800;">🔐 ಒಂದೇ OTP ಸಿದ್ಧವಾಗಿದೆ (Pickup & Delivery)</div>
-              <div class="otp-code-pills"><span class="otp-pill">OTP: ${singleOtp}</span></div>
-            </div>
-            <button onclick="openPrintModalForOrder('${o.docId}', '${safeOrderId}', '${safeProdName}', '${itemBasePrice}', '${totalCustomerPrice}', '${escapeHtmlAttr(custName)}', '${escapeHtmlAttr(custPhone)}', '${escapeHtmlAttr(custVillage)}', '${escapeHtmlAttr(custTaluk)}', '${escapeHtmlAttr(custDistrict)}', '${escapeHtmlAttr(custPincode)}', '${escapeHtmlAttr(custLandmark)}', '${safePayMode}')" class="btn-print" style="margin-top:5px;">🖨️ ಪ್ರಿಂಟ್ (QR + Barcode)</button>
-            <div style="background:#e3f2fd; border:1.5px solid #1e88e5; border-radius:7px; padding:7px; margin-top:6px; text-align:center;">
-              <p style="font-size:0.75rem; color:#1565c0; font-weight:bold;">🏢 ${custTaluk || shopOwner.taluk} ತಾಲೂಕು ಹಬ್‌ಗೆ ಆಟೋ ರೂಟ್ ಆಗಿದೆ</p>
-              <p style="font-size:0.72rem; color:#2e7d32; font-weight:bold; margin-top:3px;">ವಸ್ತು ರೇಟು: ₹${itemBasePrice} (₹100 ಡೆಲಿವರಿ ಕಟ್) | ಕಮಿಷನ್ ಕಟ್ ನಂತರ: ₹${netAmtAfterComm}</p>
-            </div>`;
-        } else if (disp.type === 'COURIER') {
-          dispatchBannerBox = `<div class="status-banner-box status-courier">${disp.label}${disp.trackingNo ? `<div style="margin-top:3px;">🔢 ಟ್ರ್ಯಾಕಿಂಗ್: <b>${disp.trackingNo}</b></div>` : ''}</div>`;
-        } else if (disp.type === 'TOMORROW') {
-          dispatchBannerBox = `<div class="status-banner-box status-tomorrow">${disp.label}</div>`;
-        } else if (disp.type === 'LOCAL' || isOrderPickedUpByDelivery(o)) {
-          dispatchBannerBox = `<div class="status-banner-box status-picked">🛵 ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ.</div>`;
-        }
+          dispatchBannerBox = `<div class="otp-ready-box"><div style="font-size:0.78rem; font-weight:800;">🔐 ಒಂದೇ OTP ಸಿದ್ಧವಾಗಿದೆ</div><div class="otp-code-pills"><span class="otp-pill">OTP: ${singleOtp}</span></div></div>`;
+        } else if (disp.type === 'COURIER') dispatchBannerBox = `<div class="status-banner-box status-courier">${disp.label}</div>`;
+        else if (disp.type === 'TOMORROW') dispatchBannerBox = `<div class="status-banner-box status-tomorrow">${disp.label}</div>`;
+        else if (disp.type === 'LOCAL' || isOrderPickedUpByDelivery(o)) dispatchBannerBox = `<div class="status-banner-box status-picked">🛵 ಲೋಕಲ್ ಡೆಲಿವರಿ ಕಳಿಸಲಾಗಿದೆ.</div>`;
 
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(custVillage + ' ' + custTaluk + ' ' + custDistrict)}`;
         const isOnlinePaid = Boolean(o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY');
-        const paymentModeBadge = isOnlinePaid
-          ? `<span style="background:#e8f5e9; color:#2e7d32; padding:2px 5px; border-radius:4px; font-weight:bold; font-size:0.7rem;">🟢 ಆನ್‌ಲೈನ್ ಪೇಮೆಂಟ್ ಆಗಿದೆ (₹${totalCustomerPrice})</span>`
-          : `<span style="background:#ffebee; color:#c62828; padding:2px 5px; border-radius:4px; font-weight:bold; font-size:0.7rem;">💵 COD</span>`;
+        const paymentModeBadge = isOnlinePaid ? `<span style="background:#e8f5e9; color:#2e7d32; padding:2px 5px; border-radius:4px; font-weight:bold; font-size:0.7rem;">🟢 PAID (₹${totalCustomerPrice})</span>` : `<span style="background:#ffebee; color:#c62828; padding:2px 5px; border-radius:4px; font-weight:bold; font-size:0.7rem;">💵 COD</span>`;
 
         return `
           <div class="order-item ${o.isReturnRequested ? 'return-alert' : ''}">
             <div style="background:#e3f2fd; border-radius:5px; padding:5px 6px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:0.72rem; color:#1565c0; font-weight:bold;">ID: ${o.orderId || 'OD000000'}</span>
-              ${paymentModeBadge}
+              <span style="font-size:0.72rem; color:#1565c0; font-weight:bold;">ID: ${o.orderId || 'OD000000'}</span>${paymentModeBadge}
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
               <img src="${o.productPhoto}" style="width:54px; height:54px; object-fit:cover; border-radius:6px;">
               <div>
-                <h4 style="font-size:0.86rem;">${o.productName} ${o.selectedSize ? `[Size: ${o.selectedSize}]` : ''}</h4>
-                <p style="font-size:0.8rem; color:#2e7d32; font-weight:bold;">₹${itemBasePrice} <span style="font-size:0.68rem; color:#555;">(ನಿಮ್ಮ ವಸ್ತುವಿನ ರೇಟು - ₹100 ಡೆಲಿವರಿ ಚಾರ್ಜ್ ಕಟ್)</span></p>
-                <p style="font-size:0.72rem; color:#0288d1; font-weight:bold;">ಗ್ರಾಹಕರಿಗೆ ಒಟ್ಟು ಮೊತ್ತ: ₹${totalCustomerPrice} (₹100 ಡೆಲಿವರಿ ಚಾರ್ಜಸ್ ಸೇರಿದೆ)</p>
+                <h4 style="font-size:0.86rem;">${prodDisplay} ${o.selectedSize ? `[Size: ${o.selectedSize}]` : ''}</h4>
+                <p style="font-size:0.8rem; color:#2e7d32; font-weight:bold;">₹${itemBasePrice} <span style="font-size:0.68rem; color:#555;">(₹100 ಡೆಲಿವರಿ ಕಟ್)</span></p>
               </div>
             </div>
             <div class="cust-address-box">
-              <p style="font-weight:bold; font-size:0.8rem; color:#1b5e20;">📍 ಗ್ರಾಹಕರ ವಿವರಗಳು & ಜಿಪಿಎಸ್:</p>
               <p><b>ಹೆಸರು:</b> ${custName} | <b>ಫೋನ್:</b> ${custPhone}</p>
               <p><b>ಜಿಲ್ಲೆ:</b> ${custDistrict}, <b>ತಾಲೂಕು:</b> ${custTaluk}</p>
               <p><b>ಊರು:</b> ${custVillage}${custLandmark}${custPincode ? ' - ' + custPincode : ''}</p>
             </div>
             <div style="display:flex; gap:5px;">
               <a href="tel:${custPhone}" class="btn-call-cust">📞 ಕಾಲ್ ಮಾಡಿ</a>
-              <a href="${mapsUrl}" target="_blank" class="btn-map-loc">🗺️ ಗೂಗಲ್ ಜಿಪಿಎಸ್ ಲೊಕೇಶನ್</a>
+              <a href="${mapsUrl}" target="_blank" class="btn-map-loc">🗺️ GPS ಲೊಕೇಶನ್</a>
             </div>
-            <p style="margin-top:5px; font-size:0.74rem; color:#333;"><b>ಸ್ಥಿತಿ:</b> ${getOrderStatusKannadaLabel(o)}</p>
-            ${actionButtonHTML}
-            ${dispatchBannerBox}
+            <p style="margin-top:5px; font-size:0.74rem;"><b>ಸ್ಥಿತಿ:</b> ${getOrderStatusKannadaLabel(o)}</p>
+            ${actionButtonHTML}${dispatchBannerBox}
           </div>`;
       }).join('');
     }
@@ -1471,21 +1494,10 @@
     function renderReturnsList(orders) {
       const listDiv = document.getElementById('shopReturnsList');
       const returns = orders.filter(o => !isReturnCancelledByCustomer(o) && (o.isReturnRequested || o.status === 'RETURNED' || o.isReturned || o.status === 'RETURN_COMPLETED' || isOrderCancelledByDelivery(o)));
-      if (returns.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777; text-align:center; padding:14px;">ಯಾವುದೇ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಬಂದಿಲ್ಲ.</p>';
-        return;
-      }
+      if (returns.length === 0) { listDiv.innerHTML = '<p style="font-size:0.8rem; color:#777; text-align:center; padding:14px;">ಯಾವುದೇ ರಿಟರ್ನ್ ವಿನಂತಿಗಳು ಬಂದಿಲ್ಲ.</p>'; return; }
       listDiv.innerHTML = returns.map(o => {
         const itemBasePrice = getShopItemBasePrice(o);
-        const returnOtpCode = o.returnOtp || getUnifiedOrderOtp(o) || '8842';
-        return `
-          <div class="order-item return-alert" style="border-left-width:6px;">
-            <p><b>ID: ${o.orderId} | ${o.productName}</b> (-₹${itemBasePrice} ಮೈನಸ್)</p>
-            <p><b>ಗ್ರಾಹಕರು:</b> ${o.customer?.name} (${o.customer?.phone || ''})</p>
-            <p style="color:#b71c1c; font-weight:bold;">${getOrderStatusKannadaLabel(o)}</p>
-            <div style="background:#e3f2fd; border:1px solid #1e88e5; border-radius:6px; padding:5px; margin:5px 0; text-align:center;"><b>Return OTP: ${returnOtpCode}</b></div>
-            ${o.status !== 'RETURN_COMPLETED' ? `<button onclick="markReturnComplete('${o.docId}')" class="btn btn-success" style="padding:6px; font-size:0.78rem;">✔ ರಿಟರ್ನ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>` : ''}
-          </div>`;
+        return `<div class="order-item return-alert"><p><b>ID: ${o.orderId} | ${formatProductNameByLang(o.productName)}</b> (-₹${itemBasePrice})</p><p style="color:#b71c1c; font-weight:bold;">${getOrderStatusKannadaLabel(o)}</p>${o.status !== 'RETURN_COMPLETED' ? `<button onclick="markReturnComplete('${o.docId}')" class="btn btn-success" style="padding:6px; font-size:0.78rem;">✔ ರಿಟರ್ನ್ ಕನ್ಫರ್ಮ್ ಮಾಡಿ</button>` : ''}</div>`;
       }).join('');
     }
 
@@ -1497,155 +1509,70 @@
     }
 
     function renderPaymentsLedger(statusOrders, commRate, commPercentageStr, totalSales, totalReturned, totalCommissionCut, netPayable, isAllSettledZero) {
-      const summaryDiv = document.getElementById('paymentLedgerSummary');
-      const listDiv = document.getElementById('shopPaymentsList');
-      const activeUpi = getActiveUpiId();
-      const rzpSynced = masterCommissionConfig.razorpayKey ? '✅ ಸಿಂಕ್ ಆಗಿದೆ' : '⏳ ಬಾಕಿ';
-
+      const summaryDiv = document.getElementById('paymentLedgerSummary'), listDiv = document.getElementById('shopPaymentsList');
+      const activeUpi = getActiveUpiId(), rzpSynced = masterCommissionConfig.razorpayKey ? '✅ ಸಿಂಕ್ ಆಗಿದೆ' : '⏳ ಬಾಕಿ';
       summaryDiv.innerHTML = `
         ${isAllSettledZero ? `<div style="background:#e8f5e9; color:#1b5e20; border:1px solid #4caf50; padding:6px; border-radius:6px; font-weight:800; margin-bottom:6px;">✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ಬಾಕಿ ಪಾವತಿ: ₹0</div>` : ''}
-        <p style="color:#bf360c; font-weight:800; margin-bottom:3px;">⚠️ ₹100 ಡೆಲಿವರಿ ಚಾರ್ಜಸ್ ಗ್ರಾಹಕರಿಂದ ಪಡೆದಿದೆ (₹100 ಬಿಟ್ಟು ಉಳಿದ ಹಣಕ್ಕೆ ಮಾತ್ರ ಕಮಿಷನ್)</p>
-        <p><b>Razorpay ಆಟೋ-ಸಿಂಕ್:</b> <span style="color:#1b5e20; font-weight:bold;">${rzpSynced}</span> | <b>UPI ID:</b> ${activeUpi}</p>
-        <p><b>ಮಾಸ್ಟರ್ ಕಮಿಷನ್ ದರ:</b> <span style="color:#e65100; font-weight:bold;">${commPercentageStr}</span></p>
-        <p><b>ಒಟ್ಟು ಡೆಲಿವರಿ ಸಕ್ಸಸ್ (₹100 ಕಟ್):</b> ₹${totalSales}</p>
-        <p><b>ಕ್ಯಾನ್ಸಲ್ / ರಿಟರ್ನ್ ಮೈನಸ್:</b> <span style="color:#d32f2f; font-weight:bold;">- ₹${totalReturned}</span></p>
-        <p><b>ಕಮಿಷನ್ ಕಡಿತ (${commPercentageStr}):</b> <span style="color:#e65100; font-weight:bold;">- ₹${totalCommissionCut}</span></p>
-        <p><b>ಬಾಕಿ ಶುದ್ಧ ಪೇಮೆಂಟ್:</b> <span style="color:#2e7d32; font-weight:bold; font-size:1rem;">₹${netPayable}</span></p>
-      `;
-
-      if (!statusOrders || statusOrders.length === 0) {
-        listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಪಿಕಪ್ / ಕೊರಿಯರ್ / ನಾಳೆ ಡೆಲಿವರಿ / ಡೆಲಿವರಿ / ಕ್ಯಾನ್ಸಲ್ ಆದ ಆರ್ಡರ್‌ಗಳ ಸ್ಟೇಟಸ್ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</p>';
-        return;
-      }
-
+        <p style="color:#bf360c; font-weight:800; margin-bottom:3px;">⚠️ ₹100 ಡೆಲಿವರಿ ಚಾರ್ಜಸ್ ಗ್ರಾಹಕರಿಂದ ಪಡೆದಿದೆ</p>
+        <p><b>Razorpay:</b> ${rzpSynced} | <b>UPI:</b> ${activeUpi} | <b>ಕಮಿಷನ್:</b> ${commPercentageStr}</p>
+        <p><b>ಡೆಲಿವರಿ ಸಕ್ಸಸ್:</b> ₹${totalSales} | <b>ರಿಟರ್ನ್:</b> -₹${totalReturned} | <b>ಬಾಕಿ:</b> <b style="color:#2e7d32;">₹${netPayable}</b></p>`;
+      if (!statusOrders || statusOrders.length === 0) { listDiv.innerHTML = '<p style="font-size:0.78rem; color:#777;">ಯಾವುದೇ ಪೇಮೆಂಟ್ ದಾಖಲೆಗಳಿಲ್ಲ.</p>'; return; }
       listDiv.innerHTML = statusOrders.map((o, idx) => {
-        const price = getShopItemBasePrice(o);
-        const totalCustPrice = o.totalPrice ? Number(o.totalPrice) : (price + DELIVERY_CHARGE_FIXED);
-        const isSettled = isOrderPaymentSettled(o);
-        const isReturnedOrCancelled = isOrderCancelledByDelivery(o) || o.status === 'RETURNED' || o.isReturnRequested;
-        const commAmt = Math.round(price * commRate);
-        const discountedPrice = isSettled ? 0 : (isReturnedOrCancelled ? -price : Math.max(0, price - commAmt));
-        const disp = getDispatchInfo(o);
+        const price = getShopItemBasePrice(o), totalCustPrice = o.totalPrice ? Number(o.totalPrice) : (price + DELIVERY_CHARGE_FIXED);
+        const isSettled = isOrderPaymentSettled(o), commAmt = Math.round(price * commRate);
         const canvasId = `ledgerQr_${idx}_${o.docId || idx}`;
-
-        let statusClass = 'status-picked';
-        let statusText = getOrderStatusKannadaLabel(o);
-        if (isSettled) { statusClass = 'status-delivered'; statusText = `✅ ನಿಮ್ಮ ಪೇಮೆಂಟ್ ಸಕ್ಸಸ್‌ಫುಲ್ — ₹${price - commAmt} ಜಮೆ ಆಗಿದೆ (UPI: ${activeUpi}) | ಬಾಕಿ: ₹0`; }
-        else if (isOrderDeliveredSuccess(o) || o.status === 'RETURN_COMPLETED') statusClass = 'status-delivered';
-        else if (isReturnedOrCancelled) { statusClass = 'status-cancelled-return'; statusText = `❌ ರಿಟರ್ನ್ / ಕ್ಯಾನ್ಸಲ್ — ಮೈನಸ್: -₹${price} (₹100 ಡೆಲಿವರಿ ಹೊರತುಪಡಿಸಿ)`; }
-        else if (disp.type === 'COURIER') statusClass = 'status-courier';
-        else if (disp.type === 'TOMORROW') statusClass = 'status-tomorrow';
-
         setTimeout(() => {
           const c = document.getElementById(canvasId);
           if (c) drawQrMatrixOnCanvas(c, buildOrderScanQrPayload({
             orderId: o.orderId || 'OD000000', basePrice: price, totalCustomerPrice: totalCustPrice,
-            isOnlinePaid: Boolean(o.paymentMode && o.paymentMode !== 'COD' && o.paymentMode !== 'CASH_ON_DELIVERY'),
+            isOnlinePaid: Boolean(o.paymentMode && o.paymentMode !== 'COD'),
             custName: o.customer?.name || '', custPhone: o.customer?.phone || '',
-            custVillage: o.customer?.village || o.customer?.address || '',
-            custTaluk: o.customer?.taluk || shopOwner.taluk || '',
-            custDistrict: o.customer?.district || shopOwner.district || '',
-            custPincode: o.customer?.pincode || '',
-            shopNameVal: shopOwner.shopName || ''
+            custVillage: o.customer?.village || o.customer?.address || '', custTaluk: o.customer?.taluk || shopOwner.taluk || '',
+            custDistrict: o.customer?.district || shopOwner.district || '', custPincode: o.customer?.pincode || '', shopNameVal: shopOwner.shopName || ''
           }));
         }, 0);
-
         return `
-          <div class="order-item" style="border-left-color: var(--warning); background:#fffde7;">
-            <p><b>ID: ${o.orderId || 'OD000000'} | ${o.productName}</b></p>
-            <p style="margin-top:2px;">ಒಟ್ಟು: <b>₹${totalCustPrice}</b> (₹100 ಡೆಲಿವರಿ ಕಟ್ = <b>₹${price}</b>) | ಕಮಿಷನ್: <b>₹${commAmt}</b></p>
-            <p>ಬಾಕಿ ಮೊತ್ತ: <b style="color:${discountedPrice < 0 ? '#d32f2f' : '#2e7d32'};">${discountedPrice < 0 ? '-₹' + Math.abs(discountedPrice) : '₹' + discountedPrice}</b></p>
-            <div class="status-banner-box ${statusClass}">${statusText}</div>
-            <div class="bill-qr-pay-box" style="margin-top:6px;">
-              <canvas id="${canvasId}" class="bill-qr-canvas" width="96" height="96"></canvas>
-              <div class="bill-qr-meta">
-                <p style="font-weight:bold; color:#0d47a1;">📦 ಆರ್ಡರ್ ಸ್ಕ್ಯಾನ್ QR (Taluk/Dist/Order)</p>
-                <p style="font-size:0.66rem; color:#475569;">ಡೆಲಿವರಿ ಆಗಿ 24 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್</p>
-              </div>
-            </div>
+          <div class="order-item" style="border-left-color:var(--warning); background:#fffde7;">
+            <p><b>ID: ${o.orderId || 'OD000000'} | ${formatProductNameByLang(o.productName)}</b></p>
+            <p>ವಸ್ತು: ₹${price} | ಕಮಿಷನ್: ₹${commAmt} | ${isSettled ? '✅ ಪೇಮೆಂಟ್ ಆಗಿದೆ (₹0)' : '⏳ ಬಾಕಿ'}</p>
+            <div class="bill-qr-pay-box"><canvas id="${canvasId}" class="bill-qr-canvas" width="96" height="96"></canvas><div class="bill-qr-meta"><b>📦 ಆರ್ಡರ್ ಸ್ಕ್ಯಾನ್ QR</b><br>ಡೆಲಿವರಿ ಆಗಿ 24 ಗಂಟೆಯಲ್ಲಿ ಪೇಮೆಂಟ್</div></div>
           </div>`;
       }).join('');
     }
 
-    // ಫ್ಲಿಪ್‌ಕಾರ್ಟ್ ಮಾದರಿಯ ಪ್ರಿಂಟ್ ಲೇಬಲ್ (ಹಳೆಯ UPI & QR ತೆಗೆದುಹಾಕಲಾಗಿದೆ)
     function buildLabelHtml(payload, qrCanvasId, barcodeCanvasId) {
       const badgeClass = payload.isOnlinePaid ? 'paid' : 'cod';
       return `
         <div class="poonam-print-hero">
-          <div class="poonam-hero-photo-wrap">
-            <img src="logo.png" alt="Poonam Shopping | ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग" onerror="this.src='https://via.placeholder.com/145x120/e91e63/ffffff?text=POONAM+SHOPPING'">
-          </div>
+          <div class="poonam-hero-photo-wrap"><img src="logo.png" alt="Poonam Shopping" onerror="this.src='https://via.placeholder.com/145x120/e91e63/ffffff?text=POONAM+SHOPPING'"></div>
           <div class="poonam-hero-right">
-            <div class="poonam-pink-pill">
-              <span class="poonam-pink-icon">🛒</span>
-              <div>
-                <div class="poonam-pink-en">Poonam Shopping</div>
-                <div class="poonam-pink-kn">ಪೂನಂ ಶಾಪಿಂಗ್</div>
-                <div class="poonam-pink-hi">पूनम शॉपिंग</div>
-              </div>
-            </div>
-            <div class="poonam-label-sub">ಆರ್ಡರ್ ಪ್ರಿಂಟ್ & ವಿಳಾಸ ಲೇಬಲ್ (Box Print)</div>
+            <div class="poonam-pink-pill"><span class="poonam-pink-icon">🛒</span><div><div class="poonam-pink-en">Poonam Shopping</div><div class="poonam-pink-kn">ಪೂನಂ ಶಾಪಿಂಗ್</div><div class="poonam-pink-hi">पूनम शॉपिंग</div></div></div>
+            <div class="poonam-label-sub">ಆರ್ಡರ್ ಪ್ರಿಂಟ್ & ವಿಳಾಸ ಲೇಬಲ್</div>
           </div>
         </div>
-        <div class="bill-brand-header">
-          <img src="logo.png" alt="Poonam Shopping" onerror="this.src='https://via.placeholder.com/24/e91e63/ffffff?text=PS'">
-          <span class="bill-brand-title">Poonam Shopping | ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग</span>
+        <div class="cust-address-box">
+          <p><b>ಗ್ರಾಹಕರು:</b> ${payload.custName} (${payload.custPhone})</p>
+          <p><b>ವಿಳಾಸ:</b> ${payload.custVillage}${payload.custLandmark}, ${payload.custTaluk}, ${payload.custDistrict} - ${payload.custPincode}</p>
         </div>
-        <div class="cust-address-box" style="margin-top:0;">
-          <p style="font-weight:bold; font-size:0.8rem; color:#1b5e20; margin-bottom:2px;">📍 ಗ್ರಾಹಕರ ವಿಳಾಸ / Customer Delivery Address:</p>
-          <p><b>ಹೆಸರು / Name:</b> ${payload.custName} | <b>ಫೋನ್ / Phone:</b> ${payload.custPhone}</p>
-          <p><b>ಜಿಲ್ಲೆ / Dist:</b> ${payload.custDistrict}, <b>ತಾಲೂಕು / Taluk:</b> ${payload.custTaluk}</p>
-          <p><b>ಊರು / Village:</b> ${payload.custVillage}${payload.custLandmark} <b>ಪಿನ್ / PIN:</b> ${payload.custPincode}</p>
-        </div>
-        <p style="margin-top:4px;"><b>Order ID:</b> ${payload.orderId} | <b>ವಸ್ತು ಬೆಲೆ:</b> ₹${payload.basePrice} + ₹100 Delivery = <b>₹${payload.totalCustomerPrice}</b></p>
-        <p><b>ಪ್ರಾಡಕ್ಟ್ / Item:</b> ${payload.productName}</p>
+        <p><b>Order ID:</b> ${payload.orderId} | <b>ಒಟ್ಟು:</b> ₹${payload.totalCustomerPrice} (₹100 ಡೆಲಿವರಿ ಸೇರಿದೆ)</p>
+        <p><b>ವಸ್ತು:</b> ${payload.productName}</p>
         <div class="bill-payment-badge ${badgeClass}">${payload.paymentText}</div>
         <div class="flipkart-scan-box">
-          <div style="font-size:0.74rem; font-weight:800; color:#0f172a;">📦 Order / Hub Scan Barcode & QR</div>
           <canvas id="${barcodeCanvasId}" class="flipkart-barcode-canvas" width="300" height="52"></canvas>
           <canvas id="${qrCanvasId}" class="flipkart-qr-canvas" width="128" height="128"></canvas>
-          <div style="font-size:0.68rem; color:#334155; font-weight:700;">ಹಬ್ / ಡೆಲಿವರಿ ಬಾಯ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಪೂರ್ಣ ವಿಳಾಸ & ಆರ್ಡರ್ ವಿವರ ಕಾಣಿಸುತ್ತದೆ</div>
         </div>
-        <div class="shop-return-address-box">
-          <p style="font-weight:bold; font-size:0.78rem; color:#bf360c; margin-bottom:2px;">↩️ ರಿಟರ್ನ್ / ಅಂಗಡಿ ವಿಳಾಸ (Return Address):</p>
-          <p><b>ಅಂಗಡಿ / Shop:</b> ${payload.shopNameVal} (${payload.ownerNameVal}) | <b>ಫೋನ್:</b> ${payload.shopPhoneVal}</p>
-          <p><b>ಸ್ಥಳ / Address:</b> ${payload.shopVillageVal}, ${payload.shopTalukVal}, ${payload.shopDistrictVal} - ${payload.shopPincodeVal}</p>
-        </div>`;
+        <div class="shop-return-address-box"><b>ಅಂಗಡಿ:</b> ${payload.shopNameVal} (${payload.shopPhoneVal}) — ${payload.shopVillageVal}, ${payload.shopTalukVal}, ${payload.shopDistrictVal}</div>`;
     }
 
     function openPrintModalForOrder(docId, orderId, productName, basePrice, totalCustomerPrice, custName, custPhone, custVillage, custTaluk, custDistrict, custPincode, custLandmark, paymentMode) {
-      const shopNameVal = shopOwner?.shopName || 'ಅಂಗಡಿ';
-      const ownerNameVal = shopOwner?.name || 'ಮಾಲೀಕರು';
-      const shopPhoneVal = shopOwner?.phone || 'ಲಭ್ಯವಿಲ್ಲ';
-      const shopDistrictVal = shopOwner?.district || 'ಯಾದಗಿರಿ';
-      const shopTalukVal = shopOwner?.taluk || 'ಶಹಾಪುರ';
-      const shopVillageVal = shopOwner?.villageArea || shopTalukVal;
-      const shopPincodeVal = shopOwner?.pincode || '585287';
-      const custDistVal = custDistrict || shopDistrictVal;
-      const custTalVal = custTaluk || shopTalukVal;
-      const custVilVal = custVillage || 'ಗ್ರಾಹಕರ ವಿಳಾಸ';
-      const custPinVal = custPincode || '';
-      const custLandVal = custLandmark ? ` (${custLandmark})` : '';
+      const shopNameVal = shopOwner?.shopName || 'ಅಂಗಡಿ', ownerNameVal = shopOwner?.name || 'ಮಾಲೀಕರು', shopPhoneVal = shopOwner?.phone || '';
+      const shopDistrictVal = shopOwner?.district || '', shopTalukVal = shopOwner?.taluk || '', shopVillageVal = shopOwner?.villageArea || shopTalukVal, shopPincodeVal = shopOwner?.pincode || '';
       const isOnlinePaid = Boolean(paymentMode && paymentMode !== 'COD' && paymentMode !== 'CASH_ON_DELIVERY');
-      const paymentText = getPaymentLabelText(paymentMode);
-
-      currentPrintPayload = {
-        docId, orderId, productName, basePrice, totalCustomerPrice, custName, custPhone,
-        custVillage: custVilVal, custTaluk: custTalVal, custDistrict: custDistVal,
-        custPincode: custPinVal, custLandmark: custLandVal, paymentText, isOnlinePaid,
-        shopNameVal, ownerNameVal, shopPhoneVal,
-        shopDistrictVal, shopTalukVal, shopVillageVal, shopPincodeVal
-      };
-
-      currentShareText =
-        `🛒 *Poonam Shopping | ಪೂನಂ ಶಾಪಿಂಗ್ | पूनम शॉपिंग*\n🧾 ಆರ್ಡರ್ ಐಡಿ: ${orderId}\n💳 ${paymentText}\n📦 ${productName} (₹${totalCustomerPrice})\n\n` +
-        `👤 *ಗ್ರಾಹಕರು:* ${custName} (${custPhone})\nತಾಲೂಕು: ${custTalVal}, ಜಿಲ್ಲೆ: ${custDistVal}, ಊರು: ${custVilVal}${custLandVal} - ${custPinVal}\n\n` +
-        `🏪 *ಅಂಗಡಿ:* ${shopNameVal} (${shopPhoneVal}) - ${shopVillageVal}, ${shopTalukVal}, ${shopDistrictVal}`;
-
+      currentPrintPayload = { docId, orderId, productName, basePrice, totalCustomerPrice, custName, custPhone, custVillage, custTaluk, custDistrict, custPincode, custLandmark, paymentText: getPaymentLabelText(paymentMode), isOnlinePaid, shopNameVal, ownerNameVal, shopPhoneVal, shopDistrictVal, shopTalukVal, shopVillageVal, shopPincodeVal };
+      currentShareText = `🛒 *Poonam Shopping*\n🧾 ID: ${orderId}\n📦 ${productName} (₹${totalCustomerPrice})\n👤 ${custName} (${custPhone}) - ${custVillage}, ${custTaluk}, ${custDistrict}`;
       document.getElementById('printModalBody').innerHTML = buildLabelHtml(currentPrintPayload, 'modalOrderQrCanvas', 'modalOrderBarcodeCanvas');
       drawBarcodeOnCanvas(document.getElementById('modalOrderBarcodeCanvas'), orderId);
       drawQrMatrixOnCanvas(document.getElementById('modalOrderQrCanvas'), buildOrderScanQrPayload(currentPrintPayload));
-
       document.getElementById('printModal').style.display = 'flex';
       history.pushState({ page: 'modal' }, '', '');
     }
@@ -1661,35 +1588,25 @@
 
     function closePrintModal() { document.getElementById('printModal').style.display = 'none'; }
     function shareOrderDetails() {
-      if (navigator.share) navigator.share({ title: 'Poonam Shopping - ಆರ್ಡರ್ ವಿವರ', text: currentShareText }).catch(() => {});
+      if (navigator.share) navigator.share({ title: 'Poonam Shopping', text: currentShareText }).catch(() => {});
       else { navigator.clipboard.writeText(currentShareText); alert("📋 ವಿವರಗಳು ಕಾಪಿ ಆಗಿವೆ!"); }
     }
 
     async function updateOrderStatus(orderId, newStatus, unifiedOtp) {
       try {
-        const updateData = { status: newStatus };
         if (newStatus === 'STEP_3') {
           const singleOtp = String(unifiedOtp || Math.floor(1000 + Math.random() * 9000));
           const targetTaluk = shopOwner?.taluk || '';
-          updateData.orderOtp = singleOtp;
-          updateData.pickupOtp = singleOtp;
-          updateData.deliveryOtp = singleOtp;
-          updateData.isPickedUp = false;
-          updateData.readyForMaster = true;
-          updateData.autoRoutedToTalukHub = true;
-          updateData.autoRoutedTaluk = targetTaluk;
-          updateData.routedTo = 'TALUK_HUB';
-          updateData.hubQueueStatus = 'READY_FOR_HUB_PICKUP';
-          updateData.dispatchMode = 'AUTO_TALUK_HUB';
-          updateData.sentToLocalDeliveryBoy = false;
-          updateData.masterDispatchedToLocal = false;
-          updateData.deliveryBoyId = null;
-          updateData.assignedDeliveryBoyName = null;
-          await window.updateDoc(window.doc(window.db, "orders", orderId), updateData);
+          await window.updateDoc(window.doc(window.db, "orders", orderId), {
+            status: newStatus, orderOtp: singleOtp, pickupOtp: singleOtp, deliveryOtp: singleOtp,
+            isPickedUp: false, readyForMaster: true, autoRoutedToTalukHub: true, autoRoutedTaluk: targetTaluk,
+            routedTo: 'TALUK_HUB', hubQueueStatus: 'READY_FOR_HUB_PICKUP', dispatchMode: 'AUTO_TALUK_HUB',
+            sentToLocalDeliveryBoy: false, masterDispatchedToLocal: false, deliveryBoyId: null, assignedDeliveryBoyName: null
+          });
           alert(`✅ ಪ್ಯಾಕಿಂಗ್ ಆಗಿದೆ!\n🏢 ${targetTaluk} ತಾಲೂಕು ಹಬ್‌ಗೆ ಆಟೋ ರೂಟ್ ಆಗಿದೆ\n🔐 ಒಂದೇ OTP: ${singleOtp}`);
           return;
         }
-        await window.updateDoc(window.doc(window.db, "orders", orderId), updateData);
+        await window.updateDoc(window.doc(window.db, "orders", orderId), { status: newStatus });
         alert("✅ ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!");
       } catch (e) { alert("ದೋಷ: " + e.message); }
     }
@@ -1719,9 +1636,7 @@
         collectedVariants = [document.getElementById('elecSizeOpt')?.value || 'Standard'].filter(Boolean);
       } else finalName = document.getElementById('generalName')?.value || 'Item';
 
-      // ಕನ್ನಡದಲ್ಲಿ ಟೈಪ್ ಮಾಡಿದರೆ ಮುಂದೆ ಇಂಗ್ಲಿಷ್ ಆಟೋಮ್ಯಾಟಿಕ್ ಕ್ಯಾಪ್ಚರ್
-      finalName = formatBilingualProductName(finalName);
-
+      finalName = formatProductNameByLang(finalName);
       const price = Number(document.getElementById('prodPrice').value.trim() || 420);
       const c1_b1 = await convertFileToBase64(document.getElementById('c1_p1').files[0]);
       const c1_b2 = await convertFileToBase64(document.getElementById('c1_p2').files[0]);
@@ -1762,12 +1677,13 @@
       const grid = document.getElementById('shopProductsGrid');
       if (!products || products.length === 0) { grid.innerHTML = `<p style="grid-column:span 2; text-align:center; color:#777; font-size:0.78rem; padding:10px;">ಇನ್ನೂ ಯಾವುದೇ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿಲ್ಲ.</p>`; return; }
       grid.innerHTML = products.map(p => {
+        const displayName = formatProductNameByLang(p.name);
         const varText = (p.variants && p.variants.length > 0) ? p.variants.join(', ') : '';
         const commentBadge = p.sideComment ? `<div class="side-mini-comment">${p.sideComment}</div>` : '';
         return `
           <div class="card-small">
-            <div class="photo-stage-box"><img src="${p.photo}" alt="${p.name}">${commentBadge}</div>
-            <div class="card-title-small">${p.name}</div>
+            <div class="photo-stage-box"><img src="${p.photo}" alt="${displayName}">${commentBadge}</div>
+            <div class="card-title-small">${displayName}</div>
             ${varText ? `<div class="card-meta-small">📏 ${varText}</div>` : ''}
             <div class="price-edit-row">
               <button type="button" class="price-step-btn" onclick="stepProductPrice('${p.docId}', -10)">-</button>
@@ -1775,7 +1691,7 @@
               <button type="button" class="price-step-btn" onclick="stepProductPrice('${p.docId}', 10)">+</button>
               <button type="button" class="btn-save-rate" onclick="saveProductPriceChange('${p.docId}')">ಸೇವ್</button>
             </div>
-            <button type="button" class="btn-del-prod" onclick="deleteShopProduct('${p.docId}', '${escapeHtmlAttr(p.name)}')">🗑️ ಡಿಲೀಟ್</button>
+            <button type="button" class="btn-del-prod" onclick="deleteShopProduct('${p.docId}', '${escapeHtmlAttr(displayName)}')">🗑️ ಡಿಲೀಟ್</button>
           </div>`;
       }).join('');
     }
